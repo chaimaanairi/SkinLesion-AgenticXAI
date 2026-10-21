@@ -1,0 +1,26 @@
+# Core
+numpy
+pandas
+scikit-learn
+matplotlib
+pillow
+tqdm
+
+# Deep learning (PyTorch uses the Apple GPU via MPS on Mac, CUDA on Kaggle)
+torch
+torchvision
+timm
+
+# Explainability
+grad-cam
+
+# Retrieval
+faiss-cpu
+
+# Agent (added later)
+langgraph
+langchain-ollama
+pydantic
+
+# Testing
+pytest
