@@ -1,0 +1,41 @@
+
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Dataset files
+data/raw/**
+data/processed/**
+data/masks/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/masks/.gitkeep
+
+# Model weights and checkpoints
+checkpoints/**
+!checkpoints/.gitkeep
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Generated experiment outputs
+outputs/**
+!outputs/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Editor-specific local settings
+.vscode/
