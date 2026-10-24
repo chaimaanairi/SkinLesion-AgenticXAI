@@ -247,3 +247,14 @@ Class proportions are approximately preserved where group constraints permit. Fo
 - The 2,004 held-out test images are excluded from cross-validation.
 - Manifests: data/splits/cv/ (cv_manifest.csv, cv_summary.json,
   fold_k_train.csv and fold_k_val.csv for k = 0–4).
+
+  ### Preprocessing (Phase 1 — Task 6)
+- Both models use timm and the evaluation preprocessing of their pretrained weights
+  (`resolve_model_data_config` + `create_transform(is_training=False)`).
+- Xception (legacy_xception.tf_in1k): 299x299, bicubic, mean/std 0.5, crop_pct 0.8975.
+- ViT-B/16 (vit_base_patch16_224.augreg2_in21k_ft_in1k): 224x224, bicubic,
+  mean/std 0.5, crop_pct 0.9.
+- Shorter side resized, then centre crop (no aspect-ratio distortion);
+  EXIF orientation corrected and images converted to RGB.
+
+  
