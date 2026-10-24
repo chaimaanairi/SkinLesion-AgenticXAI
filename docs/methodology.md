@@ -236,3 +236,14 @@ For each fold, four partitions are used for training and the remaining partition
 The fold assignments are persisted as CSV manifests and will be reused unchanged for both Xception and ViT experiments, enabling paired comparisons under identical data partitions.
 
 Class proportions are approximately preserved where group constraints permit. Fold-specific preprocessing statistics, class weights, and training augmentations will be derived exclusively from each fold's training partition.
+
+### Cross-validation folds (Phase 1 — Task 5)
+
+- Method: StratifiedGroupKFold (5 folds, shuffle, seed 42) on the 8,011
+  development images; groups = lesion_id, stratified by dx.
+- Validation fold sizes: 1,602–1,603 images (20.0% each); training: 6,408–6,409.
+- Every lesion belongs to exactly one fold; 0 shared lesions between training
+  and validation in every round; all 7 classes present in every fold.
+- The 2,004 held-out test images are excluded from cross-validation.
+- Manifests: data/splits/cv/ (cv_manifest.csv, cv_summary.json,
+  fold_k_train.csv and fold_k_val.csv for k = 0–4).
