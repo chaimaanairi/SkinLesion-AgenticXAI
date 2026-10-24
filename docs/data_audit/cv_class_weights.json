@@ -1,0 +1,126 @@
+{
+  "method": "inverse_frequency",
+  "formula": "N_train / (7 * class_count)",
+  "class_order": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "source": "data/splits/cv/fold_{k}_train.csv",
+  "folds": {
+    "0": {
+      "training_images": 6408,
+      "validation_images": 1603,
+      "training_class_counts": {
+        "akiec": 209,
+        "bcc": 329,
+        "bkl": 703,
+        "df": 73,
+        "mel": 713,
+        "nv": 4291,
+        "vasc": 90
+      },
+      "class_weights": {
+        "akiec": 4.380041,
+        "bcc": 2.782458,
+        "bkl": 1.302174,
+        "df": 12.540117,
+        "mel": 1.283911,
+        "nv": 0.213337,
+        "vasc": 10.171429
+      }
+    },
+    "1": {
+      "training_images": 6409,
+      "validation_images": 1602,
+      "training_class_counts": {
+        "akiec": 209,
+        "bcc": 328,
+        "bkl": 704,
+        "df": 74,
+        "mel": 713,
+        "nv": 4291,
+        "vasc": 90
+      },
+      "class_weights": {
+        "akiec": 4.380725,
+        "bcc": 2.791376,
+        "bkl": 1.300528,
+        "df": 12.372587,
+        "mel": 1.284111,
+        "nv": 0.21337,
+        "vasc": 10.173016
+      }
+    },
+    "2": {
+      "training_images": 6409,
+      "validation_images": 1602,
+      "training_class_counts": {
+        "akiec": 209,
+        "bcc": 329,
+        "bkl": 703,
+        "df": 73,
+        "mel": 712,
+        "nv": 4292,
+        "vasc": 91
+      },
+      "class_weights": {
+        "akiec": 4.380725,
+        "bcc": 2.782892,
+        "bkl": 1.302378,
+        "df": 12.542074,
+        "mel": 1.285915,
+        "nv": 0.21332,
+        "vasc": 10.061224
+      }
+    },
+    "3": {
+      "training_images": 6409,
+      "validation_images": 1602,
+      "training_class_counts": {
+        "akiec": 208,
+        "bcc": 329,
+        "bkl": 703,
+        "df": 74,
+        "mel": 713,
+        "nv": 4291,
+        "vasc": 91
+      },
+      "class_weights": {
+        "akiec": 4.401786,
+        "bcc": 2.782892,
+        "bkl": 1.302378,
+        "df": 12.372587,
+        "mel": 1.284111,
+        "nv": 0.21337,
+        "vasc": 10.061224
+      }
+    },
+    "4": {
+      "training_images": 6409,
+      "validation_images": 1602,
+      "training_class_counts": {
+        "akiec": 209,
+        "bcc": 329,
+        "bkl": 703,
+        "df": 74,
+        "mel": 713,
+        "nv": 4291,
+        "vasc": 90
+      },
+      "class_weights": {
+        "akiec": 4.380725,
+        "bcc": 2.782892,
+        "bkl": 1.302378,
+        "df": 12.372587,
+        "mel": 1.284111,
+        "nv": 0.21337,
+        "vasc": 10.173016
+      }
+    }
+  }
+}

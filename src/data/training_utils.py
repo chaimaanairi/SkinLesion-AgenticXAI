@@ -14,12 +14,12 @@ from pathlib import Path
 
 import pandas as pd
 import torch
-from PIL import ImageOps
+
 from torchvision import transforms as T
 from torchvision.transforms import InterpolationMode
 
 from src import config
-from src.data.transforms import get_transform
+from src.data.transforms import ensure_rgb, get_transform
 
 CLASSES = ("akiec", "bcc", "bkl", "df", "mel", "nv", "vasc")
 N_FOLDS = 5
@@ -28,19 +28,20 @@ CV_DIR = config.ROOT / "data" / "splits" / "cv"
 
 
 def get_training_transform(model_name: str):
-    """Apply moderate random augmentation before model preprocessing."""
+    """Apply moderate training-only augmentation before preprocessing."""
     name = model_name.strip().lower()
 
-    # Validate the model identifier when constructing the pipeline.
     evaluation_transform = get_transform(name)
 
     return T.Compose(
         [
-            T.Lambda(lambda image: ImageOps.exif_transpose(image).convert("RGB")),
+            T.Lambda(ensure_rgb),
             T.RandomHorizontalFlip(p=0.5),
             T.RandomVerticalFlip(p=0.5),
-            T.RandomRotation(
+            T.RandomAffine(
                 degrees=10,
+                translate=(0.05, 0.05),
+                scale=(0.9, 1.1),
                 interpolation=InterpolationMode.BICUBIC,
                 fill=(128, 128, 128),
             ),

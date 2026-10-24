@@ -1,8 +1,6 @@
-"""Tests for HAM10000 training augmentation and class weighting.
+"""Tests for HAM10000 training augmentation and class weighting."""
 
-Run:
-    python -m pytest tests/test_training_utils.py -v
-"""
+import pickle
 
 import pandas as pd
 import pytest
@@ -41,6 +39,21 @@ def test_validation_transform_is_deterministic(model_name):
     transform = get_evaluation_transform(model_name)
 
     assert torch.equal(transform(image), transform(image))
+
+
+@pytest.mark.parametrize("model_name", ["xception", "vit"])
+def test_training_transform_is_picklable(model_name):
+    """Training transforms must support macOS spawned workers."""
+    transform = get_training_transform(model_name)
+
+    serialized = pickle.dumps(transform)
+    restored = pickle.loads(serialized)
+
+    image = Image.new("RGB", (600, 450), color=(140, 90, 60))
+    output = restored(image)
+
+    assert output.shape == EXPECTED_SHAPES[model_name]
+    assert torch.isfinite(output).all()
 
 
 def test_class_weights_follow_training_frequencies():
