@@ -209,3 +209,11 @@ Generated reports: `docs/data_audit/`.
   share a similar layout (central lesion, dermatoscope vignette). No true duplicates found.
 - Decision: split by lesion_id without additional grouping.
 
+### Perceptual Near-Duplicate Screening
+
+A supplementary near-duplicate analysis was conducted using 64-bit difference hashing (dHash) with a maximum Hamming distance of four. All 50,145,105 unique image pairs were evaluated, producing 17,272 cross-lesion similarity candidates.
+
+Among these, 44 pairs had a Hamming distance of zero. An initial visual screening of these 44 pairs did not identify obvious duplicate photographs, despite identical dHash fingerprints. This demonstrates that dHash collisions can occur between visually different dermoscopic images.
+
+No images were excluded or lesion identifiers merged on the basis of perceptual hashing alone. The remaining candidate pairs were not exhaustively reviewed, and undetected cross-lesion near-duplicates remain a potential limitation. Subsequent dataset partitioning will preserve lesion-level grouping to prevent known same-lesion images from crossing data partitions.
+
