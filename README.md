@@ -36,7 +36,7 @@ pytest -q                            # checks there is no lesion leakage
 
 ## Roadmap
 
-1. Data preparation + lesion-level splits ✅
+1. Data preparation + lesion-level splits 
 2. Fine-tuning Xception and ViT-B/16 (5-fold CV, then final models)
 3. Ensemble + model agreement
 4. Grad-CAM / ViT attribution + lesion overlap score
