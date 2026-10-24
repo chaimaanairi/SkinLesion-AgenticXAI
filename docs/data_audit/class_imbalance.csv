@@ -1,0 +1,8 @@
+diagnosis,image_count,percentage,relative_frequency
+nv,6705,66.95,0.669496
+mel,1113,11.11,0.111133
+bkl,1099,10.97,0.109735
+bcc,514,5.13,0.051323
+akiec,327,3.27,0.032651
+vasc,142,1.42,0.014179
+df,115,1.15,0.011483

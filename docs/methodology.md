@@ -148,3 +148,22 @@ Every experiment must record:
 - Execution status
 
 This document will be updated as experiments are completed.
+
+## Data Quality Assessment
+
+The HAM10000 dataset underwent an image-level integrity assessment before dataset partitioning.
+
+All 10,015 JPEG images were successfully decoded, and no unreadable images or unexpected image formats were detected.
+
+SHA-256 hashing identified four records belonging to exact duplicate-image groups. No exact duplicate group spanned multiple lesion identifiers. The duplicate records will be retained in the original dataset, and their relationships will be documented before model development.
+
+The diagnostic class distribution was highly imbalanced. Melanocytic nevi accounted for 66.95% of the images, whereas dermatofibroma accounted for 1.15%. Consequently, classification performance will be evaluated using macro-averaged metrics, balanced accuracy, and per-class recall in addition to overall accuracy.
+
+These checks identify byte-identical files but do not establish the absence of visually near-duplicate images with different encodings or crops. Lesion-level grouping will be used to prevent images of the same recorded lesion from crossing dataset partitions.
+
+## Duplicate screening (Phase 1, Task 3)
+- Exact duplicates (SHA-256): 2 pairs, both within the same lesion; 0 across lesions.
+- Near duplicates (64-bit dHash, Hamming distance <= 4): 17,272 cross-lesion candidates.
+  The 44 pairs at distance 0 were inspected visually: all are different lesions that
+  share a similar layout (central lesion, dermatoscope vignette). No true duplicates found.
+- Decision: split by lesion_id without additional grouping.
