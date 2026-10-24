@@ -5,8 +5,9 @@ scikit-learn
 matplotlib
 pillow
 tqdm
+kagglehub
 
-# Deep learning (PyTorch uses the Apple GPU via MPS on Mac, CUDA on Kaggle)
+# Deep learning (PyTorch uses the Apple GPU via MPS on Mac, CUDA on Colab)
 torch
 torchvision
 timm
@@ -22,5 +23,6 @@ langgraph
 langchain-ollama
 pydantic
 
-# Testing
+# Development tools
 pytest
+ruff

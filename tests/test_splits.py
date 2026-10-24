@@ -1,4 +1,5 @@
 """Checks that the split logic never leaks a lesion across splits or folds."""
+
 import numpy as np
 import pandas as pd
 
@@ -13,8 +14,14 @@ def fake_metadata(n_lesions=600, seed=0):
     for i in range(n_lesions):
         dx = rng.choice(config.CLASSES, p=probs)
         for j in range(rng.integers(1, 4)):  # 1-3 images per lesion
-            rows.append({"image_id": f"IMG_{i}_{j}", "lesion_id": f"LES_{i}",
-                         "dx": dx, "label": config.CLASS_TO_IDX[dx]})
+            rows.append(
+                {
+                    "image_id": f"IMG_{i}_{j}",
+                    "lesion_id": f"LES_{i}",
+                    "dx": dx,
+                    "label": config.CLASS_TO_IDX[dx],
+                }
+            )
     return pd.DataFrame(rows)
 
 
@@ -25,7 +32,13 @@ def test_no_leakage_and_sizes():
 
     test_share = (splits["split"] == "test").mean()
     assert 0.15 < test_share < 0.25
-    assert sorted(splits.loc[splits["split"] == "trainval", "fold"].unique()) == [0, 1, 2, 3, 4]
+    assert sorted(splits.loc[splits["split"] == "trainval", "fold"].unique()) == [
+        0,
+        1,
+        2,
+        3,
+        4,
+    ]
     assert (splits.loc[splits["split"] == "test", "fold"] == -1).all()
 
 

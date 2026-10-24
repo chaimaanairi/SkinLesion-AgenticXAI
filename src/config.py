@@ -1,4 +1,5 @@
 """Central configuration: paths, classes and global settings."""
+
 from pathlib import Path
 
 # ---------- Paths ----------
@@ -37,6 +38,6 @@ CLASS_NAMES = {
 
 # ---------- Experiment settings ----------
 SEED = 42
-N_FOLDS = 5          # cross-validation folds inside the 80% train/val set
+N_FOLDS = 5  # cross-validation folds inside the 80% train/val set
 TEST_FRACTION = 0.2  # held-out test set (lesion-level)
 IMAGE_SIZE = 224

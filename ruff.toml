@@ -1,0 +1,27 @@
+
+# Ruff configuration for SkinLesion-AgenticXAI
+
+target-version = "py312"
+line-length = 88
+
+extend-exclude = [
+    ".venv",
+    "data",
+    "checkpoints",
+    "outputs",
+]
+
+[lint]
+select = [
+    "E4",   # Import errors
+    "E7",   # Statement errors
+    "E9",   # Runtime/syntax-related errors
+    "F",    # Pyflakes
+    "I",    # Import sorting
+    "B",    # Common bug patterns
+    "UP",   # Modern Python practices
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
