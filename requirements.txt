@@ -1,7 +1,7 @@
 # Core
 numpy
 pandas
-scikit-learn
+scikit - learn
 matplotlib
 pillow
 tqdm
@@ -13,14 +13,14 @@ torchvision
 timm
 
 # Explainability
-grad-cam
+grad - cam
 
 # Retrieval
-faiss-cpu
+faiss - cpu
 
 # Agent (added later)
 langgraph
-langchain-ollama
+langchain - ollama
 pydantic
 
 # Development tools
