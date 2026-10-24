@@ -217,3 +217,10 @@ Among these, 44 pairs had a Hamming distance of zero. An initial visual screenin
 
 No images were excluded or lesion identifiers merged on the basis of perceptual hashing alone. The remaining candidate pairs were not exhaustively reviewed, and undetected cross-lesion near-duplicates remain a potential limitation. Subsequent dataset partitioning will preserve lesion-level grouping to prevent known same-lesion images from crossing data partitions.
 
+### Development and Held-Out Test Partitioning
+
+HAM10000 was partitioned using stratified group-aware splitting with `lesion_id` as the grouping variable and `dx` as the stratification target. `StratifiedGroupKFold` was configured with five folds, shuffling enabled, and random seed 42. Fold 0 was designated as the held-out test partition.
+
+The resulting development set contained 8,011 images (79.99%), and the test set contained 2,004 images (20.01%). All seven diagnostic classes were represented in both partitions, and no lesion identifiers overlapped between development and test.
+
+The held-out test partition was fixed before model training and will not be used for hyperparameter tuning, cross-validation, or model selection. This lesion-level grouping prevents photographs sharing a recorded lesion ID from crossing partitions, although unidentified cross-lesion duplicates remain a potential limitation.
