@@ -91,7 +91,9 @@ def validate_folds(
         raise RuntimeError("Fold manifest does not cover all development images.")
 
     if set(folds["fold"]) != set(range(N_FOLDS)):
-        raise RuntimeError(f"Expected folds 0-{N_FOLDS - 1}, found {sorted(set(folds['fold']))}.")
+        raise RuntimeError(
+            f"Expected folds 0-{N_FOLDS - 1}, found {sorted(set(folds['fold']))}."
+        )
 
     # Each lesion must belong to exactly one fold.
     folds_per_lesion = folds.groupby("lesion_id")["fold"].nunique()
