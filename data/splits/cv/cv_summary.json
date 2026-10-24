@@ -1,0 +1,104 @@
+{
+  "dataset": "HAM10000",
+  "created_at_utc": "2026-10-24T12:45:50.687925+00:00",
+  "method": "StratifiedGroupKFold",
+  "random_seed": 42,
+  "n_folds": 5,
+  "group_column": "lesion_id",
+  "stratification_column": "dx",
+  "source": "data/splits/development.csv",
+  "development_images": 8011,
+  "held_out_test_images_excluded": 2004,
+  "folds": [
+    {
+      "fold": 0,
+      "training_images": 6408,
+      "validation_images": 1603,
+      "training_lesions": 4779,
+      "validation_lesions": 1196,
+      "validation_percentage": 20.01,
+      "validation_class_counts": {
+        "akiec": 52,
+        "bcc": 82,
+        "bkl": 176,
+        "df": 19,
+        "mel": 178,
+        "nv": 1073,
+        "vasc": 23
+      },
+      "shared_lesions": 0
+    },
+    {
+      "fold": 1,
+      "training_images": 6409,
+      "validation_images": 1602,
+      "training_lesions": 4781,
+      "validation_lesions": 1194,
+      "validation_percentage": 20.0,
+      "validation_class_counts": {
+        "akiec": 52,
+        "bcc": 83,
+        "bkl": 175,
+        "df": 18,
+        "mel": 178,
+        "nv": 1073,
+        "vasc": 23
+      },
+      "shared_lesions": 0
+    },
+    {
+      "fold": 2,
+      "training_images": 6409,
+      "validation_images": 1602,
+      "training_lesions": 4780,
+      "validation_lesions": 1195,
+      "validation_percentage": 20.0,
+      "validation_class_counts": {
+        "akiec": 52,
+        "bcc": 82,
+        "bkl": 176,
+        "df": 19,
+        "mel": 179,
+        "nv": 1072,
+        "vasc": 22
+      },
+      "shared_lesions": 0
+    },
+    {
+      "fold": 3,
+      "training_images": 6409,
+      "validation_images": 1602,
+      "training_lesions": 4779,
+      "validation_lesions": 1196,
+      "validation_percentage": 20.0,
+      "validation_class_counts": {
+        "akiec": 53,
+        "bcc": 82,
+        "bkl": 176,
+        "df": 18,
+        "mel": 178,
+        "nv": 1073,
+        "vasc": 22
+      },
+      "shared_lesions": 0
+    },
+    {
+      "fold": 4,
+      "training_images": 6409,
+      "validation_images": 1602,
+      "training_lesions": 4781,
+      "validation_lesions": 1194,
+      "validation_percentage": 20.0,
+      "validation_class_counts": {
+        "akiec": 52,
+        "bcc": 82,
+        "bkl": 176,
+        "df": 18,
+        "mel": 178,
+        "nv": 1073,
+        "vasc": 23
+      },
+      "shared_lesions": 0
+    }
+  ]
+}

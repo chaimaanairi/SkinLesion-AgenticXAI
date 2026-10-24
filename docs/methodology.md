@@ -224,3 +224,15 @@ HAM10000 was partitioned using stratified group-aware splitting with `lesion_id`
 The resulting development set contained 8,011 images (79.99%), and the test set contained 2,004 images (20.01%). All seven diagnostic classes were represented in both partitions, and no lesion identifiers overlapped between development and test.
 
 The held-out test partition was fixed before model training and will not be used for hyperparameter tuning, cross-validation, or model selection. This lesion-level grouping prevents photographs sharing a recorded lesion ID from crossing partitions, although unidentified cross-lesion duplicates remain a potential limitation.
+
+### Five-Fold Group-Aware Cross-Validation
+
+Five-fold stratified group-aware cross-validation was configured exclusively on the fixed HAM10000 development partition (8,011 images). The held-out test partition (2,004 images) was excluded from cross-validation and model selection.
+
+`StratifiedGroupKFold` was configured with five folds, shuffling enabled, and random seed 42. Diagnostic labels (`dx`) were used for approximate class stratification, and lesion identifiers (`lesion_id`) were used to enforce group separation.
+
+For each fold, four partitions are used for training and the remaining partition for validation. Every development image is assigned to exactly one validation fold, and all images belonging to the same recorded lesion remain in that fold.
+
+The fold assignments are persisted as CSV manifests and will be reused unchanged for both Xception and ViT experiments, enabling paired comparisons under identical data partitions.
+
+Class proportions are approximately preserved where group constraints permit. Fold-specific preprocessing statistics, class weights, and training augmentations will be derived exclusively from each fold's training partition.
