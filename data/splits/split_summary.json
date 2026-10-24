@@ -1,0 +1,15 @@
+{
+  "dataset": "HAM10000",
+  "created_at_utc": "2026-10-24T12:39:46.355629+00:00",
+  "method": "StratifiedGroupKFold",
+  "random_seed": 42,
+  "n_splits": 5,
+  "test_fold": 0,
+  "total_images": 10015,
+  "total_lesions": 7470,
+  "development_images": 8011,
+  "test_images": 2004,
+  "development_percentage": 79.99,
+  "test_percentage": 20.01,
+  "shared_lesion_ids": 0
+}
