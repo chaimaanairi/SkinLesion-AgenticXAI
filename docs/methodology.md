@@ -269,3 +269,10 @@ The preprocessing pipelines were verified using 13 automated tests covering outp
 
 Random data augmentation is excluded from validation and test preprocessing and will be implemented separately for training.
 
+### Training augmentation (Phase 1 — Task 7)
+- Training only: horizontal/vertical flips (p=0.5), RandomAffine (rotation ±10°,
+  translation ±5%, scale 0.9–1.1, grey fill), ColorJitter (brightness, contrast,
+  saturation ±10%), followed by the model's evaluation preprocessing.
+- Validation and test: evaluation preprocessing only (deterministic).
+- Visual check: outputs/figures/augmentation_xception.png and augmentation_vit.png.
+
