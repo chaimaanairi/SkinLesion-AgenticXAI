@@ -257,4 +257,15 @@ Class proportions are approximately preserved where group constraints permit. Fo
 - Shorter side resized, then centre crop (no aspect-ratio distortion);
   EXIF orientation corrected and images converted to RGB.
 
-  
+  ### Model-Specific Image Preprocessing
+
+Two pretrained image-classification architectures were selected: original Xception (`legacy_xception.tf_in1k`) and ViT-B/16 (`vit_base_patch16_224.augreg2_in21k_ft_in1k`), both implemented using `timm`.
+
+Deterministic preprocessing was constructed from each architecture's model-specific data configuration. Xception uses 299 × 299 input images with bicubic interpolation, center cropping (`crop_pct = 0.8975`), and channel-wise normalization with mean and standard deviation of 0.5. ViT-B/16 uses 224 × 224 input images, bicubic interpolation, center cropping (`crop_pct = 0.9`), and the same normalization values.
+
+Image orientation is corrected using EXIF metadata when applicable, and images are converted to RGB before tensor conversion.
+
+The preprocessing pipelines were verified using 13 automated tests covering output dimensions, tensor data types, finite values, deterministic behavior, grayscale compatibility, and input validation.
+
+Random data augmentation is excluded from validation and test preprocessing and will be implemented separately for training.
+
