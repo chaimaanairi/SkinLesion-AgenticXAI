@@ -161,9 +161,51 @@ The diagnostic class distribution was highly imbalanced. Melanocytic nevi accoun
 
 These checks identify byte-identical files but do not establish the absence of visually near-duplicate images with different encodings or crops. Lesion-level grouping will be used to prevent images of the same recorded lesion from crossing dataset partitions.
 
+
+### 1 Image integrity
+
+All 10,015 images were fully decoded. No unreadable files or unexpected
+formats were found (all JPEG).
+
+### 2 Exact duplicates
+
+SHA-256 hashing identified 2 pairs of byte-identical images (4 records).
+Both pairs belong to the same lesion, so lesion-level splitting keeps each
+pair within one partition. No exact duplicate spans multiple lesion IDs.
+The records are retained.
+
+### 3 Near duplicates
+
+Byte hashing cannot detect re-encoded or edited copies, so a perceptual
+screening was added:
+
+- Method: 64-bit difference hash (dHash), Hamming distance <= 4,
+  all 50,145,105 image pairs compared.
+- Result: 17,272 cross-lesion candidate pairs; 8,590 of them have
+  different diagnoses, indicating mostly false positives.
+- The 44 cross-lesion pairs with distance 0 were inspected visually.
+  All showed different lesions (different shape, colour, hair and skin
+  texture) that only share a similar overall layout: a central lesion,
+  surrounding skin and the circular dermatoscope vignette.
+- Decision: no additional grouping; the split uses `lesion_id`.
+- Limitation: this screening reduces, but cannot rule out, residual
+  near-duplication.
+
+### 4 Class imbalance
+
+The class distribution is highly imbalanced: melanocytic nevi account for
+66.95% of images and dermatofibroma for 1.15% (about 58:1). A classifier
+that always predicts "nv" would reach about 67% accuracy. Performance is
+therefore evaluated with macro-averaged metrics, balanced accuracy,
+per-class recall and melanoma recall, in addition to overall accuracy,
+and training uses class weights computed from the training data only.
+
+Generated reports: `docs/data_audit/`.
+
 ## Duplicate screening (Phase 1, Task 3)
 - Exact duplicates (SHA-256): 2 pairs, both within the same lesion; 0 across lesions.
 - Near duplicates (64-bit dHash, Hamming distance <= 4): 17,272 cross-lesion candidates.
   The 44 pairs at distance 0 were inspected visually: all are different lesions that
   share a similar layout (central lesion, dermatoscope vignette). No true duplicates found.
 - Decision: split by lesion_id without additional grouping.
+
