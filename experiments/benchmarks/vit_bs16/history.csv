@@ -1,0 +1,2 @@
+epoch,stage,train_loss,train_images_processed,train_batches_processed,train_seconds,train_images_per_second,val_loss,val_seconds,validation_images_evaluated,n_samples,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,macro_auc,melanoma_recall
+1,finetuning,2.037806487083435,480,30,30.296089749987004,15.843628797020115,1.46152663230896,8.31891058300971,160,160,0.41875,0.3188492063492063,0.1786045997346307,0.2732993197278911,0.170516526091214,0.44064083247789665,,0.875

@@ -276,3 +276,12 @@ Random data augmentation is excluded from validation and test preprocessing and 
 - Validation and test: evaluation preprocessing only (deterministic).
 - Visual check: outputs/figures/augmentation_xception.png and augmentation_vit.png.
 
+### Pilot Training and Computational Feasibility
+
+Initial transfer-learning experiments were conducted on an Apple Silicon MacBook Pro using the PyTorch MPS backend. Original Xception and ViT-B/16 were each trained for three epochs on HAM10000 cross-validation Fold 0, consisting of 6,408 training images and 1,603 validation images.
+
+Xception was trained with a batch size of 32 and four data-loading workers; ViT-B/16 used a batch size of 8 and two workers. Both models underwent one classifier-only warm-up epoch followed by two epochs of full-network fine-tuning.
+
+Measured full-network training throughput averaged approximately 23.0 images per second for Xception and 16.3 images per second for ViT-B/16, excluding validation and checkpoint-writing time. Both configurations completed successfully without reported out-of-memory errors.
+
+These results establish feasible baseline configurations for subsequent five-fold cross-validation. Because batch sizes and worker configurations differed, the throughput measurements should not be interpreted as an architecture-controlled speed comparison.
