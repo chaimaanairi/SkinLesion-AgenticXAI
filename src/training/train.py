@@ -466,6 +466,9 @@ def main() -> None:
 
         freeze_backbone = epoch < args.freeze_epochs
 
+        if epoch == args.freeze_epochs:
+            epochs_without_improvement = 0
+
         set_trainable_layers(
             model,
             freeze_backbone=freeze_backbone,
