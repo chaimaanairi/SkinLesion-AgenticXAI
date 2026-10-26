@@ -1,4 +1,3 @@
-
 """Model factory for original XceptionNet and ViT-B/16.
 
 Phase 2 - CNN and Vision Transformer training.
@@ -51,10 +50,7 @@ def create_model(
     name = model_name.strip().lower()
 
     if name not in MODEL_NAMES:
-        raise ValueError(
-            f"Unknown model: {model_name!r}. "
-            "Choose 'xception' or 'vit'."
-        )
+        raise ValueError(f"Unknown model: {model_name!r}. Choose 'xception' or 'vit'.")
 
     if not isinstance(num_classes, int) or num_classes < 2:
         raise ValueError("num_classes must be an integer >= 2")
@@ -112,20 +108,14 @@ def parameter_groups(
     head_ids = {id(parameter) for parameter in head_params}
 
     backbone_params = [
-        parameter
-        for parameter in model.parameters()
-        if id(parameter) not in head_ids
+        parameter for parameter in model.parameters() if id(parameter) not in head_ids
     ]
 
     if not head_params:
-        raise RuntimeError(
-            "The model has no identifiable classification head"
-        )
+        raise RuntimeError("The model has no identifiable classification head")
 
     if not backbone_params:
-        raise RuntimeError(
-            "The model has no identifiable backbone parameters"
-        )
+        raise RuntimeError("The model has no identifiable backbone parameters")
 
     return [
         {

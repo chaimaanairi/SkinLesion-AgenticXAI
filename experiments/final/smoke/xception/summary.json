@@ -1,0 +1,9 @@
+{
+  "model": "xception",
+  "finished_at_utc": "2026-10-26T19:39:25.277868+00:00",
+  "epochs": 2,
+  "development_images": 8011,
+  "final_train_loss": 1.9805397590001423,
+  "total_minutes": 0.2,
+  "smoke": true
+}

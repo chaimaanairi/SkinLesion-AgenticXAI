@@ -1,0 +1,20 @@
+[
+  {
+    "epoch": 1,
+    "stage": "head_warmup",
+    "train_loss": 2.025635083516439,
+    "train_images_processed": 96,
+    "train_batches_processed": 3,
+    "train_seconds": 8.543192165991059,
+    "train_images_per_second": 11.237017514619309
+  },
+  {
+    "epoch": 2,
+    "stage": "finetuning",
+    "train_loss": 1.9805397590001423,
+    "train_images_processed": 96,
+    "train_batches_processed": 3,
+    "train_seconds": 5.930246292002266,
+    "train_images_per_second": 16.188197803768944
+  }
+]

@@ -1,4 +1,3 @@
-
 """Classification metrics for HAM10000.
 
 Phase 2 - CNN and Vision Transformer training.
@@ -129,20 +128,12 @@ def compute_metrics(
         except ValueError:
             macro_auc = None
 
-    melanoma_recall = (
-        per_class[MELANOMA]["recall"]
-        if MELANOMA in per_class
-        else None
-    )
+    melanoma_recall = per_class[MELANOMA]["recall"] if MELANOMA in per_class else None
 
     return {
         "n_samples": int(n_samples),
-        "accuracy": float(
-            accuracy_score(y_true, predictions)
-        ),
-        "balanced_accuracy": float(
-            balanced_accuracy_score(y_true, predictions)
-        ),
+        "accuracy": float(accuracy_score(y_true, predictions)),
+        "balanced_accuracy": float(balanced_accuracy_score(y_true, predictions)),
         "macro_precision": float(precision.mean()),
         "macro_recall": float(recall.mean()),
         "macro_f1": float(

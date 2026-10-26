@@ -181,7 +181,9 @@ def main() -> None:
     final_temperature = fit_temperature(y, probs)
     final_threshold = choose_threshold(y, apply_temperature(probs, final_temperature))
 
-    print(f"\n========== {args.model.upper()} CALIBRATION (OOF, cross-fitted) ==========")
+    print(
+        f"\n========== {args.model.upper()} CALIBRATION (OOF, cross-fitted) =========="
+    )
     print("\nPer-fold fitted parameters:")
     print(pd.DataFrame(per_fold).to_string(index=False, float_format="{:.3f}".format))
 
@@ -213,7 +215,10 @@ def main() -> None:
         },
         "crossfit_per_fold": per_fold,
         "crossfit_calibration": {"before": before, "after": after, "n_bins": N_BINS},
-        "crossfit_decisions": {"argmax": argmax_metrics, "mel_threshold": threshold_metrics},
+        "crossfit_decisions": {
+            "argmax": argmax_metrics,
+            "mel_threshold": threshold_metrics,
+        },
     }
     out = config.ROOT / "experiments" / "cv" / args.model / "calibration.json"
     with out.open("w", encoding="utf-8") as file:
