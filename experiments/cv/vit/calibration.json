@@ -1,0 +1,61 @@
+{
+  "model": "vit",
+  "temperature": 2.770306313488245,
+  "mel_threshold": 0.28,
+  "selection_rule": {
+    "temperature": "minimise NLL on OOF predictions",
+    "mel_threshold": "lowest t in [0.05, 0.5] with macro-F1 >= argmax macro-F1 - 0.01"
+  },
+  "crossfit_per_fold": [
+    {
+      "held_out_fold": 0,
+      "temperature": 3.023668863223348,
+      "mel_threshold": 0.26
+    },
+    {
+      "held_out_fold": 1,
+      "temperature": 2.3566074994461075,
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 2,
+      "temperature": 2.669076860926833,
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 3,
+      "temperature": 2.717518541094387,
+      "mel_threshold": 0.27
+    },
+    {
+      "held_out_fold": 4,
+      "temperature": 3.1404295864339336,
+      "mel_threshold": 0.27
+    }
+  ],
+  "crossfit_calibration": {
+    "before": {
+      "nll": 0.8902508386965131,
+      "ece": 0.10796007788542457
+    },
+    "after": {
+      "nll": 0.5580243269250462,
+      "ece": 0.059514045886812375
+    },
+    "n_bins": 15
+  },
+  "crossfit_decisions": {
+    "argmax": {
+      "macro_f1": 0.7460527357270672,
+      "balanced_accuracy": 0.7582944809543656,
+      "melanoma_recall": 0.6734006734006734,
+      "melanoma_precision": 0.5597014925373134
+    },
+    "mel_threshold": {
+      "macro_f1": 0.7353617082909941,
+      "balanced_accuracy": 0.7521218532426032,
+      "melanoma_recall": 0.7530864197530864,
+      "melanoma_precision": 0.44733333333333336
+    }
+  }
+}

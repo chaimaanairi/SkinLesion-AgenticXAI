@@ -17,3 +17,17 @@ Hardware: MacBook Pro M5, 16 GB unified memory, Apple MPS, full precision (float
   and this cuts the ViT checkpoint from 982 MB to ~330 MB.
 - Benchmark runs (limited batches) are kept in experiments/benchmarks/ and are not
   used for performance reporting.
+
+  ## Phase 2 — Final training configuration decision
+
+**Decision:** Use the complete HAM10000 development partition (8,011 images) to train one final Xception model and one final ViT-B/16 model, preserving the held-out test partition (2,004 images) for independent evaluation.
+
+**Evidence:** Five-fold lesion-grouped cross-validation produced mean macro-F1 values of 0.733 ± 0.017 for Xception and 0.747 ± 0.023 for ViT-B/16. The fold-specific best epochs were 6, 14, 16, 8, and 13 for Xception, and 5, 12, 7, 7, and 4 for ViT-B/16.
+
+**Training-duration rule:** Select the median of the five best validation epochs for each architecture. This yields 13 epochs for Xception and 7 epochs for ViT-B/16, including one classifier-only warm-up epoch.
+
+**Fixed settings:** Xception uses batch size 32, four data-loading workers, backbone learning rate 1e-4, and head learning rate 1e-3. ViT-B/16 uses batch size 8, two data-loading workers, backbone learning rate 1e-5, and head learning rate 1e-4. Both use random seed 42, class-weighted cross-entropy, and the same previously established data-augmentation strategy.
+
+**Final training and evaluation:** Initialize both architectures from their original pretrained weights and train on the entire development partition. Do not use early stopping or the held-out test partition for hyperparameter selection. Save the final-epoch model weights, then evaluate each model once on the untouched test partition using accuracy, balanced accuracy, macro-F1, weighted-F1, macro ROC-AUC, melanoma recall, and per-class metrics.
+
+**Limitations:** Training configurations were selected using preliminary pilots and cross-validation rather than an exhaustive hyperparameter search. Median-best-epoch selection is a pragmatic rule and does not guarantee optimal performance on the final development training set.
