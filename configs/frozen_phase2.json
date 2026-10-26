@@ -1,0 +1,55 @@
+{
+  "frozen_at": "2026-10-26",
+  "purpose": "Phase 2 frozen experiment configuration. Every value was chosen on development data only (5-fold CV / OOF predictions). The test set is evaluated once, after this file is committed, and nothing here changes afterwards.",
+  "data": {
+    "dataset": "HAM10000",
+    "split": "lesion-level StratifiedGroupKFold (groups = lesion_id, stratified by dx), seed 42, fold 0 = held-out test",
+    "development_images": 8011,
+    "test_images": 2004,
+    "cv_folds": 5,
+    "classes": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]
+  },
+  "common_training": {
+    "seed": 42,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "drop_rate": 0.3,
+    "loss": "cross-entropy with balanced class weights computed from training labels",
+    "gradient_clipping": 1.0,
+    "head_warmup_epochs": 1,
+    "precision": "float32",
+    "device": "Apple MPS (MacBook Pro M5, 16 GB)"
+  },
+  "models": {
+    "xception": {
+      "timm_name": "legacy_xception.tf_in1k",
+      "input_size": 299,
+      "batch_size": 32,
+      "backbone_lr": 0.0001,
+      "head_lr": 0.001,
+      "final_epochs": 13,
+      "temperature": 2.454,
+      "mel_threshold": 0.27,
+      "cv_macro_f1": "0.733 ± 0.017"
+    },
+    "vit": {
+      "timm_name": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+      "input_size": 224,
+      "batch_size": 8,
+      "backbone_lr": 0.00001,
+      "head_lr": 0.0001,
+      "final_epochs": 7,
+      "temperature": 2.770,
+      "mel_threshold": 0.28,
+      "cv_macro_f1": "0.747 ± 0.023"
+    }
+  },
+  "selection_rules": {
+    "checkpoint_in_cv": "best validation macro-F1, early stopping patience 4",
+    "final_epochs": "median best epoch over the 5 CV folds (including the warm-up epoch)",
+    "temperature": "single T minimising NLL on all OOF predictions",
+    "mel_threshold": "lowest t in [0.05, 0.50] whose OOF macro-F1 is within 0.01 of argmax; predict mel if p(mel) >= t"
+  },
+  "final_training": "each model is retrained once on the full development set for final_epochs, without validation or early stopping; the last epoch is kept",
+  "test_reporting": "report both argmax and mel-threshold decisions, and ECE before/after temperature scaling"
+}
