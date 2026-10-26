@@ -172,3 +172,21 @@ acc 0.816 | bal_acc 0.694 | macro_f1 0.681 | mel_recall 0.542 | auc 0.953
 ========== EPOCH 19/20 ==========
 Training stage: finetuning
   Batch 100: mean training loss = 0.0537
+  Batch 200: mean training loss = 0.0583
+Training loss: 0.0583
+Validation loss: 1.0810
+acc 0.828 | bal_acc 0.685 | macro_f1 0.694 | mel_recall 0.458 | auc 0.952
+
+========== EPOCH 20/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.0733
+  Batch 200: mean training loss = 0.0606
+Training loss: 0.0606
+Validation loss: 1.0229
+acc 0.838 | bal_acc 0.695 | macro_f1 0.714 | mel_recall 0.553 | auc 0.951
+Early stopping: validation macro-F1 did not improve.
+
+========== TRAINING COMPLETE ==========
+Best epoch: 16
+Best validation macro-F1: 0.7277
+Results: experiments/cv/xception/fold2
