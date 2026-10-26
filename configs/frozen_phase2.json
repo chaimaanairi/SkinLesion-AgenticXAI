@@ -3,7 +3,7 @@
   "purpose": "Phase 2 frozen experiment configuration. Every value was chosen on development data only (5-fold CV / OOF predictions). The test set is evaluated once, after this file is committed, and nothing here changes afterwards.",
   "data": {
     "dataset": "HAM10000",
-    "split": "lesion-level StratifiedGroupKFold (groups = lesion_id, stratified by dx), seed 42, fold 0 = held-out test",
+    "split": "Frozen lesion-grouped development/test split; five stratified group-aware CV folds created within development only (groups = lesion_id, stratified by dx). The held-out test set is separate from all CV folds.",
     "development_images": 8011,
     "test_images": 2004,
     "cv_folds": 5,
@@ -28,7 +28,7 @@
       "backbone_lr": 0.0001,
       "head_lr": 0.001,
       "final_epochs": 13,
-      "temperature": 2.454,
+      "temperature": 2.770,
       "mel_threshold": 0.27,
       "cv_macro_f1": "0.733 ± 0.017"
     },
@@ -48,7 +48,7 @@
     "checkpoint_in_cv": "best validation macro-F1, early stopping patience 4",
     "final_epochs": "median best epoch over the 5 CV folds (including the warm-up epoch)",
     "temperature": "single T minimising NLL on all OOF predictions",
-    "mel_threshold": "lowest t in [0.05, 0.50] whose OOF macro-F1 is within 0.01 of argmax; predict mel if p(mel) >= t"
+    "mel_threshold": "lowest t in [0.05, 0.50] (step 0.01) whose fitting-OOF macro-F1 is within 0.01 of calibrated argmax macro-F1; override prediction to mel if calibrated p(mel) >= t"
   },
   "final_training": "each model is retrained once on the full development set for final_epochs, without validation or early stopping; the last epoch is kept",
   "test_reporting": "report both argmax and mel-threshold decisions, and ECE before/after temperature scaling"
