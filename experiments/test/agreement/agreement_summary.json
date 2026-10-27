@@ -1,0 +1,58 @@
+{
+  "analysis": "descriptive held-out test agreement",
+  "n_images": 2004,
+  "prediction_agreement": 0.8517964071856288,
+  "n_agree": 1707,
+  "n_disagree": 297,
+  "cohen_kappa": 0.6968917022939833,
+  "accuracy_when_agree": 0.9338019917984769,
+  "error_overlap": {
+    "both_correct": 1594,
+    "xception_only_correct": 120,
+    "vit_only_correct": 140,
+    "both_wrong": 150
+  },
+  "agreement_by_true_class": {
+    "akiec": {
+      "n_images": 66,
+      "agreement_rate": 0.6060606060606061
+    },
+    "bcc": {
+      "n_images": 103,
+      "agreement_rate": 0.7087378640776699
+    },
+    "bkl": {
+      "n_images": 220,
+      "agreement_rate": 0.6681818181818182
+    },
+    "df": {
+      "n_images": 23,
+      "agreement_rate": 0.7391304347826086
+    },
+    "mel": {
+      "n_images": 222,
+      "agreement_rate": 0.6711711711711712
+    },
+    "nv": {
+      "n_images": 1341,
+      "agreement_rate": 0.9403430275913497
+    },
+    "vasc": {
+      "n_images": 29,
+      "agreement_rate": 0.6896551724137931
+    }
+  },
+  "melanoma": {
+    "n_images": 222,
+    "both_detected": 91,
+    "xception_only_detected": 39,
+    "vit_only_detected": 28,
+    "both_missed": 64
+  },
+  "melanoma_detection_rates": {
+    "xception": 0.5855855855855856,
+    "vit": 0.536036036036036,
+    "either_model": 0.7117117117117117,
+    "both_models": 0.4099099099099099
+  }
+}
