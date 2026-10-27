@@ -1,0 +1,9 @@
+{
+  "model": "vit",
+  "finished_at_utc": "2026-10-26T21:47:14.730276+00:00",
+  "epochs": 7,
+  "development_images": 8011,
+  "final_train_loss": 0.2929875000913918,
+  "total_minutes": 49.1,
+  "smoke": false
+}
