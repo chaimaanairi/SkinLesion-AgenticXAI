@@ -1,0 +1,281 @@
+{
+  "analysis_status": {
+    "oof": "Development OOF analysis for exploratory policy research",
+    "test": "Post-hoc descriptive comparison. Individual-model test results were examined before this analysis.",
+    "ensemble": "Exploratory, not independently preregistered",
+    "bootstrap": "Paired image-level percentile bootstrap; within-lesion correlation not accounted for."
+  },
+  "rules": {
+    "agreement": "same argmax predicted class",
+    "probabilities": "full-precision OOF-fitted temperature scaling applied separately to Xception and ViT",
+    "ensemble": "equal-weight average of calibrated probabilities",
+    "ensemble_threshold": 0.3,
+    "ensemble_threshold_selection": "lowest qualifying threshold from OOF predictions using the rule in calibrate.py"
+  },
+  "calibration_parameters": {
+    "xception": {
+      "temperature": 2.454351455896792,
+      "mel_threshold": 0.27
+    },
+    "vit": {
+      "temperature": 2.770306313488245,
+      "mel_threshold": 0.28
+    }
+  },
+  "oof": {
+    "agreement": {
+      "n_images": 8011,
+      "agreement_rate": 0.8279865185370117,
+      "n_agree": 6633,
+      "n_disagree": 1378,
+      "cohen_kappa": 0.6816402063255707,
+      "accuracy_when_agree": 0.9210010553294136,
+      "error_overlap": {
+        "both_correct": 6109,
+        "xception_only_correct": 581,
+        "vit_only_correct": 594,
+        "both_wrong": 727
+      },
+      "when_disagree": {
+        "n_images": 1378,
+        "xception_correct_rate": 0.4216255442670537,
+        "vit_correct_rate": 0.4310595065312046,
+        "one_correct_rate": 0.8526850507982583,
+        "both_wrong_rate": 0.14731494920174165
+      },
+      "errors_flagged_by_disagreement": {
+        "xception": 0.6033308099924299,
+        "vit": 0.599388379204893
+      },
+      "agreement_by_true_class": {
+        "akiec": {
+          "n_images": 261,
+          "agreement_rate": 0.6781609195402298
+        },
+        "bcc": {
+          "n_images": 411,
+          "agreement_rate": 0.7761557177615572
+        },
+        "bkl": {
+          "n_images": 879,
+          "agreement_rate": 0.6871444823663254
+        },
+        "df": {
+          "n_images": 92,
+          "agreement_rate": 0.6304347826086957
+        },
+        "mel": {
+          "n_images": 891,
+          "agreement_rate": 0.6722783389450057
+        },
+        "nv": {
+          "n_images": 5364,
+          "agreement_rate": 0.890007457121551
+        },
+        "vasc": {
+          "n_images": 113,
+          "agreement_rate": 0.9026548672566371
+        }
+      },
+      "melanoma": {
+        "n_images": 891,
+        "both_detected": 443,
+        "xception_only_detected": 97,
+        "vit_only_detected": 157,
+        "both_missed": 194
+      },
+      "melanoma_detection_rates": {
+        "xception": 0.6060606060606061,
+        "vit": 0.6734006734006734,
+        "either_model": 0.7822671156004489,
+        "both_models": 0.49719416386083054
+      }
+    },
+    "decisions": {
+      "xception": {
+        "macro_f1": 0.7321197828399088,
+        "balanced_accuracy": 0.7433676865795078,
+        "melanoma_recall": 0.6060606060606061,
+        "melanoma_precision": 0.5636743215031316,
+        "ece": 0.018141096347317184
+      },
+      "vit": {
+        "macro_f1": 0.7460527357270672,
+        "balanced_accuracy": 0.7582944809543656,
+        "melanoma_recall": 0.6734006734006734,
+        "melanoma_precision": 0.5597014925373134,
+        "ece": 0.03985895108007132
+      },
+      "ensemble": {
+        "macro_f1": 0.7733765454087054,
+        "balanced_accuracy": 0.7834587463519227,
+        "melanoma_recall": 0.6565656565656566,
+        "melanoma_precision": 0.6203605514316013,
+        "ece": 0.054751639111046364
+      },
+      "ensemble_mel_threshold": {
+        "macro_f1": 0.7606998224193064,
+        "balanced_accuracy": 0.779150718973879,
+        "melanoma_recall": 0.7676767676767676,
+        "melanoma_precision": 0.49854227405247814
+      }
+    },
+    "ensemble_threshold_crossfit": [
+      {
+        "held_out_fold": 0,
+        "n_fitting_images": 6408,
+        "n_held_out_images": 1603,
+        "mel_threshold": 0.26
+      },
+      {
+        "held_out_fold": 1,
+        "n_fitting_images": 6409,
+        "n_held_out_images": 1602,
+        "mel_threshold": 0.31
+      },
+      {
+        "held_out_fold": 2,
+        "n_fitting_images": 6409,
+        "n_held_out_images": 1602,
+        "mel_threshold": 0.31
+      },
+      {
+        "held_out_fold": 3,
+        "n_fitting_images": 6409,
+        "n_held_out_images": 1602,
+        "mel_threshold": 0.31
+      },
+      {
+        "held_out_fold": 4,
+        "n_fitting_images": 6409,
+        "n_held_out_images": 1602,
+        "mel_threshold": 0.3
+      }
+    ]
+  },
+  "test": {
+    "agreement": {
+      "n_images": 2004,
+      "agreement_rate": 0.8517964071856288,
+      "n_agree": 1707,
+      "n_disagree": 297,
+      "cohen_kappa": 0.6968917022939833,
+      "accuracy_when_agree": 0.9338019917984769,
+      "error_overlap": {
+        "both_correct": 1594,
+        "xception_only_correct": 120,
+        "vit_only_correct": 140,
+        "both_wrong": 150
+      },
+      "when_disagree": {
+        "n_images": 297,
+        "xception_correct_rate": 0.40404040404040403,
+        "vit_correct_rate": 0.4713804713804714,
+        "one_correct_rate": 0.8754208754208754,
+        "both_wrong_rate": 0.12457912457912458
+      },
+      "errors_flagged_by_disagreement": {
+        "xception": 0.6103448275862069,
+        "vit": 0.5814814814814815
+      },
+      "agreement_by_true_class": {
+        "akiec": {
+          "n_images": 66,
+          "agreement_rate": 0.6060606060606061
+        },
+        "bcc": {
+          "n_images": 103,
+          "agreement_rate": 0.7087378640776699
+        },
+        "bkl": {
+          "n_images": 220,
+          "agreement_rate": 0.6681818181818182
+        },
+        "df": {
+          "n_images": 23,
+          "agreement_rate": 0.7391304347826086
+        },
+        "mel": {
+          "n_images": 222,
+          "agreement_rate": 0.6711711711711712
+        },
+        "nv": {
+          "n_images": 1341,
+          "agreement_rate": 0.9403430275913497
+        },
+        "vasc": {
+          "n_images": 29,
+          "agreement_rate": 0.6896551724137931
+        }
+      },
+      "melanoma": {
+        "n_images": 222,
+        "both_detected": 91,
+        "xception_only_detected": 39,
+        "vit_only_detected": 28,
+        "both_missed": 64
+      },
+      "melanoma_detection_rates": {
+        "xception": 0.5855855855855856,
+        "vit": 0.536036036036036,
+        "either_model": 0.7117117117117117,
+        "both_models": 0.4099099099099099
+      }
+    },
+    "decisions": {
+      "xception": {
+        "macro_f1": 0.7247124505087194,
+        "balanced_accuracy": 0.716747955701796,
+        "melanoma_recall": 0.5855855855855856,
+        "melanoma_precision": 0.680628272251309,
+        "ece": 0.02202427933504498
+      },
+      "vit": {
+        "macro_f1": 0.7457016170628015,
+        "balanced_accuracy": 0.7190132286072196,
+        "melanoma_recall": 0.536036036036036,
+        "melanoma_precision": 0.6918604651162791,
+        "ece": 0.0284078522106892
+      },
+      "ensemble": {
+        "macro_f1": 0.7915281669984467,
+        "balanced_accuracy": 0.7562397097833703,
+        "melanoma_recall": 0.581081081081081,
+        "melanoma_precision": 0.7818181818181819,
+        "ece": 0.026899295355972772
+      },
+      "ensemble_mel_threshold": {
+        "macro_f1": 0.7872054963682783,
+        "balanced_accuracy": 0.7570387409355199,
+        "melanoma_recall": 0.7207207207207207,
+        "melanoma_precision": 0.6751054852320675
+      }
+    },
+    "paired_bootstrap_macro_f1": {
+      "vit_minus_xception": {
+        "difference": 0.020989166554082117,
+        "ci95": [
+          -0.022829769658406867,
+          0.0628465635845562
+        ],
+        "ci_excludes_zero": false
+      },
+      "ensemble_minus_xception": {
+        "difference": 0.0668157164897274,
+        "ci95": [
+          0.03369529701727554,
+          0.09655499787078985
+        ],
+        "ci_excludes_zero": true
+      },
+      "ensemble_minus_vit": {
+        "difference": 0.04582654993564528,
+        "ci95": [
+          0.01696294651190128,
+          0.07577506475132026
+        ],
+        "ci_excludes_zero": true
+      }
+    }
+  }
+}

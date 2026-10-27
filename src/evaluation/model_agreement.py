@@ -1,24 +1,37 @@
-"""Model agreement, error overlap and ensemble analysis (Phase 2, Task 7).
+"""CNN-ViT agreement and exploratory ensemble analysis (Phase 2, Task 7).
 
-All rules are fixed on the out-of-fold (OOF) development predictions, then
-applied once to the held-out test predictions. Nothing is fitted on test data.
+Uses saved predictions only. No model inference or training occurs.
 
-- Probabilities: each model's frozen temperature T (from calibration.json).
-- Agreement: Xception and ViT predict the same argmax class.
-- Ensemble: equal-weight mean of the two calibrated probability vectors (no
-  weights tuned). Its melanoma threshold is chosen on OOF with the same rule
-  as calibrate.py.
-- Model comparison on test: paired image-level bootstrap of macro-F1 differences.
+Development OOF:
+- Prediction agreement, Cohen's kappa, and error overlap.
+- Per-class agreement and melanoma detection overlap.
+- Disagreement as a potential error-review signal.
+- Equal-weight calibrated probability ensemble.
+- Cross-fitted ensemble melanoma threshold evaluation.
+- Final ensemble threshold fitted on all OOF predictions.
 
-OOF results are the ones used to design the Phase 3 agent rules; test results
-are reported only.
+Held-out test:
+- Descriptive agreement and error overlap.
+- Exploratory ensemble evaluation using OOF-fitted parameters.
+- Paired image-level bootstrap CIs for macro-F1 differences.
 
-Outputs (experiments/agreement/):
-    agreement_results.json   OOF + test summaries, ensemble, bootstrap
-    test_agreement.csv       one row per test image (input for Phase 3)
+The held-out test set is never used to fit temperatures, thresholds,
+ensemble weights, or agent decision rules.
+
+Important methodological limitations:
+- This analysis was developed after individual-model test results were seen.
+  Therefore, the additional test ensemble analysis is post-hoc exploratory.
+- OOF calibration/threshold cross-fitting is not fully nested CV because
+  the underlying training folds overlap.
+- Image-level bootstrap does not account for within-lesion correlation.
 
 Run:
     python -m src.evaluation.model_agreement
+
+Outputs:
+    experiments/agreement/agreement_results.json
+    experiments/agreement/oof_agreement.csv
+    experiments/agreement/test_agreement.csv
 """
 
 import json
@@ -39,272 +52,754 @@ from src.evaluation.calibrate import (
 
 MODELS = ("xception", "vit")
 MEL = list(CLASSES).index("mel")
-PROB_COLUMNS = [f"prob_{c}" for c in CLASSES]
-EXPECTED_IMAGES = {"oof": 8011, "test": 2004}
+PROB_COLUMNS = [f"prob_{name}" for name in CLASSES]
+
+EXPECTED_OOF_IMAGES = 8011
+EXPECTED_TEST_IMAGES = 2004
+N_FOLDS = 5
+
 N_BOOTSTRAP = 1000
 BOOTSTRAP_SEED = 42
+
 OUTPUT_DIR = config.ROOT / "experiments" / "agreement"
+FROZEN_CONFIG = config.ROOT / "configs" / "frozen_phase2.json"
 
 
-def prediction_path(model: str, split: str):
-    if split == "oof":
-        return config.ROOT / "experiments" / "cv" / model / "oof_predictions.csv"
-    return config.ROOT / "experiments" / "test" / model / "test_predictions.csv"
+def load_frozen_parameters() -> dict:
+    """Load and verify the frozen model calibration parameters."""
+    frozen = json.loads(FROZEN_CONFIG.read_text(encoding="utf-8"))
+
+    if frozen["data"]["classes"] != list(CLASSES):
+        raise RuntimeError("Frozen class order does not match CLASSES.")
+
+    parameters = {}
+
+    for model in MODELS:
+        path = config.ROOT / "experiments" / "cv" / model / "calibration.json"
+        calibration = json.loads(path.read_text(encoding="utf-8"))
+        settings = frozen["models"][model]
+
+        temperature = float(calibration["temperature"])
+        threshold = calibration["mel_threshold"]
+
+        if not np.isfinite(temperature) or temperature <= 0:
+            raise RuntimeError(f"{model}: invalid temperature.")
+
+        if abs(temperature - float(settings["temperature"])) >= 0.001:
+            raise RuntimeError(
+                f"{model}: calibrated temperature differs from frozen config."
+            )
+
+        if threshold != settings["mel_threshold"]:
+            raise RuntimeError(
+                f"{model}: melanoma threshold differs from frozen config."
+            )
+
+        parameters[model] = {
+            "temperature": temperature,
+            "mel_threshold": threshold,
+        }
+
+    return parameters
 
 
-def load_predictions(model: str, split: str) -> pd.DataFrame:
-    """Load and validate one model's saved predictions for one split."""
-    path = prediction_path(model, split)
-    if not path.is_file():
-        raise FileNotFoundError(f"Missing predictions: {path}")
-    frame = pd.read_csv(path)
+def load_pair(
+    split: str,
+    parameters: dict,
+) -> tuple[list[str], np.ndarray, dict, np.ndarray | None]:
+    """Load, validate, align, and calibrate saved predictions.
 
-    missing = {"image_id", "true", *PROB_COLUMNS} - set(frame.columns)
-    if missing:
-        raise ValueError(f"{model}/{split}: missing columns {sorted(missing)}")
-    if len(frame) != EXPECTED_IMAGES[split]:
-        raise ValueError(
-            f"{model}/{split}: expected {EXPECTED_IMAGES[split]} rows, "
-            f"found {len(frame)}"
-        )
-    if frame["image_id"].isna().any() or not frame["image_id"].is_unique:
-        raise ValueError(f"{model}/{split}: invalid or duplicate image IDs")
-    unknown = set(frame["true"]) - set(CLASSES)
-    if unknown:
-        raise ValueError(f"{model}/{split}: unknown labels {sorted(unknown)}")
+    Returns image IDs, integer labels, model probabilities, and fold IDs.
+    Fold IDs are available for OOF predictions only.
+    """
+    if split not in ("oof", "test"):
+        raise ValueError(f"Unknown split: {split}")
 
-    return frame.sort_values("image_id").reset_index(drop=True)
+    expected = EXPECTED_OOF_IMAGES if split == "oof" else EXPECTED_TEST_IMAGES
 
+    tables = {}
 
-def load_pair(split: str):
-    """Image IDs, labels and calibrated probabilities of both models, aligned."""
-    tables = {model: load_predictions(model, split) for model in MODELS}
-    first, second = (tables[m] for m in MODELS)
-    if not first["image_id"].equals(second["image_id"]):
-        raise RuntimeError(f"{split}: the two models cover different images.")
-    if not first["true"].equals(second["true"]):
-        raise RuntimeError(f"{split}: the two models have different labels.")
+    for model in MODELS:
+        if split == "oof":
+            path = config.ROOT / "experiments" / "cv" / model / "oof_predictions.csv"
+        else:
+            path = config.ROOT / "experiments" / "test" / model / "test_predictions.csv"
 
-    y = first["true"].map(list(CLASSES).index).to_numpy()
-    probs = {}
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing predictions: {path}")
+
+        table = pd.read_csv(path)
+
+        required = {"image_id", "true", *PROB_COLUMNS}
+
+        if split == "oof":
+            required.add("fold")
+
+        missing = required - set(table.columns)
+        if missing:
+            raise ValueError(f"{split}/{model}: missing columns {sorted(missing)}")
+
+        if len(table) != expected:
+            raise ValueError(
+                f"{split}/{model}: expected {expected} images, found {len(table)}."
+            )
+
+        if table["image_id"].isna().any():
+            raise ValueError(f"{split}/{model}: missing image IDs.")
+
+        if not table["image_id"].is_unique:
+            raise ValueError(f"{split}/{model}: duplicate image IDs.")
+
+        if table["true"].isna().any():
+            raise ValueError(f"{split}/{model}: missing labels.")
+
+        unknown = set(table["true"]) - set(CLASSES)
+        if unknown:
+            raise ValueError(f"{split}/{model}: unknown labels {sorted(unknown)}")
+
+        if split == "oof":
+            counts = table["fold"].value_counts().to_dict()
+            expected_counts = {
+                0: 1603,
+                1: 1602,
+                2: 1602,
+                3: 1602,
+                4: 1602,
+            }
+            if counts != expected_counts:
+                raise ValueError(f"{model}: unexpected OOF fold counts: {counts}")
+
+        tables[model] = table.sort_values("image_id").reset_index(drop=True)
+
+    xception = tables["xception"]
+    vit = tables["vit"]
+
+    if not xception["image_id"].equals(vit["image_id"]):
+        raise RuntimeError(f"{split}: Xception and ViT cover different image IDs.")
+
+    if not xception["true"].equals(vit["true"]):
+        raise RuntimeError(f"{split}: ground-truth labels differ between models.")
+
+    if split == "oof" and not xception["fold"].equals(vit["fold"]):
+        raise RuntimeError("OOF fold assignments differ between Xception and ViT.")
+
+    label_mapping = {name: index for index, name in enumerate(CLASSES)}
+
+    y = xception["true"].map(label_mapping).to_numpy(dtype=int)
+
+    probabilities = {}
+
     for model, table in tables.items():
-        calibration = config.ROOT / "experiments" / "cv" / model / "calibration.json"
-        temperature = json.loads(calibration.read_text())["temperature"]
         raw = table[PROB_COLUMNS].to_numpy(dtype=np.float64)
-        raw = raw / raw.sum(axis=1, keepdims=True)
-        probs[model] = apply_temperature(raw, temperature)
-    return first["image_id"].tolist(), y, probs
+
+        if not np.isfinite(raw).all():
+            raise ValueError(f"{split}/{model}: non-finite probabilities.")
+
+        if (raw < 0).any():
+            raise ValueError(f"{split}/{model}: negative probabilities.")
+
+        sums = raw.sum(axis=1, keepdims=True)
+
+        if (sums <= 0).any():
+            raise ValueError(f"{split}/{model}: zero probability sum.")
+
+        if not np.allclose(sums, 1.0, atol=1e-3):
+            raise ValueError(f"{split}/{model}: probability rows do not sum to one.")
+
+        raw = raw / sums
+
+        probabilities[model] = apply_temperature(
+            raw,
+            parameters[model]["temperature"],
+        )
+
+    folds = xception["fold"].to_numpy(dtype=int) if split == "oof" else None
+
+    return xception["image_id"].tolist(), y, probabilities, folds
 
 
-def agreement_metrics(y: np.ndarray, probs: dict) -> dict:
-    """How often the models agree, and what agreement says about correctness."""
-    pred_x = probs["xception"].argmax(axis=1)
-    pred_v = probs["vit"].argmax(axis=1)
+def ensemble_probabilities(probabilities: dict) -> np.ndarray:
+    """Equal-weight average of calibrated model probabilities."""
+    return (probabilities["xception"] + probabilities["vit"]) / 2.0
+
+
+def agreement_metrics(
+    y: np.ndarray,
+    probabilities: dict,
+) -> dict:
+    """Describe model agreement, disagreements, and overlapping errors."""
+    pred_x = predict(probabilities["xception"])
+    pred_v = predict(probabilities["vit"])
+
     agree = pred_x == pred_v
     disagree = ~agree
-    correct_x, correct_v = pred_x == y, pred_v == y
 
-    is_mel = y == MEL
-    x_mel = pred_x[is_mel] == MEL
-    v_mel = pred_v[is_mel] == MEL
+    correct_x = pred_x == y
+    correct_v = pred_v == y
+
+    both_correct = correct_x & correct_v
+    xception_only = correct_x & ~correct_v
+    vit_only = ~correct_x & correct_v
+    both_wrong = ~correct_x & ~correct_v
+
+    melanoma = y == MEL
+
+    x_detected = pred_x[melanoma] == MEL
+    v_detected = pred_v[melanoma] == MEL
+
+    error_counts = {
+        "both_correct": int(both_correct.sum()),
+        "xception_only_correct": int(xception_only.sum()),
+        "vit_only_correct": int(vit_only.sum()),
+        "both_wrong": int(both_wrong.sum()),
+    }
+
+    melanoma_counts = {
+        "n_images": int(melanoma.sum()),
+        "both_detected": int((x_detected & v_detected).sum()),
+        "xception_only_detected": int((x_detected & ~v_detected).sum()),
+        "vit_only_detected": int((~x_detected & v_detected).sum()),
+        "both_missed": int((~x_detected & ~v_detected).sum()),
+    }
+
+    if sum(error_counts.values()) != len(y):
+        raise RuntimeError("Error category counts are inconsistent.")
+
+    if (
+        sum(value for key, value in melanoma_counts.items() if key != "n_images")
+        != melanoma_counts["n_images"]
+    ):
+        raise RuntimeError("Melanoma counts are inconsistent.")
+
+    n_disagree = int(disagree.sum())
+
+    def safe_rate(mask: np.ndarray, selected: np.ndarray) -> float | None:
+        """Return a proportion, or None when denominator is zero."""
+        if not selected.any():
+            return None
+        return float(mask[selected].mean())
+
+    errors_x = ~correct_x
+    errors_v = ~correct_v
 
     return {
         "n_images": int(len(y)),
         "agreement_rate": float(agree.mean()),
+        "n_agree": int(agree.sum()),
+        "n_disagree": n_disagree,
         "cohen_kappa": float(
-            cohen_kappa_score(pred_x, pred_v, labels=np.arange(len(CLASSES)))
+            cohen_kappa_score(
+                pred_x,
+                pred_v,
+                labels=np.arange(len(CLASSES)),
+            )
         ),
-        "accuracy_when_agree": float(correct_x[agree].mean()),
-        "accuracy_overall": {
-            "xception": float(correct_x.mean()),
-            "vit": float(correct_v.mean()),
-        },
-        "error_overlap": {
-            "both_correct": int((correct_x & correct_v).sum()),
-            "xception_only_correct": int((correct_x & ~correct_v).sum()),
-            "vit_only_correct": int((~correct_x & correct_v).sum()),
-            "both_wrong_disagree": int((~correct_x & ~correct_v & disagree).sum()),
-            "both_wrong_agree": int((~correct_x & agree).sum()),
+        "accuracy_when_agree": safe_rate(correct_x, agree),
+        "error_overlap": error_counts,
+        "when_disagree": {
+            "n_images": n_disagree,
+            "xception_correct_rate": safe_rate(correct_x, disagree),
+            "vit_correct_rate": safe_rate(correct_v, disagree),
+            "one_correct_rate": safe_rate(
+                correct_x | correct_v,
+                disagree,
+            ),
+            "both_wrong_rate": safe_rate(both_wrong, disagree),
         },
         "errors_flagged_by_disagreement": {
-            "xception": float((~correct_x & disagree).sum() / (~correct_x).sum()),
-            "vit": float((~correct_v & disagree).sum() / (~correct_v).sum()),
+            "xception": safe_rate(disagree, errors_x),
+            "vit": safe_rate(disagree, errors_v),
         },
-        "agreement_rate_by_true_class": {
-            name: float(agree[y == i].mean()) for i, name in enumerate(CLASSES)
+        "agreement_by_true_class": {
+            name: {
+                "n_images": int((y == index).sum()),
+                "agreement_rate": safe_rate(agree, y == index),
+            }
+            for index, name in enumerate(CLASSES)
         },
-        "melanoma": {
-            "n_images": int(is_mel.sum()),
-            "both_detected": int((x_mel & v_mel).sum()),
-            "xception_only_detected": int((x_mel & ~v_mel).sum()),
-            "vit_only_detected": int((~x_mel & v_mel).sum()),
-            "both_missed": int((~x_mel & ~v_mel).sum()),
-            "either_detected_rate": float((x_mel | v_mel).mean()),
+        "melanoma": melanoma_counts,
+        "melanoma_detection_rates": {
+            "xception": (float(x_detected.mean()) if melanoma.any() else None),
+            "vit": (float(v_detected.mean()) if melanoma.any() else None),
+            "either_model": (
+                float((x_detected | v_detected).mean()) if melanoma.any() else None
+            ),
+            "both_models": (
+                float((x_detected & v_detected).mean()) if melanoma.any() else None
+            ),
         },
     }
 
 
-def model_decisions(y: np.ndarray, probs: dict, ensemble_threshold) -> dict:
-    """Metrics of each model and the ensemble, plus the ensemble threshold rule."""
-    ensemble = (probs["xception"] + probs["vit"]) / 2
-    out = {
-        name: {**decision_metrics(y, predict(p)), "ece": ece(y, p)}
-        for name, p in (*probs.items(), ("ensemble", ensemble))
+def crossfit_ensemble_threshold(
+    y: np.ndarray,
+    ensemble: np.ndarray,
+    folds: np.ndarray,
+) -> tuple[np.ndarray, list[dict]]:
+    """Select threshold on four folds and evaluate on the fifth.
+
+    Returns cross-fitted threshold predictions and per-fold parameters.
+    """
+    if folds is None:
+        raise ValueError("Cross-fitting requires OOF fold assignments.")
+
+    predictions = np.empty(len(y), dtype=int)
+    parameters = []
+
+    for fold in range(N_FOLDS):
+        fitting = folds != fold
+        held_out = folds == fold
+
+        if not fitting.any() or not held_out.any():
+            raise RuntimeError(f"Missing fit or held-out rows for fold {fold}.")
+
+        threshold = choose_threshold(
+            y[fitting],
+            ensemble[fitting],
+        )
+
+        predictions[held_out] = predict(
+            ensemble[held_out],
+            threshold,
+        )
+
+        parameters.append(
+            {
+                "held_out_fold": fold,
+                "n_fitting_images": int(fitting.sum()),
+                "n_held_out_images": int(held_out.sum()),
+                "mel_threshold": threshold,
+            }
+        )
+
+    return predictions, parameters
+
+
+def model_decisions(
+    y: np.ndarray,
+    probabilities: dict,
+    ensemble_threshold: float | None,
+    *,
+    crossfit_threshold_predictions: np.ndarray | None = None,
+) -> dict:
+    """Calculate model and ensemble decision metrics."""
+    ensemble = ensemble_probabilities(probabilities)
+
+    outputs = {}
+
+    for model in MODELS:
+        outputs[model] = {
+            **decision_metrics(y, predict(probabilities[model])),
+            "ece": ece(y, probabilities[model]),
+        }
+
+    outputs["ensemble"] = {
+        **decision_metrics(y, predict(ensemble)),
+        "ece": ece(y, ensemble),
     }
-    out["ensemble_mel_threshold"] = decision_metrics(
-        y, predict(ensemble, ensemble_threshold)
+
+    if crossfit_threshold_predictions is not None:
+        outputs["ensemble_mel_threshold"] = decision_metrics(
+            y,
+            crossfit_threshold_predictions,
+        )
+    else:
+        outputs["ensemble_mel_threshold"] = decision_metrics(
+            y,
+            predict(ensemble, ensemble_threshold),
+        )
+
+    return outputs
+
+
+def paired_bootstrap(
+    y: np.ndarray,
+    probabilities: dict,
+) -> dict:
+    """Compute image-level paired bootstrap CIs for macro-F1 differences.
+
+    Identical bootstrap indices are used for every model and the ensemble.
+    The intervals do not account for within-lesion correlation.
+    """
+    ensemble = ensemble_probabilities(probabilities)
+
+    predictions = {
+        "xception": predict(probabilities["xception"]),
+        "vit": predict(probabilities["vit"]),
+        "ensemble": predict(ensemble),
+    }
+
+    pairs = (
+        ("vit", "xception"),
+        ("ensemble", "xception"),
+        ("ensemble", "vit"),
     )
-    return out
-
-
-def paired_bootstrap(y: np.ndarray, probs: dict) -> dict:
-    """95% CI of macro-F1 differences, same resampled images for every model."""
-    preds = {m: p.argmax(axis=1) for m, p in probs.items()}
-    preds["ensemble"] = ((probs["xception"] + probs["vit"]) / 2).argmax(axis=1)
-    pairs = (("vit", "xception"), ("ensemble", "xception"), ("ensemble", "vit"))
 
     rng = np.random.default_rng(BOOTSTRAP_SEED)
-    diffs = {pair: [] for pair in pairs}
-    n = len(y)
+    n_images = len(y)
+
+    samples = {f"{left}_minus_{right}": [] for left, right in pairs}
+
+    point_scores = {
+        model: decision_metrics(y, pred)["macro_f1"]
+        for model, pred in predictions.items()
+    }
+
     for _ in range(N_BOOTSTRAP):
-        idx = rng.integers(0, n, size=n)
-        f1 = {m: decision_metrics(y[idx], p[idx])["macro_f1"] for m, p in preds.items()}
-        for a, b in pairs:
-            diffs[(a, b)].append(f1[a] - f1[b])
+        indices = rng.integers(
+            0,
+            n_images,
+            size=n_images,
+        )
 
-    full = {m: decision_metrics(y, p)["macro_f1"] for m, p in preds.items()}
-    result = {}
-    for (a, b), values in diffs.items():
-        low, high = np.percentile(values, [2.5, 97.5])
-        result[f"{a}_minus_{b}"] = {
-            "difference": float(full[a] - full[b]),
-            "ci95": [float(low), float(high)],
-            "excludes_zero": bool(low > 0 or high < 0),
+        sampled_y = y[indices]
+
+        scores = {
+            model: decision_metrics(
+                sampled_y,
+                pred[indices],
+            )["macro_f1"]
+            for model, pred in predictions.items()
         }
-    return result
+
+        for left, right in pairs:
+            key = f"{left}_minus_{right}"
+            samples[key].append(scores[left] - scores[right])
+
+    results = {}
+
+    for left, right in pairs:
+        key = f"{left}_minus_{right}"
+
+        low, high = np.percentile(
+            samples[key],
+            [2.5, 97.5],
+        )
+
+        results[key] = {
+            "difference": float(point_scores[left] - point_scores[right]),
+            "ci95": [
+                float(low),
+                float(high),
+            ],
+            "ci_excludes_zero": bool(low > 0 or high < 0),
+        }
+
+    return results
 
 
-def make_test_table(ids, y, probs, ensemble_threshold) -> pd.DataFrame:
-    """One row per test image: predictions, confidences, agreement, ensemble."""
-    ensemble = (probs["xception"] + probs["vit"]) / 2
-    pred_x = probs["xception"].argmax(axis=1)
-    pred_v = probs["vit"].argmax(axis=1)
-    correct_x, correct_v = pred_x == y, pred_v == y
+def make_case_table(
+    image_ids: list[str],
+    y: np.ndarray,
+    probabilities: dict,
+    ensemble_threshold: float | None,
+    *,
+    folds: np.ndarray | None = None,
+    crossfit_threshold_predictions: np.ndarray | None = None,
+) -> pd.DataFrame:
+    """Create per-image records for later XAI and failure analysis."""
+    pred_x = predict(probabilities["xception"])
+    pred_v = predict(probabilities["vit"])
+
+    ensemble = ensemble_probabilities(probabilities)
+    pred_ensemble = predict(ensemble)
+
+    if crossfit_threshold_predictions is not None:
+        pred_ensemble_threshold = crossfit_threshold_predictions
+    else:
+        pred_ensemble_threshold = predict(
+            ensemble,
+            ensemble_threshold,
+        )
+
+    correct_x = pred_x == y
+    correct_v = pred_v == y
 
     table = pd.DataFrame(
         {
-            "image_id": ids,
-            "true": [CLASSES[i] for i in y],
-            "pred_xception": [CLASSES[i] for i in pred_x],
-            "pred_vit": [CLASSES[i] for i in pred_v],
-            "conf_xception": probs["xception"].max(axis=1),
-            "conf_vit": probs["vit"].max(axis=1),
-            "agree": pred_x == pred_v,
-            "error_category": np.select(
-                [correct_x & correct_v, correct_x & ~correct_v, ~correct_x & correct_v],
-                ["both_correct", "xception_only_correct", "vit_only_correct"],
-                default="both_wrong",
-            ),
-            "pred_ensemble": [CLASSES[i] for i in ensemble.argmax(axis=1)],
-            "pred_ensemble_mel_threshold": [
-                CLASSES[i] for i in predict(ensemble, ensemble_threshold)
-            ],
+            "image_id": image_ids,
+            "true": [CLASSES[index] for index in y],
+            "pred_xception": [CLASSES[index] for index in pred_x],
+            "pred_vit": [CLASSES[index] for index in pred_v],
+            "conf_xception": probabilities["xception"].max(axis=1),
+            "conf_vit": probabilities["vit"].max(axis=1),
         }
     )
-    for i, name in enumerate(CLASSES):
-        table[f"ens_prob_{name}"] = ensemble[:, i]
+
+    if folds is not None:
+        table.insert(1, "fold", folds)
+
+    table["agree"] = table["pred_xception"] == table["pred_vit"]
+
+    table["error_category"] = np.select(
+        [
+            correct_x & correct_v,
+            correct_x & ~correct_v,
+            ~correct_x & correct_v,
+        ],
+        [
+            "both_correct",
+            "xception_only_correct",
+            "vit_only_correct",
+        ],
+        default="both_wrong",
+    )
+
+    table["pred_ensemble"] = [CLASSES[index] for index in pred_ensemble]
+
+    table["pred_ensemble_mel_threshold"] = [
+        CLASSES[index] for index in pred_ensemble_threshold
+    ]
+
+    table["conf_ensemble"] = ensemble.max(axis=1)
+
+    for index, name in enumerate(CLASSES):
+        table[f"ens_prob_{name}"] = ensemble[:, index]
+
     return table
 
 
-def print_summary(split: str, agreement: dict, decisions: dict) -> None:
+def print_summary(
+    split: str,
+    agreement: dict,
+    decisions: dict,
+) -> None:
+    """Print agreement, error overlap, and decision performance."""
     print(f"\n========== {split.upper()} ({agreement['n_images']} images) ==========")
+
     print(
         f"Agreement rate: {agreement['agreement_rate']:.3f} | "
         f"Cohen's kappa: {agreement['cohen_kappa']:.3f}"
     )
-    acc = agreement["accuracy_overall"]
+
     print(
-        f"Accuracy when models agree: {agreement['accuracy_when_agree']:.3f} "
-        f"(overall: Xception {acc['xception']:.3f}, ViT {acc['vit']:.3f})"
+        f"Agreements: {agreement['n_agree']} | Disagreements: {agreement['n_disagree']}"
     )
-    print("Error overlap:")
+
+    if agreement["accuracy_when_agree"] is not None:
+        print(f"Accuracy when models agree: {agreement['accuracy_when_agree']:.3f}")
+
+    print("\nError overlap:")
     for name, count in agreement["error_overlap"].items():
-        print(f"  {name:24s} {count}")
-    flagged = agreement["errors_flagged_by_disagreement"]
+        print(f"  {name}: {count}")
+
+    print("\nWhen models disagree:")
+    for name, value in agreement["when_disagree"].items():
+        if value is not None:
+            text = f"{value:.3f}" if isinstance(value, float) else f"{value}"
+            print(f"  {name}: {text}")
+
+    print("\nErrors flagged by disagreement:")
+    for model, value in agreement["errors_flagged_by_disagreement"].items():
+        if value is not None:
+            print(f"  {model}: {value:.3f}")
+
+    print("\nTrue melanoma detection overlap:")
+    for name, count in agreement["melanoma"].items():
+        print(f"  {name}: {count}")
+
+    print("\nAgreement by true class:")
+    for name, values in agreement["agreement_by_true_class"].items():
+        rate = values["agreement_rate"]
+        rate_text = f"{rate:.3f}" if rate is not None else "N/A"
+        print(f"  {name:6s} {rate_text} (n={values['n_images']})")
+
     print(
-        "Share of each model's errors flagged by disagreement: "
-        f"Xception {flagged['xception']:.3f} | ViT {flagged['vit']:.3f}"
+        "\nDecision                       macro_F1  bal_acc  mel_recall  mel_prec  ECE"
     )
-    mel = agreement["melanoma"]
-    print(
-        f"Melanomas (n={mel['n_images']}): both detected {mel['both_detected']} | "
-        f"Xception only {mel['xception_only_detected']} | "
-        f"ViT only {mel['vit_only_detected']} | both missed {mel['both_missed']} | "
-        f"either {mel['either_detected_rate']:.3f}"
-    )
-    print("\nDecision                 macro_F1  bal_acc  mel_recall  mel_prec   ECE")
-    for name in ("xception", "vit", "ensemble", "ensemble_mel_threshold"):
-        r = decisions[name]
-        ece_text = f"{r['ece']:.3f}" if "ece" in r else "  -  "
+
+    for name in (
+        "xception",
+        "vit",
+        "ensemble",
+        "ensemble_mel_threshold",
+    ):
+        metrics = decisions[name]
+
+        ece_text = f"{metrics['ece']:.3f}" if "ece" in metrics else "  -  "
+
         print(
-            f"  {name:22s} {r['macro_f1']:.3f}    {r['balanced_accuracy']:.3f}"
-            f"     {r['melanoma_recall']:.3f}      {r['melanoma_precision']:.3f}"
-            f"    {ece_text}"
+            f"  {name:29s}"
+            f"{metrics['macro_f1']:.3f}    "
+            f"{metrics['balanced_accuracy']:.3f}     "
+            f"{metrics['melanoma_recall']:.3f}       "
+            f"{metrics['melanoma_precision']:.3f}    "
+            f"{ece_text}"
         )
 
 
 def main() -> None:
+    """Run OOF and descriptive held-out test agreement analysis."""
     if OUTPUT_DIR.exists():
         raise FileExistsError(
-            f"{OUTPUT_DIR} already exists. Inspect it before rerunning."
+            f"Output directory already exists: {OUTPUT_DIR}. "
+            "Inspect existing results before rerunning."
         )
 
-    _, y_oof, probs_oof = load_pair("oof")
-    ensemble_threshold = choose_threshold(
-        y_oof, (probs_oof["xception"] + probs_oof["vit"]) / 2
+    parameters = load_frozen_parameters()
+
+    ids_oof, y_oof, probs_oof, folds = load_pair(
+        "oof",
+        parameters,
     )
 
-    ids_test, y_test, probs_test = load_pair("test")
+    ensemble_oof = ensemble_probabilities(probs_oof)
+
+    crossfit_predictions, crossfit_parameters = crossfit_ensemble_threshold(
+        y_oof,
+        ensemble_oof,
+        folds,
+    )
+
+    # Final threshold is selected on development OOF data only.
+    final_ensemble_threshold = choose_threshold(
+        y_oof,
+        ensemble_oof,
+    )
+
+    oof_agreement = agreement_metrics(
+        y_oof,
+        probs_oof,
+    )
+
+    oof_decisions = model_decisions(
+        y_oof,
+        probs_oof,
+        final_ensemble_threshold,
+        crossfit_threshold_predictions=crossfit_predictions,
+    )
+
+    oof_table = make_case_table(
+        ids_oof,
+        y_oof,
+        probs_oof,
+        final_ensemble_threshold,
+        folds=folds,
+        crossfit_threshold_predictions=crossfit_predictions,
+    )
+
+    ids_test, y_test, probs_test, _ = load_pair(
+        "test",
+        parameters,
+    )
+
+    test_agreement = agreement_metrics(
+        y_test,
+        probs_test,
+    )
+
+    test_decisions = model_decisions(
+        y_test,
+        probs_test,
+        final_ensemble_threshold,
+    )
+
+    test_bootstrap = paired_bootstrap(
+        y_test,
+        probs_test,
+    )
+
+    test_table = make_case_table(
+        ids_test,
+        y_test,
+        probs_test,
+        final_ensemble_threshold,
+    )
 
     results = {
-        "rules": {
-            "agreement": "same argmax class from Xception and ViT",
-            "ensemble": "equal-weight mean of temperature-calibrated probabilities",
-            "ensemble_mel_threshold": ensemble_threshold,
-            "ensemble_mel_threshold_rule": "chosen on OOF, same rule as calibrate.py",
-            "bootstrap": f"paired image-level, {N_BOOTSTRAP} resamples, seed "
-            f"{BOOTSTRAP_SEED}",
+        "analysis_status": {
+            "oof": "Development OOF analysis for exploratory policy research",
+            "test": (
+                "Post-hoc descriptive comparison. Individual-model "
+                "test results were examined before this analysis."
+            ),
+            "ensemble": "Exploratory, not independently preregistered",
+            "bootstrap": (
+                "Paired image-level percentile bootstrap; "
+                "within-lesion correlation not accounted for."
+            ),
         },
+        "rules": {
+            "agreement": "same argmax predicted class",
+            "probabilities": (
+                "full-precision OOF-fitted temperature scaling "
+                "applied separately to Xception and ViT"
+            ),
+            "ensemble": ("equal-weight average of calibrated probabilities"),
+            "ensemble_threshold": final_ensemble_threshold,
+            "ensemble_threshold_selection": (
+                "lowest qualifying threshold from OOF predictions "
+                "using the rule in calibrate.py"
+            ),
+        },
+        "calibration_parameters": parameters,
         "oof": {
-            "agreement": agreement_metrics(y_oof, probs_oof),
-            "decisions": model_decisions(y_oof, probs_oof, ensemble_threshold),
+            "agreement": oof_agreement,
+            "decisions": oof_decisions,
+            "ensemble_threshold_crossfit": crossfit_parameters,
         },
         "test": {
-            "agreement": agreement_metrics(y_test, probs_test),
-            "decisions": model_decisions(y_test, probs_test, ensemble_threshold),
-            "paired_bootstrap_macro_f1": paired_bootstrap(y_test, probs_test),
+            "agreement": test_agreement,
+            "decisions": test_decisions,
+            "paired_bootstrap_macro_f1": test_bootstrap,
         },
     }
-    table = make_test_table(ids_test, y_test, probs_test, ensemble_threshold)
 
-    OUTPUT_DIR.mkdir(parents=True)
+    # All calculations finish before any output is written.
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=False)
+
     (OUTPUT_DIR / "agreement_results.json").write_text(
-        json.dumps(results, indent=2), encoding="utf-8"
+        json.dumps(results, indent=2),
+        encoding="utf-8",
     )
-    table.to_csv(OUTPUT_DIR / "test_agreement.csv", index=False)
 
-    print(f"Ensemble melanoma threshold (chosen on OOF): {ensemble_threshold}")
-    for split in ("oof", "test"):
-        print_summary(split, results[split]["agreement"], results[split]["decisions"])
+    oof_table.to_csv(
+        OUTPUT_DIR / "oof_agreement.csv",
+        index=False,
+    )
 
-    print("\nPaired bootstrap on test, macro-F1 difference [95% CI]:")
-    for name, r in results["test"]["paired_bootstrap_macro_f1"].items():
-        flag = "significant" if r["excludes_zero"] else "not significant"
-        print(
-            f"  {name:22s} {r['difference']:+.3f} "
-            f"[{r['ci95'][0]:+.3f}, {r['ci95'][1]:+.3f}]  {flag}"
+    test_table.to_csv(
+        OUTPUT_DIR / "test_agreement.csv",
+        index=False,
+    )
+
+    print(
+        f"\nEnsemble threshold selected on development OOF: {final_ensemble_threshold}"
+    )
+
+    print_summary(
+        "oof",
+        oof_agreement,
+        oof_decisions,
+    )
+
+    print_summary(
+        "test",
+        test_agreement,
+        test_decisions,
+    )
+
+    print("\nPaired image-level bootstrap — test macro-F1 differences [95% CI]:")
+
+    for name, result in test_bootstrap.items():
+        low, high = result["ci95"]
+
+        status = (
+            "CI excludes zero" if result["ci_excludes_zero"] else "CI includes zero"
         )
-    print(f"\nSaved to {OUTPUT_DIR}")
+
+        print(
+            f"  {name:25s} "
+            f"{result['difference']:+.3f} "
+            f"[{low:+.3f}, {high:+.3f}] "
+            f"({status})"
+        )
+
+    print(f"\nSaved to: {OUTPUT_DIR}")
+    print(
+        "Reminder: exploratory ensemble results are not an "
+        "independent confirmation of an agent policy."
+    )
 
 
 if __name__ == "__main__":
