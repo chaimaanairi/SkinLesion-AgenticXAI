@@ -1,28 +1,53 @@
-"""Model factory for original XceptionNet and ViT-B/16.
+"""Model factory for the CNN and transformer candidate models.
 
-Phase 2 - CNN and Vision Transformer training.
+Phase 2 - CNN and transformer training.
 
-Both architectures use timm. Model identifiers are imported from
-src/data/transforms.py to keep preprocessing and pretrained model
-configurations consistent.
+All architectures use timm. Model identifiers, families and extra
+architecture arguments are imported from src/data/transforms.py to keep
+preprocessing and model construction consistent.
 
 Models:
-    xception: legacy_xception.tf_in1k
-    vit: vit_base_patch16_224.augreg2_in21k_ft_in1k
+    CNN:
+        xception      legacy_xception.tf_in1k
+        inceptionv3   inception_v3.tv_in1k
+        densenet201   densenet201.tv_in1k
+    Transformer:
+        vit           vit_base_patch16_224.augreg2_in21k_ft_in1k
+        vit_hybrid    vit_base_r50_s16_224.orig_in21k
+        dinov2        vit_base_patch14_dinov2.lvd142m (run at 224 x 224)
+        swinv2        swinv2_tiny_window8_256.ms_in1k
 
 The ImageNet classifier is replaced with a seven-class head.
 
 The optimizer supports different learning rates for the pretrained
-backbone and the newly initialized classification head.
+backbone and the newly initialized classification head. Learning rates
+are fixed per model family (FAMILY_LEARNING_RATES).
 """
 
 import timm
 import torch
 
 from src.data.training_utils import CLASSES
-from src.data.transforms import MODEL_NAMES
+from src.data.transforms import MODEL_FAMILIES, MODEL_KWARGS, MODEL_NAMES
 
 NUM_CLASSES = len(CLASSES)
+
+
+# Frozen fine-tuning learning rates by model family (see docs/decisions.md).
+FAMILY_LEARNING_RATES = {
+    "cnn": {"backbone_lr": 1e-4, "head_lr": 1e-3},
+    "transformer": {"backbone_lr": 1e-5, "head_lr": 1e-4},
+}
+
+
+def model_family(model_name: str) -> str:
+    """Return 'cnn' or 'transformer' for a model key."""
+    name = model_name.strip().lower()
+    if name not in MODEL_FAMILIES:
+        raise ValueError(
+            f"Unknown model: {model_name!r}. Choose from {sorted(MODEL_NAMES)}."
+        )
+    return MODEL_FAMILIES[name]
 
 
 def create_model(
@@ -32,10 +57,9 @@ def create_model(
     pretrained: bool = True,
     drop_rate: float = 0.3,
 ) -> torch.nn.Module:
-    """Create Xception or ViT with a configurable classification head.
-
+    """Create a registered timm classifier with a configurable head.
     Args:
-        model_name: "xception" or "vit".
+        model_name: One of the keys in MODEL_NAMES.
         num_classes: Number of output diagnostic classes.
         pretrained: Whether to load pretrained backbone weights.
         drop_rate: Dropout probability for supported classifier layers.
@@ -50,7 +74,9 @@ def create_model(
     name = model_name.strip().lower()
 
     if name not in MODEL_NAMES:
-        raise ValueError(f"Unknown model: {model_name!r}. Choose 'xception' or 'vit'.")
+        raise ValueError(
+            f"Unknown model: {model_name!r}. Choose from {sorted(MODEL_NAMES)}."
+        )
 
     if not isinstance(num_classes, int) or num_classes < 2:
         raise ValueError("num_classes must be an integer >= 2")
@@ -63,6 +89,7 @@ def create_model(
         pretrained=pretrained,
         num_classes=num_classes,
         drop_rate=drop_rate,
+        **MODEL_KWARGS.get(name, {}),
     )
 
     return model
@@ -116,6 +143,15 @@ def parameter_groups(
 
     if not backbone_params:
         raise RuntimeError("The model has no identifiable backbone parameters")
+
+    all_ids = [id(p) for p in model.parameters()]
+    grouped_ids = [id(p) for p in backbone_params + head_params]
+
+    if len(grouped_ids) != len(set(grouped_ids)):
+        raise RuntimeError("Duplicate parameters in optimizer groups.")
+
+    if set(grouped_ids) != set(all_ids):
+        raise RuntimeError("Optimizer groups do not cover all model parameters.")
 
     return [
         {
