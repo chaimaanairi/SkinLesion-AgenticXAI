@@ -1,16 +1,19 @@
-"""Unified HAM10000 training for original Xception and ViT-B/16.
+"""Unified HAM10000 training for the CNN and transformer candidate models.
 
 Phase 2 - Model training and cross-validation.
 
+Models: xception, inceptionv3, densenet201 (CNN);
+        vit, vit_hybrid, dinov2, swinv2 (transformer).
+
 Examples:
     python -m src.training.train --model xception --fold 0 --smoke
-    python -m src.training.train --model xception --fold 0
-    python -m src.training.train --model vit --fold 0
-
-    python -m src.training.train --model xception --fold 1 --epochs 5
+    python -m src.training.train --model densenet201 --fold 0 --smoke \
+        --backbone-lr 1e-4 --head-lr 1e-3
+    python -m src.training.train --model swinv2 --fold 0 --smoke
 
 The held-out HAM10000 test set is never loaded by this script.
 Model selection uses validation macro-F1 exclusively.
+Checkpoints store model weights only (training is never resumed).
 """
 
 import argparse
@@ -242,7 +245,6 @@ def save_checkpoint(
     path: Path,
     *,
     model: nn.Module,
-    optimizer: torch.optim.Optimizer,
     epoch: int,
     metrics: dict,
     experiment_config: dict,
@@ -252,7 +254,6 @@ def save_checkpoint(
         "model_state_dict": {
             name: tensor.detach().cpu() for name, tensor in model.state_dict().items()
         },
-        "optimizer_state_dict": optimizer.state_dict(),
         "epoch": epoch,
         "model_name": experiment_config["model_name"],
         "timm_model_name": MODEL_NAMES[experiment_config["model_name"]],
@@ -268,7 +269,7 @@ def save_checkpoint(
 def parse_args() -> argparse.Namespace:
     """Parse command-line training configuration."""
     parser = argparse.ArgumentParser(
-        description="Unified Xception and ViT training on HAM10000"
+        description="Unified candidate-model training on HAM10000"
     )
 
     parser.add_argument(
@@ -515,7 +516,6 @@ def main() -> None:
             save_checkpoint(
                 checkpoint_path,
                 model=model,
-                optimizer=optimizer,
                 epoch=epoch + 1,
                 metrics=validation,
                 experiment_config=experiment_config,
