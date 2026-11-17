@@ -1,0 +1,132 @@
+[
+  {
+    "epoch": 1,
+    "stage": "finetuning",
+    "train_loss": 3.2954132556915283,
+    "train_images_processed": 8,
+    "train_batches_processed": 2,
+    "train_seconds": 6.854734583990648,
+    "train_images_per_second": 1.1670765515391563,
+    "val_loss": 2.144040584564209,
+    "val_seconds": 0.1497197499847971,
+    "validation_images_evaluated": 8,
+    "n_samples": 8,
+    "accuracy": 0.375,
+    "balanced_accuracy": 0.1875,
+    "macro_precision": 0.07142857142857142,
+    "macro_recall": 0.10714285714285714,
+    "macro_f1": 0.08571428571428572,
+    "weighted_f1": 0.3,
+    "macro_auc": null,
+    "melanoma_recall": 0.0,
+    "per_class": {
+      "akiec": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "bcc": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "bkl": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "df": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "mel": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "nv": {
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6,
+        "support": 4
+      },
+      "vasc": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+]

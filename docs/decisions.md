@@ -31,3 +31,29 @@ Hardware: MacBook Pro M5, 16 GB unified memory, Apple MPS, full precision (float
 **Final training and evaluation:** Initialize both architectures from their original pretrained weights and train on the entire development partition. Do not use early stopping or the held-out test partition for hyperparameter selection. Save the final-epoch model weights, then evaluate each model once on the untouched test partition using accuracy, balanced accuracy, macro-F1, weighted-F1, macro ROC-AUC, melanoma recall, and per-class metrics.
 
 **Limitations:** Training configurations were selected using preliminary pilots and cross-validation rather than an exhaustive hyperparameter search. Median-best-epoch selection is a pragmatic rule and does not guarantee optimal performance on the final development training set.
+
+## D-P2-06: Five additional candidate models (Phase 2b)
+
+Added at the supervisor's request, following the thesis proposal (six candidates:
+Xception, InceptionV3, DenseNet201, ViT Hybrid, DINOv2, Swin V2; ViT-B/16 kept).
+Fixed before any of them was trained:
+
+| Model | timm weights | Input | Batch | Workers | Benchmark |
+|---|---|---|---|---|---|
+| InceptionV3 | inception_v3.tv_in1k | 299 | 32 | 4 | 32.1 img/s |
+| DenseNet201 | densenet201.tv_in1k | 224 | 32 | 4 | 28.2 img/s |
+| ViT Hybrid | vit_base_r50_s16_224.orig_in21k | 224 | 8 | 2 | 11.1 img/s |
+| DINOv2-B/14 | vit_base_patch14_dinov2.lvd142m | 224 (native 518) | 8 | 2 | 11.4 img/s |
+| Swin V2-T | swinv2_tiny_window8_256.ms_in1k | 256 | 16 | 2 | 22.8 img/s |
+
+- Identical protocol to Xception and ViT-B/16: same lesion-level folds, max 20 epochs,
+  1 head-only warm-up epoch, early stopping patience 4 on validation macro-F1, seed 42,
+  balanced class weights, AdamW (weight decay 1e-4), dropout 0.3, gradient clipping 1.0.
+- Learning rates by family: CNN 1e-4 / 1e-3; transformer 1e-5 / 1e-4.
+- CNNs use batch 32 for stable BatchNorm statistics; transformer batch sizes were chosen
+  for speed and memory (all fit in 16 GB without memory errors).
+- DINOv2 runs at 224 x 224; timm interpolates its pretrained position embeddings to a
+  16 x 16 patch grid (verified: pretrained features differ from random initialisation).
+- These models were added after the Xception and ViT-B/16 test results were seen. No
+  setting was tuned for them; each will be evaluated once on the test set, under the
+  same frozen rules.
