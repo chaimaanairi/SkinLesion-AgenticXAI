@@ -57,3 +57,23 @@ Fixed before any of them was trained:
 - These models were added after the Xception and ViT-B/16 test results were seen. No
   setting was tuned for them; each will be evaluated once on the test set, under the
   same frozen rules.
+## D-P2-07: Final ensemble frozen before test evaluation
+
+**Decision.** The Stage 3 ensemble is the equal-weight mean of five temperature-calibrated
+models (DenseNet201, Xception, Swin V2, ViT Hybrid, ViT-B/16), followed by one ensemble
+temperature (T_ens = 0.675) and a melanoma threshold of 0.24. Frozen in
+`configs/frozen_ensemble.json`.
+
+**How it was chosen.** `fusion_study.py` compared single models, CNN-only, transformer-only and
+cross-family ensembles (equal vs NLL-optimised weights, with vs without calibration) on
+cross-fitted OOF predictions. The rule was fixed before the run: highest OOF macro-F1 among
+calibrated configurations; within 0.005 of the best, fewer models, then equal weights.
+Result: OOF macro-F1 0.813, +0.031 [+0.017, +0.045] over Swin V2 alone (image-level bootstrap).
+
+**Ensemble temperature (added after the fusion run).** Averaging calibrated members made the
+ensemble under-confident (OOF ECE 0.089). One temperature on the averaged probabilities,
+cross-fitted, reduced ECE to 0.010 without changing any predicted class, so the selection is
+unaffected. Reported as a post-selection calibration step.
+
+**Status.** OOF numbers are development / model-selection results. The held-out test set is
+used once for this ensemble; Xception and ViT test results were seen earlier in Phase 2.
