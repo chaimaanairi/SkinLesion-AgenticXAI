@@ -1,0 +1,51 @@
+
+========== RELIABILITY (OOF, 8011 images, 5975 lesions) ==========
+Members: ['densenet201', 'swinv2', 'vit', 'vit_hybrid', 'xception']
+
+1. Disagreement
+  Unanimous (5/5): 0.698 of images | accuracy 0.973 vs 0.679 when not unanimous
+  Ensemble errors in non-unanimous cases: 0.835
+    5_of_5: 0.698 of images, accuracy 0.973, 0.165 of errors
+    4_of_5: 0.150 of images, accuracy 0.777, 0.289 of errors
+    3_of_5: 0.120 of images, accuracy 0.609, 0.406 of errors
+    2_of_5: 0.031 of images, accuracy 0.486, 0.138 of errors
+    1_of_5: 0.000 of images, accuracy 0.000, 0.002 of errors
+  Mean pairwise kappa: same family 0.714 | cross family 0.686
+  True melanomas seen by >=1 member: 0.900
+
+2. Shared errors (all members wrong)
+  291 images (0.314 of ensemble errors); by class: {'akiec': 26, 'bcc': 10, 'bkl': 81, 'df': 17, 'mel': 89, 'nv': 66, 'vasc': 2}
+
+3. Uncertainty: AUROC for detecting ensemble errors
+  low_confidence             0.879
+  entropy                    0.873
+  member_probability_spread  0.843
+  vote_disagreement          0.826
+  Selective prediction (abstain on least confident):
+    coverage 100%: accuracy 0.884, macro-F1 0.816, melanomas deferred 0
+    coverage 90%: accuracy 0.924, macro-F1 0.871, melanomas deferred 200
+    coverage 80%: accuracy 0.952, macro-F1 0.910, melanomas deferred 400
+    coverage 70%: accuracy 0.975, macro-F1 0.942, melanomas deferred 554
+    coverage 60%: accuracy 0.987, macro-F1 0.960, melanomas deferred 669
+
+4. Discrimination (one-vs-rest)
+  akiec  ROC-AUC 0.982 | PR-AUC 0.798 (prevalence 0.033)
+  bcc    ROC-AUC 0.994 | PR-AUC 0.920 (prevalence 0.051)
+  bkl    ROC-AUC 0.971 | PR-AUC 0.858 (prevalence 0.110)
+  df     ROC-AUC 0.975 | PR-AUC 0.816 (prevalence 0.011)
+  mel    ROC-AUC 0.954 | PR-AUC 0.774 (prevalence 0.111)
+  nv     ROC-AUC 0.975 | PR-AUC 0.987 (prevalence 0.670)
+  vasc   ROC-AUC 1.000 | PR-AUC 0.985 (prevalence 0.014)
+  macro  ROC-AUC 0.979 | PR-AUC 0.877
+
+5. Lesion-level 95% CIs (1000 resamples)
+  macro_f1                     +0.816 [+0.797, +0.835]
+  balanced_accuracy            +0.813 [+0.791, +0.834]
+  mel_recall                   +0.661 [+0.618, +0.699]
+  thr_macro_f1                 +0.805 [+0.785, +0.823]
+  thr_mel_recall               +0.819 [+0.787, +0.851]
+  ece                          +0.008 [+0.007, +0.016]
+  brier                        +0.170 [+0.160, +0.182]
+  macro_f1_minus_best_single   +0.034 [+0.020, +0.050]
+
+Saved to /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/reliability/oof
