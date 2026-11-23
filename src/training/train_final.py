@@ -1,6 +1,6 @@
 """Train the final models on the full development set (Phase 2, Task 6).
 
-All settings are read from configs/frozen_phase2.json, which was committed before
+All settings are read from configs/frozen_phase2b.json, which was committed before
 the test set was used. Each model is trained once on all 8,011 development images
 for its frozen number of epochs (1 head-only warm-up epoch, then full fine-tuning),
 without validation or early stopping. The last epoch is kept.
@@ -30,7 +30,7 @@ from src.training.train import (
     train_one_epoch,
 )
 
-FROZEN_CONFIG = config.ROOT / "configs" / "frozen_phase2.json"
+FROZEN_CONFIG = config.ROOT / "configs" / "frozen_phase2b.json"
 EXPECTED_DEVELOPMENT_IMAGES = 8011
 
 

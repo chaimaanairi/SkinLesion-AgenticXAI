@@ -39,7 +39,7 @@ from src.evaluation.metrics import compute_metrics
 from src.models.factory import create_model
 from src.training.train import get_device
 
-FROZEN_CONFIG = config.ROOT / "configs" / "frozen_phase2.json"
+FROZEN_CONFIG = config.ROOT / "configs" / "frozen_phase2b.json"
 EXPECTED_TEST_IMAGES = 2004
 
 N_BOOTSTRAP = 1000
@@ -380,6 +380,7 @@ def main() -> None:
     results = {
         "model": args.model,
         "evaluated_at_utc": datetime.now(UTC).isoformat(),
+        "frozen_config": FROZEN_CONFIG.name,
         "n_test_images": len(y),
         "checkpoint_epochs": settings["final_epochs"],
         "temperature": temperature,
