@@ -73,6 +73,7 @@ def oof_inputs(members, best_single):
     ensemble = np.empty_like(raw[members[0]])
     single = np.empty_like(ensemble)
     pred_thr = np.empty(len(y), dtype=int)
+    member_cal = {m: np.empty_like(raw[m]) for m in members}
     for fold in np.unique(folds):
         fit, held = folds != fold, folds == fold
         cal = {
@@ -87,8 +88,10 @@ def oof_inputs(members, best_single):
         ensemble[held] = recal[held]
         single[held] = cal[best_single][held]
         pred_thr[held] = predict(recal[held], threshold)
+        for m in members:
+            member_cal[m][held] = cal[m][held]
     member_probs = {m: raw[m] for m in members}
-    return list(image_ids), y, ensemble, pred_thr, member_probs, single
+    return list(image_ids), y, ensemble, pred_thr, member_probs, single, member_cal
 
 
 def test_inputs(members, best_single, frozen):
@@ -102,8 +105,9 @@ def test_inputs(members, best_single, frozen):
         )
     temps = {m: float(t) for m, t in frozen["member_temperatures"].items()}
     image_ids, y, raw = load_members(members, temps)
+    member_cal = {m: apply_temperature(raw[m], temps[m]) for m in members}
     calibrated = combine(
-        np.stack([apply_temperature(raw[m], temps[m]) for m in members]),
+        np.stack([member_cal[m] for m in members]),
         np.asarray(frozen["weights"], dtype=np.float64),
     )
     ensemble = apply_temperature(calibrated, float(frozen["ensemble_temperature"]))
@@ -118,11 +122,13 @@ def test_inputs(members, best_single, frozen):
             ).read_text()
         )
         single_t = {best_single: float(metrics["temperature"])}
-        _, single_y, single_raw = load_members([best_single], single_t)
+        single_ids, single_y, single_raw = load_members([best_single], single_t)
+        if single_ids != image_ids:
+            raise RuntimeError("Best single-model test image IDs do not match.")
         if not np.array_equal(single_y, y):
             raise RuntimeError("Best single model covers different test labels.")
         single = single_raw[best_single]
-    return image_ids, y, ensemble, pred_thr, raw, single
+    return image_ids, y, ensemble, pred_thr, raw, single, member_cal
 
 
 def lesion_ids(image_ids, split):
@@ -210,7 +216,8 @@ def shared_errors(y, member_preds, ensemble_pred):
         "n_all_members_wrong": int(all_wrong.sum()),
         "share_of_images": float(all_wrong.mean()),
         "share_of_ensemble_errors": float(
-            all_wrong.sum() / max((ensemble_pred != y).sum(), 1)
+            (all_wrong & (ensemble_pred != y)).sum()
+            / max((ensemble_pred != y).sum(), 1)
         ),
         "by_true_class": {
             c: int((all_wrong & (y == i)).sum()) for i, c in enumerate(CLASSES)
@@ -373,20 +380,16 @@ def main() -> None:
         raise RuntimeError(f"Unknown best single model: {best_single}")
 
     if args.split == "oof":
-        image_ids, y, ensemble, pred_thr, member_raw, single = oof_inputs(
+        image_ids, y, ensemble, pred_thr, member_raw, single, member_cal = oof_inputs(
             members, best_single
         )
     else:
-        image_ids, y, ensemble, pred_thr, member_raw, single = test_inputs(
+        image_ids, y, ensemble, pred_thr, member_raw, single, member_cal = test_inputs(
             members, best_single, frozen
         )
     lesions = lesion_ids(image_ids, args.split)
 
     member_preds = {m: member_raw[m].argmax(axis=1) for m in members}
-    member_cal = {
-        m: apply_temperature(member_raw[m], float(frozen["member_temperatures"][m]))
-        for m in members
-    }
     pred = ensemble.argmax(axis=1)
 
     dis, top_votes = disagreement(y, pred, member_preds)
@@ -402,7 +405,10 @@ def main() -> None:
         "notes": {
             "oof": "member T, ensemble T and threshold cross-fitted; frozen members",
             "test": "frozen settings from frozen_ensemble.json",
-            "member_spread": "uses frozen member temperatures on both splits",
+            "member_spread": (
+                "cross-fitted member temperatures on OOF; "
+                "frozen member temperatures on test"
+            ),
         },
         "ensemble_summary": {
             **decision_metrics(y, pred),
