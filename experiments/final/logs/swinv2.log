@@ -1,0 +1,89 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+========== HAM10000 FINAL TRAINING ==========
+Model: swinv2 (swinv2_tiny_window8_256.ms_in1k)
+Device: mps
+Epochs: 12 (warm-up 1)
+Batch size: 16
+Smoke run: False
+Development images: 8011
+Class weights: [4.385, 2.784, 1.302, 12.439, 1.284, 0.213, 10.128]
+
+========== EPOCH 1/12 (head_warmup) ==========
+  Batch 100: mean training loss = 1.8722
+  Batch 200: mean training loss = 1.8076
+  Batch 300: mean training loss = 1.7813
+  Batch 400: mean training loss = 1.7483
+  Batch 500: mean training loss = 1.7173
+Training loss: 1.7173 | 86.3 img/s
+
+========== EPOCH 2/12 (finetuning) ==========
+  Batch 100: mean training loss = 1.5044
+  Batch 200: mean training loss = 1.3483
+  Batch 300: mean training loss = 1.2518
+  Batch 400: mean training loss = 1.1816
+  Batch 500: mean training loss = 1.1345
+Training loss: 1.1345 | 25.8 img/s
+
+========== EPOCH 3/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.8225
+  Batch 200: mean training loss = 0.8702
+  Batch 300: mean training loss = 0.8275
+  Batch 400: mean training loss = 0.8028
+  Batch 500: mean training loss = 0.7837
+Training loss: 0.7837 | 25.4 img/s
+
+========== EPOCH 4/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.6649
+  Batch 200: mean training loss = 0.6881
+  Batch 300: mean training loss = 0.6632
+  Batch 400: mean training loss = 0.6426
+  Batch 500: mean training loss = 0.6606
+Training loss: 0.6606 | 24.8 img/s
+
+========== EPOCH 5/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.5486
+  Batch 200: mean training loss = 0.5329
+  Batch 300: mean training loss = 0.5232
+  Batch 400: mean training loss = 0.5349
+  Batch 500: mean training loss = 0.5557
+Training loss: 0.5557 | 24.3 img/s
+
+========== EPOCH 6/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.4623
+  Batch 200: mean training loss = 0.4522
+  Batch 300: mean training loss = 0.4764
+  Batch 400: mean training loss = 0.4792
+  Batch 500: mean training loss = 0.4942
+Training loss: 0.4942 | 24.3 img/s
+
+========== EPOCH 7/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.4103
+  Batch 200: mean training loss = 0.4097
+  Batch 300: mean training loss = 0.4326
+  Batch 400: mean training loss = 0.4148
+  Batch 500: mean training loss = 0.4209
+Training loss: 0.4209 | 25.0 img/s
+
+========== EPOCH 8/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.3333
+  Batch 200: mean training loss = 0.3582
+  Batch 300: mean training loss = 0.3612
+  Batch 400: mean training loss = 0.3682
+  Batch 500: mean training loss = 0.3728
+Training loss: 0.3728 | 24.2 img/s
+
+========== EPOCH 9/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.3253
+  Batch 200: mean training loss = 0.3260
+  Batch 300: mean training loss = 0.3223
+  Batch 400: mean training loss = 0.3273
+  Batch 500: mean training loss = 0.3205
+Training loss: 0.3205 | 24.6 img/s
+
+========== EPOCH 10/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.3461
+  Batch 200: mean training loss = 0.3018
+  Batch 300: mean training loss = 0.3180
+  Batch 400: mean training loss = 0.3100
+  Batch 500: mean training loss = 0.3058
