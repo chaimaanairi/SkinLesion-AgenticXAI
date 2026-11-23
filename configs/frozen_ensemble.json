@@ -1,0 +1,69 @@
+{
+  "decision": "D-P2-07",
+  "description": "Final Stage 3 ensemble, chosen on OOF predictions only, before any ensemble test evaluation.",
+  "member_config": "frozen_phase2b.json",
+  "selection": {
+    "script": "src/evaluation/fusion_study.py",
+    "rule": "calibrated configurations only; highest cross-fitted OOF macro-F1; within 0.005 of the best: fewer models, then equal weights",
+    "chosen_configuration": "search:best_subset",
+    "crossfit_oof_macro_f1": 0.8131176218131347,
+    "vs_best_single_oof": {
+      "difference": 0.030664627302390834,
+      "ci95": [
+        0.017043735054262456,
+        0.04515161738116777
+      ],
+      "excludes_zero": true,
+      "note": "image-level bootstrap on OOF; lesion-level CIs come later"
+    }
+  },
+  "calibration": {
+    "script": "src/evaluation/ensemble_calibration.py",
+    "crossfit_oof": {
+      "before": {
+        "nll": 0.3801012480263191,
+        "ece": 0.08913408314331872,
+        "brier": 0.1846676250785017,
+        "macro_f1": 0.8131176218131347,
+        "thr_macro_f1": 0.8032211896952758,
+        "thr_mel_recall": 0.8035914702581369,
+        "thr_mel_precision": 0.5655608214849921
+      },
+      "after": {
+        "nll": 0.3292687645527156,
+        "ece": 0.009848036550831678,
+        "brier": 0.16986271501187594,
+        "macro_f1": 0.8131176218131347,
+        "thr_macro_f1": 0.8022812213502127,
+        "thr_mel_recall": 0.8114478114478114,
+        "thr_mel_precision": 0.5657276995305164
+      }
+    }
+  },
+  "ensemble": {
+    "members": [
+      "densenet201",
+      "swinv2",
+      "vit",
+      "vit_hybrid",
+      "xception"
+    ],
+    "weights": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "member_temperatures": {
+      "densenet201": 2.3182717160261457,
+      "swinv2": 1.956567839784272,
+      "vit": 2.77,
+      "vit_hybrid": 2.506796434703652,
+      "xception": 2.454
+    },
+    "ensemble_temperature": 0.6746430697489639,
+    "mel_threshold": 0.24,
+    "rule": "mean of member probs after member T, then ensemble T; mel if p(mel) >= t, else argmax"
+  }
+}

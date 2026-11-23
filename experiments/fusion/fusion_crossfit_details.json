@@ -1,0 +1,3126 @@
+{
+  "single:densenet201|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.27
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.27
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.27
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.29
+    }
+  ],
+  "single:densenet201|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.14
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.17
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.19
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.19
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.19
+    }
+  ],
+  "single:dinov2|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.34
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.37
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.31
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.36
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.35
+    }
+  ],
+  "single:dinov2|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.35
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.31
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.34
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "dinov2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.35
+    }
+  ],
+  "single:inceptionv3|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.25
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.26
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.27
+    }
+  ],
+  "single:inceptionv3|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.06
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.09
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.11
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.07
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "inceptionv3"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.07
+    }
+  ],
+  "single:swinv2|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.25
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.26
+    }
+  ],
+  "single:swinv2|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.13
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.12
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.1
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.08
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "swinv2"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.16
+    }
+  ],
+  "single:vit|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.26
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.27
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.27
+    }
+  ],
+  "single:vit|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.07
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.17
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.19
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.14
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "vit"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.15
+    }
+  ],
+  "single:vit_hybrid|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.13
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.1
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.1
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.1
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.12
+    }
+  ],
+  "single:vit_hybrid|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.05
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.05
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.05
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.05
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "vit_hybrid"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.05
+    }
+  ],
+  "single:xception|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.2
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.26
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.25
+    }
+  ],
+  "single:xception|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.05
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.11
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "xception"
+      ],
+      "weights": [
+        1.0
+      ],
+      "mel_threshold": 0.11
+    }
+  ],
+  "cnn:all3|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.32
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.3
+    }
+  ],
+  "cnn:all3|cal|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.4827,
+        0.2083,
+        0.309
+      ],
+      "mel_threshold": 0.27
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.4332,
+        0.2614,
+        0.3054
+      ],
+      "mel_threshold": 0.32
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.4057,
+        0.2277,
+        0.3666
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.4257,
+        0.2599,
+        0.3144
+      ],
+      "mel_threshold": 0.31
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3872,
+        0.2956,
+        0.3172
+      ],
+      "mel_threshold": 0.3
+    }
+  ],
+  "cnn:all3|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.33
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.32
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.32
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.32
+    }
+  ],
+  "cnn:all3|raw|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3992,
+        0.2982,
+        0.3026
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3963,
+        0.2925,
+        0.3112
+      ],
+      "mel_threshold": 0.33
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3791,
+        0.2801,
+        0.3407
+      ],
+      "mel_threshold": 0.32
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3831,
+        0.3081,
+        0.3088
+      ],
+      "mel_threshold": 0.31
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception"
+      ],
+      "weights": [
+        0.3775,
+        0.29,
+        0.3325
+      ],
+      "mel_threshold": 0.31
+    }
+  ],
+  "transformer:top3|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.24
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.25
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.24
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.26
+    }
+  ],
+  "transformer:top3|cal|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.6784,
+        0.2629,
+        0.0587
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.5864,
+        0.3065,
+        0.1071
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.6985,
+        0.24,
+        0.0614
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.6934,
+        0.2521,
+        0.0546
+      ],
+      "mel_threshold": 0.19
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.6595,
+        0.2735,
+        0.067
+      ],
+      "mel_threshold": 0.25
+    }
+  ],
+  "transformer:top3|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.26
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.26
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.3333,
+        0.3333,
+        0.3333
+      ],
+      "mel_threshold": 0.21
+    }
+  ],
+  "transformer:top3|raw|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.5575,
+        0.2586,
+        0.184
+      ],
+      "mel_threshold": 0.17
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.501,
+        0.2806,
+        0.2184
+      ],
+      "mel_threshold": 0.2
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.5696,
+        0.2306,
+        0.1998
+      ],
+      "mel_threshold": 0.2
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.5362,
+        0.2551,
+        0.2088
+      ],
+      "mel_threshold": 0.2
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.5479,
+        0.2725,
+        0.1796
+      ],
+      "mel_threshold": 0.21
+    }
+  ],
+  "transformer:all4|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.29
+    }
+  ],
+  "transformer:all4|cal|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.0011,
+        0.6781,
+        0.0583,
+        0.2626
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.0,
+        0.5863,
+        0.1072,
+        0.3065
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.0,
+        0.6986,
+        0.0614,
+        0.24
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.0,
+        0.6933,
+        0.0545,
+        0.2522
+      ],
+      "mel_threshold": 0.19
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.0,
+        0.6597,
+        0.0668,
+        0.2735
+      ],
+      "mel_threshold": 0.25
+    }
+  ],
+  "transformer:all4|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.31
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mel_threshold": 0.29
+    }
+  ],
+  "transformer:all4|raw|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1364,
+        0.5112,
+        0.137,
+        0.2154
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1164,
+        0.468,
+        0.1612,
+        0.2544
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.0803,
+        0.5399,
+        0.1574,
+        0.2224
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1311,
+        0.4976,
+        0.1497,
+        0.2216
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1109,
+        0.5147,
+        0.1262,
+        0.2481
+      ],
+      "mel_threshold": 0.25
+    }
+  ],
+  "cross:best_cnn+best_transformer|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.29
+    }
+  ],
+  "cross:best_cnn+best_transformer|cal|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.2658,
+        0.7342
+      ],
+      "mel_threshold": 0.27
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.2434,
+        0.7566
+      ],
+      "mel_threshold": 0.27
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.1907,
+        0.8093
+      ],
+      "mel_threshold": 0.25
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.2036,
+        0.7964
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.218,
+        0.782
+      ],
+      "mel_threshold": 0.27
+    }
+  ],
+  "cross:best_cnn+best_transformer|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.24
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.35
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "mel_threshold": 0.29
+    }
+  ],
+  "cross:best_cnn+best_transformer|raw|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.3371,
+        0.6629
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.3352,
+        0.6648
+      ],
+      "mel_threshold": 0.2
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.2943,
+        0.7057
+      ],
+      "mel_threshold": 0.26
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.3228,
+        0.6772
+      ],
+      "mel_threshold": 0.2
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "swinv2"
+      ],
+      "weights": [
+        0.3254,
+        0.6746
+      ],
+      "mel_threshold": 0.26
+    }
+  ],
+  "cross:3cnn+top3_transformer|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.31
+    }
+  ],
+  "cross:3cnn+top3_transformer|cal|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1119,
+        0.0288,
+        0.0412,
+        0.5939,
+        0.2118,
+        0.0124
+      ],
+      "mel_threshold": 0.24
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.0796,
+        0.037,
+        0.0194,
+        0.535,
+        0.2745,
+        0.0545
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.0569,
+        0.0269,
+        0.0508,
+        0.6364,
+        0.2089,
+        0.0201
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.0667,
+        0.0325,
+        0.0353,
+        0.6355,
+        0.2167,
+        0.0132
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.0572,
+        0.0527,
+        0.0406,
+        0.5973,
+        0.2386,
+        0.0136
+      ],
+      "mel_threshold": 0.26
+    }
+  ],
+  "cross:3cnn+top3_transformer|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.24
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.31
+    }
+  ],
+  "cross:3cnn+top3_transformer|raw|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1204,
+        0.116,
+        0.0998,
+        0.3741,
+        0.1837,
+        0.106
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1232,
+        0.1097,
+        0.0861,
+        0.3444,
+        0.225,
+        0.1116
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1021,
+        0.0923,
+        0.0973,
+        0.408,
+        0.1936,
+        0.1067
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1161,
+        0.1028,
+        0.0953,
+        0.3865,
+        0.1916,
+        0.1078
+      ],
+      "mel_threshold": 0.2
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "xception",
+        "swinv2",
+        "vit_hybrid",
+        "vit"
+      ],
+      "weights": [
+        0.1059,
+        0.0975,
+        0.106,
+        0.3875,
+        0.2158,
+        0.0873
+      ],
+      "mel_threshold": 0.25
+    }
+  ],
+  "cross:all7|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.34
+    }
+  ],
+  "cross:all7|cal|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1123,
+        0.0,
+        0.0293,
+        0.5943,
+        0.0119,
+        0.2118,
+        0.0403
+      ],
+      "mel_threshold": 0.24
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0793,
+        0.0,
+        0.0375,
+        0.5351,
+        0.0541,
+        0.2744,
+        0.0196
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0568,
+        0.0,
+        0.0279,
+        0.6363,
+        0.0197,
+        0.2089,
+        0.0503
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.067,
+        0.0,
+        0.032,
+        0.6355,
+        0.0129,
+        0.2168,
+        0.0358
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0572,
+        0.0,
+        0.0527,
+        0.5974,
+        0.0135,
+        0.2386,
+        0.0407
+      ],
+      "mel_threshold": 0.26
+    }
+  ],
+  "cross:all7|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.25
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mel_threshold": 0.32
+    }
+  ],
+  "cross:all7|raw|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1089,
+        0.0734,
+        0.108,
+        0.3634,
+        0.0828,
+        0.1667,
+        0.0967
+      ],
+      "mel_threshold": 0.2
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.11,
+        0.047,
+        0.1047,
+        0.3439,
+        0.0955,
+        0.2172,
+        0.0815
+      ],
+      "mel_threshold": 0.25
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0942,
+        0.0316,
+        0.0878,
+        0.4013,
+        0.0955,
+        0.1934,
+        0.0961
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0993,
+        0.0621,
+        0.0947,
+        0.3827,
+        0.0897,
+        0.1823,
+        0.0892
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0937,
+        0.0463,
+        0.0948,
+        0.3819,
+        0.0732,
+        0.2087,
+        0.1014
+      ],
+      "mel_threshold": 0.25
+    }
+  ],
+  "search:best_subset|cal|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "mel_threshold": 0.26
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "mel_threshold": 0.29
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "mel_threshold": 0.31
+    }
+  ],
+  "search:best_subset|cal|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.1204,
+        0.5955,
+        0.019,
+        0.2132,
+        0.0519
+      ],
+      "mel_threshold": 0.23
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0796,
+        0.037,
+        0.535,
+        0.0545,
+        0.2745,
+        0.0194
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0631,
+        0.6368,
+        0.026,
+        0.2109,
+        0.0632
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "swinv2",
+        "vit",
+        "vit_hybrid",
+        "xception"
+      ],
+      "weights": [
+        0.0752,
+        0.6396,
+        0.0193,
+        0.2187,
+        0.0471
+      ],
+      "mel_threshold": 0.21
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.0706,
+        0.0634,
+        0.6048,
+        0.0182,
+        0.243
+      ],
+      "mel_threshold": 0.27
+    }
+  ],
+  "search:best_subset|raw|equal": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.28
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "mel_threshold": 0.32
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.31
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.3
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667,
+        0.1667
+      ],
+      "mel_threshold": 0.3
+    }
+  ],
+  "search:best_subset|raw|nll": [
+    {
+      "held_out_fold": 0,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1334,
+        0.0785,
+        0.1284,
+        0.3932,
+        0.0889,
+        0.1775
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 1,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1648,
+        0.0733,
+        0.4001,
+        0.1293,
+        0.2326
+      ],
+      "mel_threshold": 0.25
+    },
+    {
+      "held_out_fold": 2,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1176,
+        0.0355,
+        0.1083,
+        0.4336,
+        0.1033,
+        0.2018
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 3,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1221,
+        0.0691,
+        0.1139,
+        0.4066,
+        0.0962,
+        0.1921
+      ],
+      "mel_threshold": 0.22
+    },
+    {
+      "held_out_fold": 4,
+      "members": [
+        "densenet201",
+        "dinov2",
+        "inceptionv3",
+        "swinv2",
+        "vit",
+        "vit_hybrid"
+      ],
+      "weights": [
+        0.1206,
+        0.0522,
+        0.1186,
+        0.407,
+        0.0822,
+        0.2194
+      ],
+      "mel_threshold": 0.26
+    }
+  ]
+}

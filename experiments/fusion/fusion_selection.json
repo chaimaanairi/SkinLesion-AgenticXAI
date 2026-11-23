@@ -1,0 +1,73 @@
+{
+  "provenance": {
+    "script": "src/evaluation/fusion_study.py",
+    "inputs": "experiments/cv/<model>/oof_predictions.csv",
+    "frozen_config": "frozen_phase2b.json",
+    "models": [
+      "densenet201",
+      "dinov2",
+      "inceptionv3",
+      "swinv2",
+      "vit",
+      "vit_hybrid",
+      "xception"
+    ],
+    "cv_folds": 5,
+    "bootstrap": {
+      "n": 1000,
+      "seed": 42,
+      "unit": "image"
+    },
+    "status": "development / model selection on OOF; not a final estimate"
+  },
+  "selection_rule": "calibrated configurations only; highest cross-fitted OOF macro-F1; within 0.005 of the best: fewer models, then equal weights",
+  "chosen_configuration": "search:best_subset",
+  "weights_rule": "equal",
+  "crossfit_oof_metrics": {
+    "macro_f1": 0.8131176218131347,
+    "macro_f1_fold_mean": 0.8121168907558609,
+    "macro_f1_fold_sd": 0.022492365191648583,
+    "balanced_accuracy": 0.8106338698644142,
+    "mel_recall": 0.6655443322109988,
+    "thr_macro_f1": 0.8032211896952758,
+    "thr_mel_recall": 0.8035914702581369,
+    "thr_mel_precision": 0.5655608214849921,
+    "nll": 0.3801012480263191,
+    "ece": 0.08913408314331872,
+    "brier": 0.1846676250785017
+  },
+  "best_single_model": "single:swinv2",
+  "chosen_minus_best_single_oof": {
+    "difference": 0.030664627302390834,
+    "ci95": [
+      0.017043735054262456,
+      0.04515161738116777
+    ],
+    "excludes_zero": true,
+    "note": "image-level bootstrap on OOF; lesion-level CIs come later"
+  },
+  "final": {
+    "members": [
+      "densenet201",
+      "swinv2",
+      "vit",
+      "vit_hybrid",
+      "xception"
+    ],
+    "weights": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "temperatures": {
+      "densenet201": 2.3182717160261457,
+      "swinv2": 1.956567839784272,
+      "vit": 2.77,
+      "vit_hybrid": 2.506796434703652,
+      "xception": 2.454
+    },
+    "mel_threshold": 0.28
+  }
+}

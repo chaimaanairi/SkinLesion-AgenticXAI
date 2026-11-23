@@ -1,0 +1,20 @@
+
+========== ENSEMBLE CALIBRATION (OOF, cross-fitted) ==========
+
+Per fold:
+  fold 0: T_ens 0.690 | mel threshold 0.26 -> 0.22
+  fold 1: T_ens 0.645 | mel threshold 0.3 -> 0.25
+  fold 2: T_ens 0.674 | mel threshold 0.29 -> 0.24
+  fold 3: T_ens 0.672 | mel threshold 0.28 -> 0.25
+  fold 4: T_ens 0.653 | mel threshold 0.31 -> 0.29
+
+              NLL    ECE    Brier  macroF1  thrF1  thrMelRec  thrMelPrec
+  before      0.380  0.089  0.185   0.813   0.803    0.804        0.566
+  after       0.329  0.010  0.170   0.813   0.802    0.811        0.566
+
+Final (fitted on all OOF, used on the test set):
+  members: ['densenet201', 'swinv2', 'vit', 'vit_hybrid', 'xception']
+  ensemble temperature T_ens = 0.675
+  melanoma threshold t = 0.24
+
+Saved to /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/fusion/ensemble_calibration.json

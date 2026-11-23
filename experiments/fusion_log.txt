@@ -1,0 +1,100 @@
+  done: single:densenet201|cal|equal                            macro-F1 0.737
+  done: single:densenet201|raw|equal                            macro-F1 0.737
+  done: single:dinov2|cal|equal                                 macro-F1 0.713
+  done: single:dinov2|raw|equal                                 macro-F1 0.713
+  done: single:inceptionv3|cal|equal                            macro-F1 0.709
+  done: single:inceptionv3|raw|equal                            macro-F1 0.709
+  done: single:swinv2|cal|equal                                 macro-F1 0.782
+  done: single:swinv2|raw|equal                                 macro-F1 0.782
+  done: single:vit|cal|equal                                    macro-F1 0.746
+  done: single:vit|raw|equal                                    macro-F1 0.746
+  done: single:vit_hybrid|cal|equal                             macro-F1 0.774
+  done: single:vit_hybrid|raw|equal                             macro-F1 0.774
+  done: single:xception|cal|equal                               macro-F1 0.732
+  done: single:xception|raw|equal                               macro-F1 0.732
+  done: cnn:all3|cal|equal                                      macro-F1 0.777
+  done: cnn:all3|cal|nll                                        macro-F1 0.780
+  done: cnn:all3|raw|equal                                      macro-F1 0.777
+  done: cnn:all3|raw|nll                                        macro-F1 0.777
+  done: transformer:top3|cal|equal                              macro-F1 0.804
+  done: transformer:top3|cal|nll                                macro-F1 0.798
+  done: transformer:top3|raw|equal                              macro-F1 0.807
+  done: transformer:top3|raw|nll                                macro-F1 0.799
+  done: transformer:all4|cal|equal                              macro-F1 0.807
+  done: transformer:all4|cal|nll                                macro-F1 0.798
+  done: transformer:all4|raw|equal                              macro-F1 0.807
+  done: transformer:all4|raw|nll                                macro-F1 0.801
+  done: cross:best_cnn+best_transformer|cal|equal               macro-F1 0.796
+  done: cross:best_cnn+best_transformer|cal|nll                 macro-F1 0.797
+  done: cross:best_cnn+best_transformer|raw|equal               macro-F1 0.794
+  done: cross:best_cnn+best_transformer|raw|nll                 macro-F1 0.798
+  done: cross:3cnn+top3_transformer|cal|equal                   macro-F1 0.816
+  done: cross:3cnn+top3_transformer|cal|nll                     macro-F1 0.799
+  done: cross:3cnn+top3_transformer|raw|equal                   macro-F1 0.810
+  done: cross:3cnn+top3_transformer|raw|nll                     macro-F1 0.806
+  done: cross:all7|cal|equal                                    macro-F1 0.814
+  done: cross:all7|cal|nll                                      macro-F1 0.799
+  done: cross:all7|raw|equal                                    macro-F1 0.812
+  done: cross:all7|raw|nll                                      macro-F1 0.809
+  done: search:best_subset|cal|equal                            macro-F1 0.813
+  done: search:best_subset|cal|nll                              macro-F1 0.799
+  done: search:best_subset|raw|equal                            macro-F1 0.815
+  done: search:best_subset|raw|nll                              macro-F1 0.810
+
+========== FUSION STUDY (OOF, cross-fitted) — calibrated ==========
+                  configuration  calibrated weights                                                                   members  macro_f1  macro_f1_fold_sd  balanced_accuracy  thr_mel_recall   ece  brier
+    cross:3cnn+top3_transformer        True   equal          densenet201 + inceptionv3 + xception + swinv2 + vit_hybrid + vit     0.816             0.025              0.813           0.808 0.086  0.183
+                     cross:all7        True   equal densenet201 + dinov2 + inceptionv3 + swinv2 + vit + vit_hybrid + xception     0.814             0.023              0.810           0.797 0.095  0.188
+             search:best_subset        True   equal                                                            varies by fold     0.813             0.022              0.811           0.804 0.089  0.185
+               transformer:all4        True   equal                                        dinov2 + swinv2 + vit + vit_hybrid     0.807             0.019              0.798           0.802 0.081  0.193
+               transformer:top3        True   equal                                                 swinv2 + vit_hybrid + vit     0.804             0.021              0.799           0.817 0.056  0.183
+             search:best_subset        True     nll                                                            varies by fold     0.799             0.019              0.795           0.819 0.046  0.177
+                     cross:all7        True     nll densenet201 + dinov2 + inceptionv3 + swinv2 + vit + vit_hybrid + xception     0.799             0.020              0.795           0.823 0.045  0.176
+    cross:3cnn+top3_transformer        True     nll          densenet201 + inceptionv3 + xception + swinv2 + vit_hybrid + vit     0.799             0.020              0.795           0.823 0.045  0.176
+               transformer:top3        True     nll                                                 swinv2 + vit_hybrid + vit     0.798             0.019              0.793           0.804 0.035  0.178
+               transformer:all4        True     nll                                        dinov2 + swinv2 + vit + vit_hybrid     0.798             0.019              0.793           0.804 0.035  0.178
+cross:best_cnn+best_transformer        True     nll                                                      densenet201 + swinv2     0.797             0.014              0.795           0.773 0.030  0.186
+cross:best_cnn+best_transformer        True   equal                                                      densenet201 + swinv2     0.796             0.013              0.794           0.767 0.048  0.190
+                  single:swinv2        True   equal                                                                    swinv2     0.782             0.020              0.781           0.760 0.012  0.194
+                       cnn:all3        True     nll                                      densenet201 + inceptionv3 + xception     0.780             0.025              0.787           0.789 0.068  0.210
+                       cnn:all3        True   equal                                      densenet201 + inceptionv3 + xception     0.777             0.027              0.779           0.781 0.068  0.209
+              single:vit_hybrid        True   equal                                                                vit_hybrid     0.774             0.020              0.770           0.795 0.025  0.221
+                     single:vit        True   equal                                                                       vit     0.746             0.023              0.758           0.753 0.060  0.257
+             single:densenet201        True   equal                                                               densenet201     0.737             0.015              0.746           0.752 0.021  0.244
+                single:xception        True   equal                                                                  xception     0.732             0.017              0.743           0.698 0.027  0.249
+                  single:dinov2        True   equal                                                                    dinov2     0.713             0.014              0.716           0.751 0.058  0.306
+             single:inceptionv3        True   equal                                                               inceptionv3     0.709             0.027              0.731           0.722 0.035  0.266
+
+========== Same configurations without calibration ==========
+                  configuration  calibrated weights                                                                   members  macro_f1  macro_f1_fold_sd  balanced_accuracy  thr_mel_recall   ece  brier
+             search:best_subset       False   equal                                                            varies by fold     0.815             0.022              0.811           0.813 0.019  0.177
+                     cross:all7       False   equal densenet201 + dinov2 + inceptionv3 + swinv2 + vit + vit_hybrid + xception     0.812             0.025              0.810           0.823 0.018  0.174
+    cross:3cnn+top3_transformer       False   equal          densenet201 + inceptionv3 + xception + swinv2 + vit_hybrid + vit     0.810             0.023              0.810           0.801 0.015  0.171
+             search:best_subset       False     nll                                                            varies by fold     0.810             0.020              0.805           0.831 0.010  0.170
+                     cross:all7       False     nll densenet201 + dinov2 + inceptionv3 + swinv2 + vit + vit_hybrid + xception     0.809             0.024              0.807           0.838 0.008  0.168
+               transformer:top3       False   equal                                                 swinv2 + vit_hybrid + vit     0.807             0.016              0.802           0.814 0.028  0.181
+               transformer:all4       False   equal                                        dinov2 + swinv2 + vit + vit_hybrid     0.807             0.015              0.802           0.792 0.016  0.184
+    cross:3cnn+top3_transformer       False     nll          densenet201 + inceptionv3 + xception + swinv2 + vit_hybrid + vit     0.806             0.024              0.804           0.833 0.009  0.168
+               transformer:all4       False     nll                                        dinov2 + swinv2 + vit + vit_hybrid     0.801             0.019              0.798           0.806 0.022  0.177
+               transformer:top3       False     nll                                                 swinv2 + vit_hybrid + vit     0.799             0.015              0.795           0.822 0.027  0.178
+cross:best_cnn+best_transformer       False     nll                                                      densenet201 + swinv2     0.798             0.013              0.795           0.781 0.032  0.187
+cross:best_cnn+best_transformer       False   equal                                                      densenet201 + swinv2     0.794             0.009              0.793           0.768 0.024  0.191
+                  single:swinv2       False   equal                                                                    swinv2     0.782             0.020              0.781           0.764 0.069  0.208
+                       cnn:all3       False     nll                                      densenet201 + inceptionv3 + xception     0.777             0.027              0.781           0.778 0.021  0.204
+                       cnn:all3       False   equal                                      densenet201 + inceptionv3 + xception     0.777             0.027              0.779           0.777 0.025  0.204
+              single:vit_hybrid       False   equal                                                                vit_hybrid     0.774             0.020              0.770           0.718 0.116  0.256
+                     single:vit       False   equal                                                                       vit     0.746             0.023              0.758           0.756 0.108  0.273
+             single:densenet201       False   equal                                                               densenet201     0.737             0.015              0.746           0.752 0.099  0.268
+                single:xception       False   equal                                                                  xception     0.732             0.017              0.743           0.704 0.106  0.272
+                  single:dinov2       False   equal                                                                    dinov2     0.713             0.014              0.716           0.747 0.094  0.315
+             single:inceptionv3       False   equal                                                               inceptionv3     0.709             0.027              0.731           0.769 0.116  0.296
+
+========== SELECTED ENSEMBLE ==========
+Configuration: search:best_subset (equal weights)
+Cross-fitted OOF macro-F1: 0.813 (fold SD 0.022)
+vs best single model (single:swinv2): +0.031 [+0.017, +0.045]
+Final members: ['densenet201', 'swinv2', 'vit', 'vit_hybrid', 'xception']
+Final weights: [0.2, 0.2, 0.2, 0.2, 0.2]
+Final melanoma threshold: 0.28
+
+Saved to /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/fusion
