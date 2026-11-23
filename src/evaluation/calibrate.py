@@ -26,6 +26,7 @@ from sklearn.metrics import f1_score, recall_score
 
 from src import config
 from src.data.training_utils import CLASSES
+from src.data.transforms import MODEL_NAMES
 
 PROB_COLUMNS = [f"prob_{c}" for c in CLASSES]
 MEL = list(CLASSES).index("mel")
@@ -167,7 +168,7 @@ def cross_fit(y: np.ndarray, probs: np.ndarray, folds: np.ndarray):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Calibration and melanoma threshold.")
-    parser.add_argument("--model", required=True, choices=["xception", "vit"])
+    parser.add_argument("--model", required=True, choices=sorted(MODEL_NAMES))
     args = parser.parse_args()
 
     y, probs, folds = load_oof(args.model)

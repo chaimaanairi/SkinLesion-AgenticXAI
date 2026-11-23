@@ -1,0 +1,176 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+========== HAM10000 MODEL TRAINING ==========
+Model: inceptionv3 (inception_v3.tv_in1k)
+Fold: 0
+Device: mps
+Batch size: 32
+Epochs: 20
+Freeze epochs: 1
+Limited run: False
+
+Preparing CV DataLoaders...
+Training images: 6408
+Validation images: 1603
+Class weights: [4.380041122436523, 2.7824575901031494, 1.3021743297576904, 12.540117263793945, 1.2839109897613525, 0.21333688497543335, 10.171428680419922]
+
+Loading pretrained model...
+
+========== EPOCH 1/20 ==========
+Training stage: head_warmup
+  Batch 100: mean training loss = 2.2357
+  Batch 200: mean training loss = 1.9664
+Training loss: 1.9664
+Validation loss: 1.6478
+acc 0.393 | bal_acc 0.441 | macro_f1 0.290 | mel_recall 0.388 | auc 0.810
+Saved new best validation checkpoint.
+
+========== EPOCH 2/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 1.8077
+  Batch 200: mean training loss = 1.4684
+Training loss: 1.4684
+Validation loss: 0.7459
+acc 0.731 | bal_acc 0.647 | macro_f1 0.564 | mel_recall 0.500 | auc 0.940
+Saved new best validation checkpoint.
+
+========== EPOCH 3/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.7796
+  Batch 200: mean training loss = 0.8055
+Training loss: 0.8055
+Validation loss: 0.6494
+acc 0.775 | bal_acc 0.700 | macro_f1 0.629 | mel_recall 0.624 | auc 0.954
+Saved new best validation checkpoint.
+
+========== EPOCH 4/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.6523
+  Batch 200: mean training loss = 0.6384
+Training loss: 0.6384
+Validation loss: 0.7699
+acc 0.727 | bal_acc 0.756 | macro_f1 0.665 | mel_recall 0.753 | auc 0.950
+Saved new best validation checkpoint.
+
+========== EPOCH 5/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.5293
+  Batch 200: mean training loss = 0.5391
+Training loss: 0.5391
+Validation loss: 0.6100
+acc 0.797 | bal_acc 0.779 | macro_f1 0.704 | mel_recall 0.618 | auc 0.957
+Saved new best validation checkpoint.
+
+========== EPOCH 6/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.4275
+  Batch 200: mean training loss = 0.4210
+Training loss: 0.4210
+Validation loss: 0.5818
+acc 0.809 | bal_acc 0.740 | macro_f1 0.710 | mel_recall 0.669 | auc 0.961
+Saved new best validation checkpoint.
+
+========== EPOCH 7/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.3193
+  Batch 200: mean training loss = 0.3344
+Training loss: 0.3344
+Validation loss: 0.6958
+acc 0.804 | bal_acc 0.756 | macro_f1 0.692 | mel_recall 0.584 | auc 0.953
+
+========== EPOCH 8/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.2803
+  Batch 200: mean training loss = 0.3108
+Training loss: 0.3108
+Validation loss: 0.6896
+acc 0.785 | bal_acc 0.756 | macro_f1 0.715 | mel_recall 0.758 | auc 0.962
+Saved new best validation checkpoint.
+
+========== EPOCH 9/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.2589
+  Batch 200: mean training loss = 0.2781
+Training loss: 0.2781
+Validation loss: 0.6761
+acc 0.812 | bal_acc 0.717 | macro_f1 0.690 | mel_recall 0.556 | auc 0.955
+
+========== EPOCH 10/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.2491
+  Batch 200: mean training loss = 0.2381
+Training loss: 0.2381
+Validation loss: 0.6912
+acc 0.835 | bal_acc 0.730 | macro_f1 0.712 | mel_recall 0.539 | auc 0.966
+
+========== EPOCH 11/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.2003
+  Batch 200: mean training loss = 0.2028
+Training loss: 0.2028
+Validation loss: 0.6294
+acc 0.818 | bal_acc 0.728 | macro_f1 0.699 | mel_recall 0.511 | auc 0.956
+
+========== EPOCH 12/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.2286
+  Batch 200: mean training loss = 0.2131
+Training loss: 0.2131
+Validation loss: 0.7202
+acc 0.813 | bal_acc 0.748 | macro_f1 0.717 | mel_recall 0.792 | auc 0.967
+Saved new best validation checkpoint.
+
+========== EPOCH 13/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.1664
+  Batch 200: mean training loss = 0.1787
+Training loss: 0.1787
+Validation loss: 0.8710
+acc 0.794 | bal_acc 0.714 | macro_f1 0.674 | mel_recall 0.478 | auc 0.952
+
+========== EPOCH 14/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.2023
+  Batch 200: mean training loss = 0.1874
+Training loss: 0.1874
+Validation loss: 0.7419
+acc 0.808 | bal_acc 0.763 | macro_f1 0.727 | mel_recall 0.736 | auc 0.960
+Saved new best validation checkpoint.
+
+========== EPOCH 15/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.1239
+  Batch 200: mean training loss = 0.1753
+Training loss: 0.1753
+Validation loss: 0.8164
+acc 0.835 | bal_acc 0.726 | macro_f1 0.703 | mel_recall 0.466 | auc 0.958
+
+========== EPOCH 16/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.1820
+  Batch 200: mean training loss = 0.1752
+Training loss: 0.1752
+Validation loss: 0.7483
+acc 0.838 | bal_acc 0.726 | macro_f1 0.714 | mel_recall 0.438 | auc 0.961
+
+========== EPOCH 17/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.1078
+  Batch 200: mean training loss = 0.1473
+Training loss: 0.1473
+Validation loss: 1.0065
+acc 0.826 | bal_acc 0.711 | macro_f1 0.692 | mel_recall 0.511 | auc 0.954
+
+========== EPOCH 18/20 ==========
+Training stage: finetuning
+  Batch 100: mean training loss = 0.0933
+  Batch 200: mean training loss = 0.1259
+Training loss: 0.1259
+Validation loss: 0.7630
+acc 0.838 | bal_acc 0.687 | macro_f1 0.694 | mel_recall 0.567 | auc 0.963
+Early stopping: validation macro-F1 did not improve.
+
+========== TRAINING COMPLETE ==========
+Best epoch: 14
+Best validation macro-F1: 0.7271
+Results: experiments/cv/inceptionv3/fold0

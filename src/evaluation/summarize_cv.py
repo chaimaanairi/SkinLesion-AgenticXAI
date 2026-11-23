@@ -17,6 +17,7 @@ import pandas as pd
 
 from src import config
 from src.data.training_utils import CLASSES
+from src.data.transforms import MODEL_NAMES
 from src.evaluation.metrics import compute_metrics
 
 N_FOLDS = 5
@@ -67,7 +68,7 @@ def metrics_for(frame: pd.DataFrame) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Summarise 5-fold CV results.")
-    parser.add_argument("--model", required=True, choices=["xception", "vit"])
+    parser.add_argument("--model", required=True, choices=sorted(MODEL_NAMES))
     args = parser.parse_args()
 
     model_dir = config.ROOT / "experiments" / "cv" / args.model

@@ -21,6 +21,7 @@ from torch import nn
 from src import config
 from src.data.datasets import make_development_loader
 from src.data.training_utils import CLASSES
+from src.data.transforms import MODEL_NAMES
 from src.models.factory import create_model, parameter_groups
 from src.training.train import (
     get_device,
@@ -37,7 +38,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Final training on the development set."
     )
-    parser.add_argument("--model", required=True, choices=["xception", "vit"])
+    parser.add_argument("--model", required=True, choices=sorted(MODEL_NAMES))
     parser.add_argument("--num-workers", type=int, default=None)
     parser.add_argument(
         "--smoke",

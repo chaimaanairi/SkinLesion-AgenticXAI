@@ -33,6 +33,7 @@ from sklearn.metrics import confusion_matrix
 from src import config
 from src.data.datasets import make_test_loader
 from src.data.training_utils import CLASSES
+from src.data.transforms import MODEL_NAMES
 from src.evaluation.calibrate import decision_metrics, ece, nll, predict
 from src.evaluation.metrics import compute_metrics
 from src.models.factory import create_model
@@ -57,7 +58,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--model",
         required=True,
-        choices=["xception", "vit"],
+        choices=sorted(MODEL_NAMES),
     )
     parser.add_argument(
         "--num-workers",
