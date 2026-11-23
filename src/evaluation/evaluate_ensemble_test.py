@@ -1,4 +1,4 @@
-"""Evaluate the frozen Stage 3 ensemble on the held-out test set ONCE.
+"""Evaluate the frozen Stage 3 ensemble on the HAM10000 test partition.
 
 No model is run here. The ensemble is built from the per-image test
 probabilities that evaluate_test.py saved for each member (each member was
@@ -63,6 +63,16 @@ def load_members(members, member_temperatures):
                 f"frozen ensemble uses T={member_temperatures[model]}."
             )
         table = pd.read_csv(TEST_DIR / model / "test_predictions.csv")
+
+        if len(table) != EXPECTED_TEST_IMAGES:
+            raise RuntimeError(f"{model}: incorrect test image count.")
+        if not table["image_id"].is_unique:
+            raise RuntimeError(f"{model}: duplicate image IDs.")
+        if table["image_id"].isna().any() or table["true"].isna().any():
+            raise RuntimeError(f"{model}: missing image IDs or labels.")
+        if table[PROB_COLUMNS].isna().any().any():
+            raise RuntimeError(f"{model}: missing probabilities.")
+
         tables[model] = table.sort_values("image_id").reset_index(drop=True)
 
     reference = tables[members[0]]
@@ -77,6 +87,10 @@ def load_members(members, member_temperatures):
     raw = {}
     for model, table in tables.items():
         p = table[PROB_COLUMNS].to_numpy(dtype=np.float64)
+        if not np.isfinite(p).all():
+            raise RuntimeError(f"{model}: non-finite probabilities.")
+        if np.any(p < 0) or np.any(p > 1):
+            raise RuntimeError(f"{model}: probabilities outside [0, 1].")
         if not np.allclose(p.sum(axis=1), 1.0, atol=1e-3):
             raise RuntimeError(f"{model}: probabilities do not sum to one.")
         raw[model] = p / p.sum(axis=1, keepdims=True)
@@ -140,8 +154,25 @@ def main() -> None:
     member_t = {m: float(t) for m, t in frozen["member_temperatures"].items()}
     t_ens = float(frozen["ensemble_temperature"])
     mel_threshold = frozen["mel_threshold"]
-    if not np.isclose(weights.sum(), 1.0) or len(weights) != len(members):
-        raise RuntimeError("Invalid frozen ensemble weights.")
+    if (
+        len(weights) != len(members)
+        or len(set(members)) != len(members)
+        or not np.isfinite(weights).all()
+        or np.any(weights < 0)
+        or not np.isclose(weights.sum(), 1.0)
+    ):
+        raise RuntimeError("Invalid frozen ensemble weights or members.")
+
+    if any(m not in member_t for m in members):
+        raise RuntimeError("Missing member temperatures.")
+    if any(not np.isfinite(member_t[m]) or member_t[m] <= 0 for m in members):
+        raise RuntimeError("Invalid member temperatures.")
+    if not np.isfinite(t_ens) or t_ens <= 0:
+        raise RuntimeError("Invalid ensemble temperature.")
+    if mel_threshold is not None and (
+        not np.isfinite(float(mel_threshold)) or not 0 <= float(mel_threshold) <= 1
+    ):
+        raise RuntimeError("Invalid melanoma threshold.")
 
     image_ids, y, raw = load_members(members, member_t)
 
@@ -189,6 +220,9 @@ def main() -> None:
 
     results = {
         "ensemble": "frozen Stage 3 ensemble (D-P2-07)",
+        "test_partition_history": (
+            "Previously examined in exploratory Phase 2 Xception/ViT experiments."
+        ),
         "evaluated_at_utc": datetime.now(UTC).isoformat(),
         "frozen_config": FROZEN_ENSEMBLE.name,
         "n_test_images": len(y),

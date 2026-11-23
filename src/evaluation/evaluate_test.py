@@ -1,4 +1,4 @@
-"""Evaluate final models on the held-out HAM10000 test set (Phase 2, Task 6).
+"""Evaluate final models on the HAM10000 test partition (Phase 2, Task 6).
 
 Uses final models trained on the full development partition and calibration
 parameters fitted exclusively on cross-validation OOF predictions.
@@ -342,6 +342,14 @@ def main() -> None:
     probabilities = softmax(logits)
     calibrated = softmax(logits / temperature)
 
+    for name, probs in (("raw", probabilities), ("calibrated", calibrated)):
+        if not np.isfinite(probs).all():
+            raise RuntimeError(f"{name} probabilities contain non-finite values.")
+        if np.any(probs < 0) or np.any(probs > 1):
+            raise RuntimeError(f"{name} probabilities are outside [0, 1].")
+        if not np.allclose(probs.sum(axis=1), 1.0, atol=1e-6):
+            raise RuntimeError(f"{name} probabilities do not sum to one.")
+
     pred_argmax = predict(probabilities)
     pred_threshold = predict(calibrated, mel_threshold)
 
@@ -379,6 +387,9 @@ def main() -> None:
 
     results = {
         "model": args.model,
+        "test_partition_history": (
+            "Previously examined in exploratory Phase 2 Xception/ViT experiments."
+        ),
         "evaluated_at_utc": datetime.now(UTC).isoformat(),
         "frozen_config": FROZEN_CONFIG.name,
         "n_test_images": len(y),
