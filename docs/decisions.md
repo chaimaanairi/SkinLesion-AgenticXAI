@@ -77,3 +77,18 @@ unaffected. Reported as a post-selection calibration step.
 
 **Status.** OOF numbers are development / model-selection results. The held-out test set is
 used once for this ensemble; Xception and ViT test results were seen earlier in Phase 2.
+
+## D-P2-08: ISIC 2018 Task 3 cross-benchmark evaluation
+
+**Decision.** The seven final models and the frozen ensemble (D-P2-07) are evaluated once, unchanged,
+on the 1,512 official ISIC 2018 Task 3 test images. No parameter is fitted on these images.
+
+**Overlap audit (before any model saw the images).** No shared image IDs, no exact duplicates
+(SHA-256), no near-identical images (256-bit dHash, thumbnail correlation < 0.99). ISIC Archive
+lesion IDs (validated one-to-one against the 7,470 HAM10000 lesions) show that none of the 1,223
+ISIC 2018 test lesions occurs in HAM10000. The benchmark is therefore lesion-disjoint from all
+training and HAM10000 test data; no images are excluded.
+
+**Reporting.** Balanced accuracy (the challenge's ranking metric), macro-F1, melanoma recall and
+calibration, with lesion-cluster bootstrap CIs. Called a cross-benchmark evaluation: the images
+partly share institutional sources with HAM10000, so it is not independent clinical validation.
