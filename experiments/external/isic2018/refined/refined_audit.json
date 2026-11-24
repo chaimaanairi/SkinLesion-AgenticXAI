@@ -1,0 +1,79 @@
+{
+  "method": {
+    "dhash": "256-bit (17x16 grey-scale, LANCZOS)",
+    "correlation": "Pearson correlation of 32x32 grey-scale thumbnails",
+    "review_rule": "corr >= 0.95 or dHash256 <= 40; at most 120 pairs shown"
+  },
+  "isic_max_correlation_counts": {
+    "ge_0.9": 599,
+    "ge_0.95": 87,
+    "ge_0.97": 10,
+    "ge_0.98": 1,
+    "ge_0.99": 0
+  },
+  "isic_max_correlation_percentiles": {
+    "5": 0.645,
+    "25": 0.798,
+    "50": 0.88,
+    "75": 0.923,
+    "95": 0.952,
+    "99": 0.966
+  },
+  "isic_min_dhash256_counts": {
+    "le_10": 0,
+    "le_20": 11,
+    "le_30": 54,
+    "le_40": 113,
+    "le_60": 510
+  },
+  "ham_calibration": {
+    "same_lesion": {
+      "n_pairs": 3207,
+      "correlation_percentiles": {
+        "5": -0.191,
+        "25": 0.168,
+        "50": 0.454,
+        "75": 0.699,
+        "95": 0.95
+      },
+      "dhash256_percentiles": {
+        "5": 42.0,
+        "25": 82.0,
+        "50": 103.0,
+        "75": 119.0,
+        "95": 144.0
+      }
+    },
+    "different_lesions": {
+      "n_pairs": 5000,
+      "correlation_percentiles": {
+        "5": -0.266,
+        "25": 0.073,
+        "50": 0.32,
+        "75": 0.527,
+        "95": 0.742
+      },
+      "dhash256_percentiles": {
+        "5": 85.0,
+        "25": 104.0,
+        "50": 115.0,
+        "75": 128.0,
+        "95": 148.0
+      }
+    }
+  },
+  "n_flagged": 176,
+  "flagged_same_diagnosis": 119,
+  "review_sheets": [
+    "review_01.png",
+    "review_02.png",
+    "review_03.png",
+    "review_04.png",
+    "review_05.png",
+    "review_06.png",
+    "review_07.png",
+    "review_08.png",
+    "review_09.png",
+    "review_10.png"
+  ]
+}

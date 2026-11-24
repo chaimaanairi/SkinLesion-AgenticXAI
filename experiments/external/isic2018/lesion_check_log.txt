@@ -1,0 +1,28 @@
+Metadata cached: 5392 | to fetch: 6135
+  fetched 500/6135
+  fetched 1000/6135
+  fetched 1500/6135
+  fetched 2000/6135
+  fetched 2500/6135
+  fetched 3000/6135
+  fetched 3500/6135
+  fetched 4000/6135
+  fetched 4500/6135
+  fetched 5000/6135
+  fetched 5500/6135
+  fetched 6000/6135
+
+========== ISIC 2018 vs HAM10000: LESION-LEVEL OVERLAP ==========
+Validation on HAM10000 (archive IDs vs HAM lesion IDs):
+  images with archive lesion ID: 10015/10015
+  HAM lesions 7470 | archive lesions 7470
+  HAM lesions split over several archive IDs: 0
+  archive IDs covering several HAM lesions:   0
+
+ISIC 2018 test: 1512 images, 1223 lesions (1512 with archive ID)
+Test images whose lesion also occurs in HAM10000: 0 (0 lesions)
+  by HAM10000 split: {}
+  by ISIC class:     {}
+  same diagnosis in both: 0
+
+Wrote experiments/external/isic2018/excluded_images.csv (0 images) and experiments/external/isic2018/lesion_check/

@@ -1,0 +1,50 @@
+Computing features for 10,015 HAM10000 images ...
+Computing features for 1,512 ISIC 2018 images ...
+Comparing every ISIC image with every HAM10000 image ...
+
+========== REFINED OVERLAP AUDIT ==========
+HAM10000 calibration (thumbnail correlation percentiles 5/25/50/75/95):
+  same_lesion        n= 3207  [-0.191, 0.168, 0.454, 0.699, 0.95]
+  different_lesions  n= 5000  [-0.266, 0.073, 0.32, 0.527, 0.742]
+  (256-bit dHash percentiles)
+  same_lesion                 [42.0, 82.0, 103.0, 119.0, 144.0]
+  different_lesions           [85.0, 104.0, 115.0, 128.0, 148.0]
+
+ISIC 2018: highest correlation with any HAM10000 image
+  percentiles 5/25/50/75/95/99: [0.645, 0.798, 0.88, 0.923, 0.952, 0.966]
+  corr ge_0.9   599
+  corr ge_0.95  87
+  corr ge_0.97  10
+  corr ge_0.98  1
+  corr ge_0.99  0
+ISIC 2018: smallest 256-bit dHash distance to any HAM10000 image
+  dist le_10    0
+  dist le_20    11
+  dist le_30    54
+  dist le_40    113
+  dist le_60    510
+
+Flagged for review: 176 (same diagnosis as the HAM match: 119)
+isic_image_id isic_dx ham_image_id ham_dx   ham_split  max_correlation  min_dhash256
+ ISIC_0035731      nv ISIC_0033166    mel development         0.980305            13
+ ISIC_0035671      nv ISIC_0034307     nv        test         0.979026            13
+ ISIC_0035775      nv ISIC_0033493     nv development         0.975677            18
+ ISIC_0035962      nv ISIC_0033922     nv        test         0.975179            19
+ ISIC_0035888     mel ISIC_0033253     nv        test         0.974369            28
+ ISIC_0035783      nv ISIC_0034088     nv development         0.974246            26
+ ISIC_0035746      nv ISIC_0033824     nv        test         0.973873            22
+ ISIC_0034824      nv ISIC_0029044     nv development         0.973871            61
+ ISIC_0035752     bcc ISIC_0033501     nv development         0.971831            24
+ ISIC_0035080      nv ISIC_0029692     nv development         0.970805            61
+ ISIC_0035716      nv ISIC_0034004     nv development         0.969986            26
+ ISIC_0035858      nv ISIC_0032702     nv        test         0.969615            14
+ ISIC_0035220      nv ISIC_0024821     nv development         0.967993            29
+ ISIC_0034914     bkl ISIC_0024409    bkl        test         0.967491            18
+ ISIC_0035604      nv ISIC_0033933     nv development         0.965976            62
+ ISIC_0035670     mel ISIC_0025445     nv development         0.965948            77
+ ISIC_0035755     bkl ISIC_0033076     nv        test         0.964741            23
+ ISIC_0035592      nv ISIC_0025355     nv development         0.964371            57
+ ISIC_0035885      nv ISIC_0033767     nv development         0.963767            33
+ ISIC_0034609      nv ISIC_0032127     nv development         0.963335            46
+
+Review sheets: 10 in /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/external/isic2018/refined

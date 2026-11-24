@@ -1,0 +1,21 @@
+{
+  "source": "ISIC Archive API v2, clinical.lesion_id",
+  "isic_test_images": 1512,
+  "isic_test_images_with_archive_id": 1512,
+  "isic_test_lesions": 1223,
+  "validation_on_ham10000": {
+    "ham_images_with_archive_id": 10015,
+    "ham_lesions": 7470,
+    "archive_lesions": 7470,
+    "ham_lesions_split_across_archive_ids": 0,
+    "archive_ids_covering_several_ham_lesions": 0
+  },
+  "overlap": {
+    "isic_test_images_with_lesion_in_ham": 0,
+    "shared_lesions": 0,
+    "by_ham_split": {},
+    "by_isic_class": {},
+    "same_diagnosis": 0
+  },
+  "exclusion_rule": "ISIC 2018 test images whose lesion occurs in HAM10000"
+}
