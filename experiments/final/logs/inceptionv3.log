@@ -1,0 +1,85 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+========== HAM10000 FINAL TRAINING ==========
+Model: inceptionv3 (inception_v3.tv_in1k)
+Device: mps
+Epochs: 14 (warm-up 1)
+Batch size: 32
+Smoke run: False
+Development images: 8011
+Class weights: [4.385, 2.784, 1.302, 12.439, 1.284, 0.213, 10.128]
+
+========== EPOCH 1/14 (head_warmup) ==========
+  Batch 100: mean training loss = 2.1907
+  Batch 200: mean training loss = 1.9463
+Training loss: 1.8614 | 141.1 img/s
+
+========== EPOCH 2/14 (finetuning) ==========
+  Batch 100: mean training loss = 1.7399
+  Batch 200: mean training loss = 1.4402
+Training loss: 1.3555 | 38.9 img/s
+
+========== EPOCH 3/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.8804
+  Batch 200: mean training loss = 0.8074
+Training loss: 0.7681 | 39.4 img/s
+
+========== EPOCH 4/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.5764
+  Batch 200: mean training loss = 0.6112
+Training loss: 0.6200 | 39.3 img/s
+
+========== EPOCH 5/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.5086
+  Batch 200: mean training loss = 0.5196
+Training loss: 0.5185 | 39.5 img/s
+
+========== EPOCH 6/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.3481
+  Batch 200: mean training loss = 0.3874
+Training loss: 0.4033 | 39.5 img/s
+
+========== EPOCH 7/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.3799
+  Batch 200: mean training loss = 0.3537
+Training loss: 0.3740 | 39.5 img/s
+
+========== EPOCH 8/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.2542
+  Batch 200: mean training loss = 0.2909
+Training loss: 0.3057 | 39.5 img/s
+
+========== EPOCH 9/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.2694
+  Batch 200: mean training loss = 0.2790
+Training loss: 0.2779 | 39.7 img/s
+
+========== EPOCH 10/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.2245
+  Batch 200: mean training loss = 0.2183
+Training loss: 0.2162 | 39.8 img/s
+
+========== EPOCH 11/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.2025
+  Batch 200: mean training loss = 0.2011
+Training loss: 0.2042 | 39.8 img/s
+
+========== EPOCH 12/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.2018
+  Batch 200: mean training loss = 0.2235
+Training loss: 0.2240 | 40.0 img/s
+
+========== EPOCH 13/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.1391
+  Batch 200: mean training loss = 0.1598
+Training loss: 0.1650 | 40.1 img/s
+
+========== EPOCH 14/14 (finetuning) ==========
+  Batch 100: mean training loss = 0.1337
+  Batch 200: mean training loss = 0.1627
+Training loss: 0.1634 | 40.0 img/s
+
+========== FINAL TRAINING COMPLETE ==========
+Final training loss: 0.1634
+Total time: 44.7 min
+Saved: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/final/inceptionv3

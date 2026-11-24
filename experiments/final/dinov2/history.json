@@ -1,0 +1,56 @@
+[
+  {
+    "epoch": 1,
+    "stage": "head_warmup",
+    "train_loss": 1.5145187091220031,
+    "train_images_processed": 8008,
+    "train_batches_processed": 1001,
+    "train_seconds": 155.02339450002182,
+    "train_images_per_second": 51.65671946371212
+  },
+  {
+    "epoch": 2,
+    "stage": "finetuning",
+    "train_loss": 1.2905631444377863,
+    "train_images_processed": 8008,
+    "train_batches_processed": 1001,
+    "train_seconds": 620.7238895000191,
+    "train_images_per_second": 12.90106621552827
+  },
+  {
+    "epoch": 3,
+    "stage": "finetuning",
+    "train_loss": 0.8713995935226726,
+    "train_images_processed": 8008,
+    "train_batches_processed": 1001,
+    "train_seconds": 616.6345170000568,
+    "train_images_per_second": 12.986622998269917
+  },
+  {
+    "epoch": 4,
+    "stage": "finetuning",
+    "train_loss": 0.7601571310111289,
+    "train_images_processed": 8008,
+    "train_batches_processed": 1001,
+    "train_seconds": 616.4114121249877,
+    "train_images_per_second": 12.991323396161011
+  },
+  {
+    "epoch": 5,
+    "stage": "finetuning",
+    "train_loss": 0.7133333523984161,
+    "train_images_processed": 8008,
+    "train_batches_processed": 1001,
+    "train_seconds": 617.3399485839764,
+    "train_images_per_second": 12.971783242552748
+  },
+  {
+    "epoch": 6,
+    "stage": "finetuning",
+    "train_loss": 0.6403734584220745,
+    "train_images_processed": 8008,
+    "train_batches_processed": 1001,
+    "train_seconds": 617.8593615839491,
+    "train_images_per_second": 12.96087831293942
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "model": "swinv2",
+  "finished_at_utc": "2026-11-23T09:38:04.600248+00:00",
+  "epochs": 12,
+  "development_images": 8011,
+  "final_train_loss": 0.22793645357270725,
+  "total_minutes": 60.4,
+  "smoke": false
+}

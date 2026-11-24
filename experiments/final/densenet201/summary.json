@@ -1,0 +1,9 @@
+{
+  "model": "densenet201",
+  "finished_at_utc": "2026-11-23T11:15:52.439964+00:00",
+  "epochs": 12,
+  "development_images": 8011,
+  "final_train_loss": 0.17425988126173617,
+  "total_minutes": 42.1,
+  "smoke": false
+}

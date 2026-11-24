@@ -1,0 +1,93 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+========== HAM10000 FINAL TRAINING ==========
+Model: dinov2 (vit_base_patch14_dinov2.lvd142m)
+Device: mps
+Epochs: 6 (warm-up 1)
+Batch size: 8
+Smoke run: False
+Development images: 8011
+Class weights: [4.385, 2.784, 1.302, 12.439, 1.284, 0.213, 10.128]
+
+========== EPOCH 1/6 (head_warmup) ==========
+  Batch 100: mean training loss = 2.0048
+  Batch 200: mean training loss = 1.9228
+  Batch 300: mean training loss = 1.8250
+  Batch 400: mean training loss = 1.7470
+  Batch 500: mean training loss = 1.7047
+  Batch 600: mean training loss = 1.6552
+  Batch 700: mean training loss = 1.6180
+  Batch 800: mean training loss = 1.5728
+  Batch 900: mean training loss = 1.5378
+  Batch 1000: mean training loss = 1.5153
+Training loss: 1.5145 | 51.7 img/s
+
+========== EPOCH 2/6 (finetuning) ==========
+  Batch 100: mean training loss = 1.9045
+  Batch 200: mean training loss = 1.7695
+  Batch 300: mean training loss = 1.6552
+  Batch 400: mean training loss = 1.5434
+  Batch 500: mean training loss = 1.4765
+  Batch 600: mean training loss = 1.4173
+  Batch 700: mean training loss = 1.3868
+  Batch 800: mean training loss = 1.3457
+  Batch 900: mean training loss = 1.3134
+  Batch 1000: mean training loss = 1.2914
+Training loss: 1.2906 | 12.9 img/s
+
+========== EPOCH 3/6 (finetuning) ==========
+  Batch 100: mean training loss = 0.9369
+  Batch 200: mean training loss = 0.9011
+  Batch 300: mean training loss = 0.9048
+  Batch 400: mean training loss = 0.9426
+  Batch 500: mean training loss = 0.9118
+  Batch 600: mean training loss = 0.9126
+  Batch 700: mean training loss = 0.8930
+  Batch 800: mean training loss = 0.8821
+  Batch 900: mean training loss = 0.8818
+  Batch 1000: mean training loss = 0.8722
+Training loss: 0.8714 | 13.0 img/s
+
+========== EPOCH 4/6 (finetuning) ==========
+  Batch 100: mean training loss = 0.7653
+  Batch 200: mean training loss = 0.8250
+  Batch 300: mean training loss = 0.7756
+  Batch 400: mean training loss = 0.7787
+  Batch 500: mean training loss = 0.7635
+  Batch 600: mean training loss = 0.7668
+  Batch 700: mean training loss = 0.7638
+  Batch 800: mean training loss = 0.7442
+  Batch 900: mean training loss = 0.7435
+  Batch 1000: mean training loss = 0.7600
+Training loss: 0.7602 | 13.0 img/s
+
+========== EPOCH 5/6 (finetuning) ==========
+  Batch 100: mean training loss = 0.7026
+  Batch 200: mean training loss = 0.6832
+  Batch 300: mean training loss = 0.6959
+  Batch 400: mean training loss = 0.6844
+  Batch 500: mean training loss = 0.6899
+  Batch 600: mean training loss = 0.6832
+  Batch 700: mean training loss = 0.6937
+  Batch 800: mean training loss = 0.7001
+  Batch 900: mean training loss = 0.7102
+  Batch 1000: mean training loss = 0.7127
+Training loss: 0.7133 | 13.0 img/s
+
+========== EPOCH 6/6 (finetuning) ==========
+  Batch 100: mean training loss = 0.5610
+  Batch 200: mean training loss = 0.6514
+  Batch 300: mean training loss = 0.5932
+  Batch 400: mean training loss = 0.6101
+  Batch 500: mean training loss = 0.6470
+  Batch 600: mean training loss = 0.6084
+  Batch 700: mean training loss = 0.6075
+  Batch 800: mean training loss = 0.6312
+  Batch 900: mean training loss = 0.6470
+  Batch 1000: mean training loss = 0.6406
+Training loss: 0.6404 | 13.0 img/s
+
+========== FINAL TRAINING COMPLETE ==========
+Final training loss: 0.6404
+Total time: 54.1 min
+Saved: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/final/dinov2

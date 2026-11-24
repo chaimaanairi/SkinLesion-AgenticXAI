@@ -87,3 +87,25 @@ Training loss: 0.3205 | 24.6 img/s
   Batch 300: mean training loss = 0.3180
   Batch 400: mean training loss = 0.3100
   Batch 500: mean training loss = 0.3058
+Training loss: 0.3058 | 24.2 img/s
+
+========== EPOCH 11/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.2704
+  Batch 200: mean training loss = 0.2857
+  Batch 300: mean training loss = 0.2820
+  Batch 400: mean training loss = 0.2774
+  Batch 500: mean training loss = 0.2743
+Training loss: 0.2743 | 25.5 img/s
+
+========== EPOCH 12/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.2222
+  Batch 200: mean training loss = 0.2257
+  Batch 300: mean training loss = 0.2337
+  Batch 400: mean training loss = 0.2283
+  Batch 500: mean training loss = 0.2279
+Training loss: 0.2279 | 26.2 img/s
+
+========== FINAL TRAINING COMPLETE ==========
+Final training loss: 0.2279
+Total time: 60.4 min
+Saved: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/final/swinv2

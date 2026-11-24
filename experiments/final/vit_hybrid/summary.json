@@ -1,0 +1,9 @@
+{
+  "model": "vit_hybrid",
+  "finished_at_utc": "2026-11-23T10:33:38.083420+00:00",
+  "epochs": 6,
+  "development_images": 8011,
+  "final_train_loss": 0.3136035442878199,
+  "total_minutes": 55.4,
+  "smoke": false
+}

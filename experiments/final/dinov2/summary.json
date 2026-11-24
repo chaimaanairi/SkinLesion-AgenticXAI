@@ -1,0 +1,9 @@
+{
+  "model": "dinov2",
+  "finished_at_utc": "2026-11-23T12:54:56.362576+00:00",
+  "epochs": 6,
+  "development_images": 8011,
+  "final_train_loss": 0.6403734584220745,
+  "total_minutes": 54.1,
+  "smoke": false
+}

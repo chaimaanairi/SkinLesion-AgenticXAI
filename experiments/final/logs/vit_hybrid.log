@@ -1,0 +1,93 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+========== HAM10000 FINAL TRAINING ==========
+Model: vit_hybrid (vit_base_r50_s16_224.orig_in21k)
+Device: mps
+Epochs: 6 (warm-up 1)
+Batch size: 8
+Smoke run: False
+Development images: 8011
+Class weights: [4.385, 2.784, 1.302, 12.439, 1.284, 0.213, 10.128]
+
+========== EPOCH 1/6 (head_warmup) ==========
+  Batch 100: mean training loss = 1.8335
+  Batch 200: mean training loss = 1.7522
+  Batch 300: mean training loss = 1.7065
+  Batch 400: mean training loss = 1.6428
+  Batch 500: mean training loss = 1.6095
+  Batch 600: mean training loss = 1.5630
+  Batch 700: mean training loss = 1.5308
+  Batch 800: mean training loss = 1.4983
+  Batch 900: mean training loss = 1.4680
+  Batch 1000: mean training loss = 1.4456
+Training loss: 1.4451 | 53.7 img/s
+
+========== EPOCH 2/6 (finetuning) ==========
+  Batch 100: mean training loss = 1.3091
+  Batch 200: mean training loss = 1.1733
+  Batch 300: mean training loss = 1.1156
+  Batch 400: mean training loss = 1.0367
+  Batch 500: mean training loss = 1.0046
+  Batch 600: mean training loss = 0.9566
+  Batch 700: mean training loss = 0.9399
+  Batch 800: mean training loss = 0.9150
+  Batch 900: mean training loss = 0.8907
+  Batch 1000: mean training loss = 0.8757
+Training loss: 0.8751 | 12.8 img/s
+
+========== EPOCH 3/6 (finetuning) ==========
+  Batch 100: mean training loss = 0.6248
+  Batch 200: mean training loss = 0.5593
+  Batch 300: mean training loss = 0.5917
+  Batch 400: mean training loss = 0.6205
+  Batch 500: mean training loss = 0.5963
+  Batch 600: mean training loss = 0.6065
+  Batch 700: mean training loss = 0.5825
+  Batch 800: mean training loss = 0.5712
+  Batch 900: mean training loss = 0.5660
+  Batch 1000: mean training loss = 0.5708
+Training loss: 0.5703 | 12.4 img/s
+
+========== EPOCH 4/6 (finetuning) ==========
+  Batch 100: mean training loss = 0.3592
+  Batch 200: mean training loss = 0.3966
+  Batch 300: mean training loss = 0.3829
+  Batch 400: mean training loss = 0.4280
+  Batch 500: mean training loss = 0.4271
+  Batch 600: mean training loss = 0.4393
+  Batch 700: mean training loss = 0.4303
+  Batch 800: mean training loss = 0.4263
+  Batch 900: mean training loss = 0.4304
+  Batch 1000: mean training loss = 0.4420
+Training loss: 0.4416 | 12.2 img/s
+
+========== EPOCH 5/6 (finetuning) ==========
+  Batch 100: mean training loss = 0.3077
+  Batch 200: mean training loss = 0.2921
+  Batch 300: mean training loss = 0.3331
+  Batch 400: mean training loss = 0.3382
+  Batch 500: mean training loss = 0.3421
+  Batch 600: mean training loss = 0.3363
+  Batch 700: mean training loss = 0.3517
+  Batch 800: mean training loss = 0.3621
+  Batch 900: mean training loss = 0.3857
+  Batch 1000: mean training loss = 0.3813
+Training loss: 0.3816 | 12.8 img/s
+
+========== EPOCH 6/6 (finetuning) ==========
+  Batch 100: mean training loss = 0.2934
+  Batch 200: mean training loss = 0.3040
+  Batch 300: mean training loss = 0.2790
+  Batch 400: mean training loss = 0.2773
+  Batch 500: mean training loss = 0.2864
+  Batch 600: mean training loss = 0.2780
+  Batch 700: mean training loss = 0.2878
+  Batch 800: mean training loss = 0.2927
+  Batch 900: mean training loss = 0.3210
+  Batch 1000: mean training loss = 0.3139
+Training loss: 0.3136 | 12.9 img/s
+
+========== FINAL TRAINING COMPLETE ==========
+Final training loss: 0.3136
+Total time: 55.4 min
+Saved: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/final/vit_hybrid

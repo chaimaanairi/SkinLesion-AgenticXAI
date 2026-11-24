@@ -1,0 +1,75 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+========== HAM10000 FINAL TRAINING ==========
+Model: densenet201 (densenet201.tv_in1k)
+Device: mps
+Epochs: 12 (warm-up 1)
+Batch size: 32
+Smoke run: False
+Development images: 8011
+Class weights: [4.385, 2.784, 1.302, 12.439, 1.284, 0.213, 10.128]
+
+========== EPOCH 1/12 (head_warmup) ==========
+  Batch 100: mean training loss = 1.5744
+  Batch 200: mean training loss = 1.4215
+Training loss: 1.3610 | 120.0 img/s
+
+========== EPOCH 2/12 (finetuning) ==========
+  Batch 100: mean training loss = 1.1046
+  Batch 200: mean training loss = 1.0007
+Training loss: 0.9556 | 35.5 img/s
+
+========== EPOCH 3/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.7122
+  Batch 200: mean training loss = 0.6428
+Training loss: 0.6376 | 36.2 img/s
+
+========== EPOCH 4/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.5438
+  Batch 200: mean training loss = 0.5351
+Training loss: 0.5409 | 36.0 img/s
+
+========== EPOCH 5/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.4567
+  Batch 200: mean training loss = 0.4469
+Training loss: 0.4480 | 35.5 img/s
+
+========== EPOCH 6/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.3042
+  Batch 200: mean training loss = 0.3259
+Training loss: 0.3519 | 35.8 img/s
+
+========== EPOCH 7/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.3182
+  Batch 200: mean training loss = 0.3358
+Training loss: 0.3332 | 35.6 img/s
+
+========== EPOCH 8/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.2275
+  Batch 200: mean training loss = 0.2563
+Training loss: 0.2576 | 35.7 img/s
+
+========== EPOCH 9/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.2016
+  Batch 200: mean training loss = 0.2386
+Training loss: 0.2516 | 35.6 img/s
+
+========== EPOCH 10/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.2036
+  Batch 200: mean training loss = 0.2109
+Training loss: 0.2206 | 35.8 img/s
+
+========== EPOCH 11/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.1713
+  Batch 200: mean training loss = 0.1787
+Training loss: 0.1878 | 35.9 img/s
+
+========== EPOCH 12/12 (finetuning) ==========
+  Batch 100: mean training loss = 0.1755
+  Batch 200: mean training loss = 0.1676
+Training loss: 0.1743 | 36.1 img/s
+
+========== FINAL TRAINING COMPLETE ==========
+Final training loss: 0.1743
+Total time: 42.1 min
+Saved: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/final/densenet201
