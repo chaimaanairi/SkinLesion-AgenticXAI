@@ -22,6 +22,7 @@ Run:
     python -m src.data.check_isic2018_lesions
 """
 
+import http.client
 import json
 import threading
 import time
@@ -37,8 +38,8 @@ from src.data.check_isic2018_overlap import IMAGE_DIR, OUTPUT_DIR, load_ground_t
 API = "https://api.isic-archive.com/api/v2/images/{}/"
 CACHE = config.ROOT / "data" / "external" / "isic2018" / "archive_metadata.jsonl"
 LESION_DIR = OUTPUT_DIR / "lesion_check"
-WORKERS = 6
-RETRIES = 4
+WORKERS = 4
+RETRIES = 6
 _lock = threading.Lock()
 
 
@@ -48,10 +49,10 @@ def fetch(image_id: str) -> dict:
         try:
             with urllib.request.urlopen(API.format(image_id), timeout=30) as response:
                 return json.load(response)
-        except (urllib.error.URLError, TimeoutError) as error:
+        except (OSError, http.client.HTTPException) as error:
             if attempt == RETRIES - 1:
                 raise RuntimeError(f"{image_id}: {error}") from error
-            time.sleep(2**attempt)
+            time.sleep(2 * 2**attempt)
     raise AssertionError("unreachable")
 
 
