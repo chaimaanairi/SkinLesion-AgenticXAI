@@ -1,0 +1,401 @@
+{
+  "ensemble": "frozen Stage 3 ensemble (D-P2-07)",
+  "test_partition_history": "Previously examined in exploratory Phase 2 Xception/ViT experiments.",
+  "evaluated_at_utc": "2026-11-24T17:31:13.051686+00:00",
+  "frozen_config": "frozen_ensemble.json",
+  "n_test_images": 2004,
+  "settings": {
+    "members": [
+      "densenet201",
+      "swinv2",
+      "vit",
+      "vit_hybrid",
+      "xception"
+    ],
+    "weights": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "member_temperatures": {
+      "densenet201": 2.3182717160261457,
+      "swinv2": 1.956567839784272,
+      "vit": 2.77,
+      "vit_hybrid": 2.506796434703652,
+      "xception": 2.454
+    },
+    "ensemble_temperature": 0.6746430697489639,
+    "mel_threshold": 0.24,
+    "rule": "mean of member probs after member T, then ensemble T; mel if p(mel) >= t, else argmax"
+  },
+  "argmax": {
+    "n_samples": 2004,
+    "accuracy": 0.8962075848303394,
+    "balanced_accuracy": 0.7776632386467448,
+    "macro_precision": 0.8557102046386108,
+    "macro_recall": 0.7776632386467448,
+    "macro_f1": 0.8067574161227796,
+    "weighted_f1": 0.8913122814674264,
+    "macro_auc": 0.9859926027232919,
+    "melanoma_recall": 0.5675675675675675,
+    "per_class": {
+      "akiec": {
+        "precision": 0.7297297297297297,
+        "recall": 0.8181818181818182,
+        "f1": 0.7714285714285715,
+        "support": 66
+      },
+      "bcc": {
+        "precision": 0.8288288288288288,
+        "recall": 0.8932038834951457,
+        "f1": 0.8598130841121495,
+        "support": 103
+      },
+      "bkl": {
+        "precision": 0.8302752293577982,
+        "recall": 0.8227272727272728,
+        "f1": 0.8264840182648402,
+        "support": 220
+      },
+      "df": {
+        "precision": 0.9333333333333333,
+        "recall": 0.6086956521739131,
+        "f1": 0.7368421052631579,
+        "support": 23
+      },
+      "mel": {
+        "precision": 0.8235294117647058,
+        "recall": 0.5675675675675675,
+        "f1": 0.672,
+        "support": 222
+      },
+      "nv": {
+        "precision": 0.9276082327892122,
+        "recall": 0.9746457867263236,
+        "f1": 0.9505454545454546,
+        "support": 1341
+      },
+      "vasc": {
+        "precision": 0.9166666666666666,
+        "recall": 0.7586206896551724,
+        "f1": 0.8301886792452831,
+        "support": 29
+      }
+    },
+    "confusion_matrix": [
+      [
+        54,
+        4,
+        4,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        3,
+        92,
+        1,
+        0,
+        1,
+        4,
+        2
+      ],
+      [
+        9,
+        4,
+        181,
+        0,
+        7,
+        19,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        14,
+        1,
+        5,
+        0
+      ],
+      [
+        4,
+        5,
+        18,
+        0,
+        126,
+        69,
+        0
+      ],
+      [
+        3,
+        3,
+        12,
+        0,
+        16,
+        1307,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        1,
+        3,
+        22
+      ]
+    ]
+  },
+  "mel_threshold_decision": {
+    "macro_f1": 0.8071876987900858,
+    "balanced_accuracy": 0.7838017916432707,
+    "melanoma_recall": 0.7252252252252253,
+    "melanoma_precision": 0.7030567685589519,
+    "confusion_matrix": [
+      [
+        54,
+        4,
+        4,
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        88,
+        1,
+        0,
+        5,
+        4,
+        2
+      ],
+      [
+        9,
+        4,
+        176,
+        0,
+        15,
+        16,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        14,
+        2,
+        4,
+        0
+      ],
+      [
+        4,
+        5,
+        10,
+        0,
+        161,
+        42,
+        0
+      ],
+      [
+        3,
+        3,
+        11,
+        0,
+        42,
+        1282,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        2,
+        3,
+        21
+      ]
+    ]
+  },
+  "calibration": {
+    "before_ensemble_temperature": {
+      "nll": 0.3148327989180883,
+      "ece": 0.05580902344885657,
+      "brier": 0.15656023334780608
+    },
+    "after_ensemble_temperature": {
+      "nll": 0.28725710077073263,
+      "ece": 0.01425141525182685,
+      "brier": 0.1501578133094306
+    }
+  },
+  "members_argmax": {
+    "densenet201": {
+      "macro_f1": 0.7302717484347496,
+      "balanced_accuracy": 0.7533594890674234,
+      "melanoma_recall": 0.581081081081081,
+      "melanoma_precision": 0.6515151515151515
+    },
+    "swinv2": {
+      "macro_f1": 0.7721913137969254,
+      "balanced_accuracy": 0.767071909145259,
+      "melanoma_recall": 0.6621621621621622,
+      "melanoma_precision": 0.7067307692307693
+    },
+    "vit": {
+      "macro_f1": 0.7457016170628015,
+      "balanced_accuracy": 0.7190132286072196,
+      "melanoma_recall": 0.536036036036036,
+      "melanoma_precision": 0.6918604651162791
+    },
+    "vit_hybrid": {
+      "macro_f1": 0.7526409106363294,
+      "balanced_accuracy": 0.7091135327227794,
+      "melanoma_recall": 0.4594594594594595,
+      "melanoma_precision": 0.7338129496402878
+    },
+    "xception": {
+      "macro_f1": 0.7247124505087194,
+      "balanced_accuracy": 0.716747955701796,
+      "melanoma_recall": 0.5855855855855856,
+      "melanoma_precision": 0.680628272251309
+    }
+  },
+  "bootstrap": {
+    "method": "image-level percentile bootstrap",
+    "n_resamples": 1000,
+    "seed": 42
+  },
+  "bootstrap_95ci": {
+    "ensemble_argmax_macro_f1": [
+      0.7688812389025205,
+      0.8375773201399594
+    ],
+    "ensemble_argmax_balanced_accuracy": [
+      0.7343311557640214,
+      0.8169647455244289
+    ],
+    "ensemble_argmax_melanoma_recall": [
+      0.5021860986547085,
+      0.6367616033755273
+    ],
+    "ensemble_threshold_macro_f1": [
+      0.7685734891509706,
+      0.8388123734569851
+    ],
+    "ensemble_threshold_balanced_accuracy": [
+      0.7408995662336503,
+      0.8233139435363376
+    ],
+    "ensemble_threshold_melanoma_recall": [
+      0.6681808125502816,
+      0.784747696260854
+    ],
+    "member:densenet201_macro_f1": [
+      0.6903458659423831,
+      0.7634192722756503
+    ],
+    "member:densenet201_balanced_accuracy": [
+      0.7149497565986536,
+      0.7900288700138149
+    ],
+    "member:densenet201_melanoma_recall": [
+      0.5158371040723982,
+      0.6488926282051282
+    ],
+    "member:swinv2_macro_f1": [
+      0.7304893483246411,
+      0.805447472683019
+    ],
+    "member:swinv2_balanced_accuracy": [
+      0.7243952478121884,
+      0.8060188136542588
+    ],
+    "member:swinv2_melanoma_recall": [
+      0.596485050654806,
+      0.7269318181818182
+    ],
+    "member:vit_macro_f1": [
+      0.7065848657423829,
+      0.7824813931705117
+    ],
+    "member:vit_balanced_accuracy": [
+      0.6797466590836497,
+      0.7618671173591092
+    ],
+    "member:vit_melanoma_recall": [
+      0.4679780358837619,
+      0.6033513456240729
+    ],
+    "member:vit_hybrid_macro_f1": [
+      0.7106546825882736,
+      0.7896329605006369
+    ],
+    "member:vit_hybrid_balanced_accuracy": [
+      0.6634779516105193,
+      0.7538379528232374
+    ],
+    "member:vit_hybrid_melanoma_recall": [
+      0.40165595375255186,
+      0.5255828861061419
+    ],
+    "member:xception_macro_f1": [
+      0.6835058894891595,
+      0.7631542487035272
+    ],
+    "member:xception_balanced_accuracy": [
+      0.6725346041294724,
+      0.7623491713624455
+    ],
+    "member:xception_melanoma_recall": [
+      0.5186872620283836,
+      0.6515367965367965
+    ]
+  },
+  "paired_macro_f1_differences": {
+    "ensemble_minus_densenet201": {
+      "difference": 0.07648566768803,
+      "ci95": [
+        0.04419098632096164,
+        0.11382262517459558
+      ],
+      "excludes_zero": true
+    },
+    "ensemble_minus_swinv2": {
+      "difference": 0.03456610232585422,
+      "ci95": [
+        0.009897570445006719,
+        0.06197441615170024
+      ],
+      "excludes_zero": true
+    },
+    "ensemble_minus_vit": {
+      "difference": 0.061055799059978155,
+      "ci95": [
+        0.02756476923469542,
+        0.09322422278626778
+      ],
+      "excludes_zero": true
+    },
+    "ensemble_minus_vit_hybrid": {
+      "difference": 0.054116505486450195,
+      "ci95": [
+        0.023098191482452686,
+        0.08629741967295046
+      ],
+      "excludes_zero": true
+    },
+    "ensemble_minus_xception": {
+      "difference": 0.08204496561406027,
+      "ci95": [
+        0.04486465536954809,
+        0.11536016340651924
+      ],
+      "excludes_zero": true
+    }
+  }
+}

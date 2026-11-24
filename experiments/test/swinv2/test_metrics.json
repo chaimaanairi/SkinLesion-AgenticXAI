@@ -1,0 +1,243 @@
+{
+  "model": "swinv2",
+  "test_partition_history": "Previously examined in exploratory Phase 2 Xception/ViT experiments.",
+  "evaluated_at_utc": "2026-11-24T17:28:46.667158+00:00",
+  "frozen_config": "frozen_phase2b.json",
+  "n_test_images": 2004,
+  "checkpoint_epochs": 12,
+  "temperature": 1.956567839784272,
+  "mel_threshold": 0.24,
+  "bootstrap": {
+    "method": "image-level percentile bootstrap",
+    "n_resamples": 1000,
+    "seed": 42,
+    "confidence_level": 0.95
+  },
+  "argmax": {
+    "n_samples": 2004,
+    "accuracy": 0.8772455089820359,
+    "balanced_accuracy": 0.767071909145259,
+    "macro_precision": 0.7930059366026727,
+    "macro_recall": 0.767071909145259,
+    "macro_f1": 0.7721913137969254,
+    "weighted_f1": 0.8768531998187009,
+    "macro_auc": 0.9788602030126727,
+    "melanoma_recall": 0.6621621621621622,
+    "per_class": {
+      "akiec": {
+        "precision": 0.6063829787234043,
+        "recall": 0.8636363636363636,
+        "f1": 0.7125,
+        "support": 66
+      },
+      "bcc": {
+        "precision": 0.7876106194690266,
+        "recall": 0.8640776699029126,
+        "f1": 0.8240740740740741,
+        "support": 103
+      },
+      "bkl": {
+        "precision": 0.8282828282828283,
+        "recall": 0.7454545454545455,
+        "f1": 0.784688995215311,
+        "support": 220
+      },
+      "df": {
+        "precision": 0.6842105263157895,
+        "recall": 0.5652173913043478,
+        "f1": 0.6190476190476191,
+        "support": 23
+      },
+      "mel": {
+        "precision": 0.7067307692307693,
+        "recall": 0.6621621621621622,
+        "f1": 0.6837209302325581,
+        "support": 222
+      },
+      "nv": {
+        "precision": 0.9378238341968912,
+        "recall": 0.9448173005219985,
+        "f1": 0.9413075780089153,
+        "support": 1341
+      },
+      "vasc": {
+        "precision": 1.0,
+        "recall": 0.7241379310344828,
+        "f1": 0.84,
+        "support": 29
+      }
+    },
+    "confusion_matrix": [
+      [
+        57,
+        4,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        4,
+        89,
+        3,
+        1,
+        2,
+        4,
+        0
+      ],
+      [
+        19,
+        5,
+        164,
+        1,
+        11,
+        20,
+        0
+      ],
+      [
+        4,
+        0,
+        1,
+        13,
+        0,
+        5,
+        0
+      ],
+      [
+        6,
+        4,
+        14,
+        1,
+        147,
+        50,
+        0
+      ],
+      [
+        4,
+        8,
+        15,
+        2,
+        45,
+        1267,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        1,
+        4,
+        21
+      ]
+    ]
+  },
+  "calibration": {
+    "before": {
+      "nll": 0.4582203116842222,
+      "ece": 0.06659036548994035
+    },
+    "after": {
+      "nll": 0.35022643617502425,
+      "ece": 0.017744068016912622
+    }
+  },
+  "mel_threshold_decision": {
+    "macro_f1": 0.7623996133940477,
+    "balanced_accuracy": 0.7745012202658453,
+    "melanoma_recall": 0.7972972972972973,
+    "melanoma_precision": 0.5315315315315315,
+    "confusion_matrix": [
+      [
+        57,
+        4,
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        4,
+        89,
+        3,
+        1,
+        3,
+        3,
+        0
+      ],
+      [
+        19,
+        5,
+        159,
+        1,
+        22,
+        14,
+        0
+      ],
+      [
+        4,
+        0,
+        1,
+        13,
+        0,
+        5,
+        0
+      ],
+      [
+        6,
+        3,
+        10,
+        1,
+        177,
+        25,
+        0
+      ],
+      [
+        4,
+        8,
+        14,
+        2,
+        127,
+        1186,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        2,
+        3,
+        21
+      ]
+    ]
+  },
+  "bootstrap_95ci": {
+    "argmax_macro_f1": [
+      0.7304893483246411,
+      0.805447472683019
+    ],
+    "argmax_balanced_accuracy": [
+      0.7243952478121884,
+      0.8060188136542588
+    ],
+    "argmax_melanoma_recall": [
+      0.596485050654806,
+      0.7269318181818182
+    ],
+    "threshold_macro_f1": [
+      0.7210485170909654,
+      0.7941871075766471
+    ],
+    "threshold_balanced_accuracy": [
+      0.7312278651585363,
+      0.8147149947369808
+    ],
+    "threshold_melanoma_recall": [
+      0.7401871114299379,
+      0.8500169683257918
+    ]
+  }
+}

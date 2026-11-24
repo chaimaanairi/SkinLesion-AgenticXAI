@@ -1,0 +1,135 @@
+
+========== SWINV2 HELD-OUT TEST (2004 images) ==========
+
+Accuracy:          0.877
+Balanced accuracy: 0.767
+Macro-F1:          0.772
+Macro AUC:         0.979
+
+Decision          macro_F1 [95% CI]        bal_acc  mel_recall [95% CI]
+  argmax         0.772 [0.730-0.805]   0.767    0.662 [0.596-0.727]
+  mel threshold  0.762 [0.721-0.794]   0.775    0.797 [0.740-0.850]
+
+Melanoma precision: argmax 0.707 -> threshold 0.532
+
+Calibration (T = 1.956568): NLL 0.458 -> 0.350 | ECE 0.067 -> 0.018
+
+Per-class recall (argmax):
+  akiec  0.864 (n=66)
+  bcc    0.864 (n=103)
+  bkl    0.745 (n=220)
+  df     0.565 (n=23)
+  mel    0.662 (n=222)
+  nv     0.945 (n=1341)
+  vasc   0.724 (n=29)
+
+Saved to: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/test/swinv2
+Held-out test evaluation completed. Do not tune using these results.
+
+========== VIT_HYBRID HELD-OUT TEST (2004 images) ==========
+
+Accuracy:          0.871
+Balanced accuracy: 0.709
+Macro-F1:          0.753
+Macro AUC:         0.974
+
+Decision          macro_F1 [95% CI]        bal_acc  mel_recall [95% CI]
+  argmax         0.753 [0.711-0.790]   0.709    0.459 [0.402-0.526]
+  mel threshold  0.738 [0.690-0.776]   0.695    0.676 [0.620-0.738]
+
+Melanoma precision: argmax 0.734 -> threshold 0.523
+
+Calibration (T = 2.506796): NLL 0.647 -> 0.405 | ECE 0.101 -> 0.035
+
+Per-class recall (argmax):
+  akiec  0.576 (n=66)
+  bcc    0.883 (n=103)
+  bkl    0.850 (n=220)
+  df     0.609 (n=23)
+  mel    0.459 (n=222)
+  nv     0.966 (n=1341)
+  vasc   0.621 (n=29)
+
+Saved to: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/test/vit_hybrid
+Held-out test evaluation completed. Do not tune using these results.
+
+========== DENSENET201 HELD-OUT TEST (2004 images) ==========
+
+Accuracy:          0.853
+Balanced accuracy: 0.753
+Macro-F1:          0.730
+Macro AUC:         0.963
+
+Decision          macro_F1 [95% CI]        bal_acc  mel_recall [95% CI]
+  argmax         0.730 [0.690-0.763]   0.753    0.581 [0.516-0.649]
+  mel threshold  0.729 [0.690-0.761]   0.761    0.680 [0.614-0.741]
+
+Melanoma precision: argmax 0.652 -> threshold 0.551
+
+Calibration (T = 2.318272): NLL 0.626 -> 0.427 | ECE 0.089 -> 0.026
+
+Per-class recall (argmax):
+  akiec  0.773 (n=66)
+  bcc    0.825 (n=103)
+  bkl    0.750 (n=220)
+  df     0.522 (n=23)
+  mel    0.581 (n=222)
+  nv     0.926 (n=1341)
+  vasc   0.897 (n=29)
+
+Saved to: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/test/densenet201
+Held-out test evaluation completed. Do not tune using these results.
+
+========== INCEPTIONV3 HELD-OUT TEST (2004 images) ==========
+
+Accuracy:          0.839
+Balanced accuracy: 0.728
+Macro-F1:          0.704
+Macro AUC:         0.960
+
+Decision          macro_F1 [95% CI]        bal_acc  mel_recall [95% CI]
+  argmax         0.704 [0.662-0.740]   0.728    0.613 [0.551-0.682]
+  mel threshold  0.699 [0.656-0.734]   0.732    0.734 [0.675-0.795]
+
+Melanoma precision: argmax 0.636 -> threshold 0.489
+
+Calibration (T = 2.722895): NLL 0.701 -> 0.480 | ECE 0.095 -> 0.045
+
+Per-class recall (argmax):
+  akiec  0.773 (n=66)
+  bcc    0.874 (n=103)
+  bkl    0.709 (n=220)
+  df     0.565 (n=23)
+  mel    0.613 (n=222)
+  nv     0.907 (n=1341)
+  vasc   0.655 (n=29)
+
+Saved to: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/test/inceptionv3
+Held-out test evaluation completed. Do not tune using these results.
+
+========== DINOV2 HELD-OUT TEST (2004 images) ==========
+
+Accuracy:          0.832
+Balanced accuracy: 0.599
+Macro-F1:          0.657
+Macro AUC:         0.957
+
+Decision          macro_F1 [95% CI]        bal_acc  mel_recall [95% CI]
+  argmax         0.657 [0.608-0.698]   0.599    0.464 [0.398-0.529]
+  mel threshold  0.660 [0.612-0.700]   0.608    0.554 [0.491-0.618]
+
+Melanoma precision: argmax 0.589 -> threshold 0.544
+
+Calibration (T = 1.974830): NLL 0.611 -> 0.485 | ECE 0.090 -> 0.020
+
+Per-class recall (argmax):
+  akiec  0.333 (n=66)
+  bcc    0.709 (n=103)
+  bkl    0.691 (n=220)
+  df     0.348 (n=23)
+  mel    0.464 (n=222)
+  nv     0.961 (n=1341)
+  vasc   0.690 (n=29)
+
+Saved to: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/test/dinov2
+Held-out test evaluation completed. Do not tune using these results.

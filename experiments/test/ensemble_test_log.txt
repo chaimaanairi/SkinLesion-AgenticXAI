@@ -1,0 +1,35 @@
+
+========== FROZEN ENSEMBLE HELD-OUT TEST (2004 images) ==========
+Members: ['densenet201', 'swinv2', 'vit', 'vit_hybrid', 'xception']
+
+Accuracy:          0.896
+Balanced accuracy: 0.778
+Macro-F1:          0.807
+Macro AUC:         0.986
+
+Decision          macro_F1 [95% CI]        bal_acc  mel_recall [95% CI]
+  argmax          0.807 [0.769-0.838]   0.778    0.568 [0.502-0.637]
+  mel threshold   0.807 [0.769-0.839]   0.784    0.725 [0.668-0.785]
+
+Melanoma precision: argmax 0.824 -> threshold 0.703
+
+Ensemble calibration (T_ens = 0.675): ECE 0.056 -> 0.014 | NLL 0.315 -> 0.287 | Brier 0.157 -> 0.150
+
+Ensemble vs each member (macro-F1 difference [95% CI], paired):
+  densenet201  member 0.730 | +0.076 [+0.044, +0.114]  *
+  swinv2       member 0.772 | +0.035 [+0.010, +0.062]  *
+  vit          member 0.746 | +0.061 [+0.028, +0.093]  *
+  vit_hybrid   member 0.753 | +0.054 [+0.023, +0.086]  *
+  xception     member 0.725 | +0.082 [+0.045, +0.115]  *
+
+Per-class recall (argmax):
+  akiec  0.818 (n=66)
+  bcc    0.893 (n=103)
+  bkl    0.823 (n=220)
+  df     0.609 (n=23)
+  mel    0.568 (n=222)
+  nv     0.975 (n=1341)
+  vasc   0.759 (n=29)
+
+Saved to: /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/test/ensemble
+Held-out test evaluation completed. Do not tune using these results.
