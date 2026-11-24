@@ -42,3 +42,7 @@ outputs/**
 
 # External benchmark images and ground truth
 /data/external/
+
+# Overlap review sheets (large, regenerable)
+experiments/external/isic2018/**/*review_*.png
+experiments/external/isic2018/*review_*.png
