@@ -1,0 +1,49 @@
+Step 1: inference of the seven final models on 1,512 images
+  densenet201: done
+  dinov2: done
+  inceptionv3: done
+  swinv2: done
+  vit: done
+  vit_hybrid: done
+  xception: done
+Step 2: analysis with the frozen settings
+
+========== ISIC 2018 TASK 3 (primary: 1512 images, 1223 lesions) ==========
+Class counts: {'akiec': 43, 'bcc': 93, 'bkl': 217, 'df': 44, 'mel': 171, 'nv': 909, 'vasc': 35}
+
+                    bal_acc [95% CI]       macro_F1  mel_rec  mel_prec  ECE
+  ENSEMBLE          0.798 [0.758-0.836]   0.817    0.673    0.799   0.014
+  swinv2            0.745 [0.699-0.791]   0.750    0.678    0.678   0.034
+  inceptionv3       0.742 [0.696-0.787]   0.733    0.620    0.609   0.040
+  densenet201       0.740 [0.700-0.781]   0.725    0.620    0.586   0.021
+  xception          0.721 [0.680-0.767]   0.732    0.632    0.643   0.030
+  vit               0.721 [0.680-0.761]   0.746    0.573    0.667   0.044
+  vit_hybrid        0.702 [0.652-0.750]   0.743    0.550    0.723   0.044
+  dinov2            0.638 [0.593-0.686]   0.694    0.538    0.554   0.026
+
+Ensemble with melanoma threshold: bal_acc 0.808 | macro-F1 0.818 | mel recall 0.795 | mel precision 0.663
+Ensemble calibration: ECE 0.070 -> 0.014 (ensemble temperature) | Brier 0.173
+Macro AUC: 0.982 | accuracy 0.885
+
+Ensemble minus model (lesion-cluster paired bootstrap):
+                    balanced accuracy           macro-F1
+  densenet201       +0.058 [+0.025, +0.095]*   +0.092 [+0.064, +0.122]*
+  dinov2            +0.159 [+0.120, +0.205]*   +0.123 [+0.085, +0.165]*
+  inceptionv3       +0.056 [+0.023, +0.092]*   +0.084 [+0.049, +0.120]*
+  swinv2            +0.053 [+0.013, +0.095]*   +0.068 [+0.033, +0.109]*
+  vit               +0.077 [+0.043, +0.111]*   +0.071 [+0.042, +0.106]*
+  vit_hybrid        +0.096 [+0.058, +0.135]*   +0.075 [+0.041, +0.111]*
+  xception          +0.076 [+0.047, +0.108]*   +0.085 [+0.054, +0.118]*
+
+Per-class recall, ensemble (argmax):
+  akiec  0.791 (n=43)
+  bcc    0.849 (n=93)
+  bkl    0.765 (n=217)
+  df     0.705 (n=44)
+  mel    0.673 (n=171)
+  nv     0.972 (n=909)
+  vasc   0.829 (n=35)
+
+Sensitivity analysis: not needed: no ISIC 2018 lesion occurs in HAM10000
+
+Saved to /Users/chaimaa/Documents/SkinLesion-AgenticXAI/experiments/external/isic2018/results
