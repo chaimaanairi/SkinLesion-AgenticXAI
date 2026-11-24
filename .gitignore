@@ -46,3 +46,6 @@ outputs/**
 # Overlap review sheets (large, regenerable)
 experiments/external/isic2018/**/*review_*.png
 experiments/external/isic2018/*review_*.png
+
+# Grad-CAM figures (regenerable)
+experiments/explainability/**/*.png
