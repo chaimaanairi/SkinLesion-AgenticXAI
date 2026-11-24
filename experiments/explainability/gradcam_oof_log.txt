@@ -1,0 +1,63 @@
+  fold 0: 50/300 (1.3 s/image)
+  fold 0: 100/300 (1.3 s/image)
+  fold 0: 150/300 (1.3 s/image)
+  fold 0: 200/300 (1.3 s/image)
+  fold 0: 250/300 (1.3 s/image)
+  fold 0: 300/300 (1.3 s/image)
+  fold 1: 50/300 (1.4 s/image)
+  fold 1: 100/300 (1.4 s/image)
+  fold 1: 150/300 (1.4 s/image)
+  fold 1: 200/300 (1.3 s/image)
+  fold 1: 250/300 (1.3 s/image)
+  fold 1: 300/300 (1.3 s/image)
+  fold 2: 50/300 (1.3 s/image)
+  fold 2: 100/300 (1.3 s/image)
+  fold 2: 150/300 (1.3 s/image)
+  fold 2: 200/300 (1.4 s/image)
+  fold 2: 250/300 (1.4 s/image)
+  fold 2: 300/300 (1.4 s/image)
+  fold 3: 50/300 (1.5 s/image)
+  fold 3: 100/300 (1.5 s/image)
+  fold 3: 150/300 (1.5 s/image)
+  fold 3: 200/300 (1.5 s/image)
+  fold 3: 250/300 (1.5 s/image)
+  fold 3: 300/300 (1.5 s/image)
+  fold 4: 50/300 (1.3 s/image)
+  fold 4: 100/300 (1.3 s/image)
+  fold 4: 150/300 (1.3 s/image)
+  fold 4: 200/300 (1.3 s/image)
+  fold 4: 250/300 (1.3 s/image)
+  fold 4: 300/300 (1.4 s/image)
+{
+  "members": [
+    "densenet201",
+    "swinv2",
+    "vit",
+    "vit_hybrid",
+    "xception"
+  ],
+  "per_fold": 300,
+  "seed": 42,
+  "ensemble_temperature_per_fold": {
+    "0": 0.6895668444474782,
+    "1": 0.6784381313277698,
+    "2": 0.673608746217265,
+    "3": 0.6715407462958247,
+    "4": 0.6634558871226502
+  },
+  "n_images": 1500,
+  "accuracy": 0.884,
+  "map_agreement_mean": 0.255404124549788,
+  "map_agreement_correct": 0.25033913389351053,
+  "map_agreement_wrong": 0.29400284644762614,
+  "max_oof_reproduction_error": 3.780161559030493e-05,
+  "auroc_error": {
+    "low_map_agreement": 0.4440283628924603,
+    "low_confidence": 0.8836922036719198,
+    "vote_disagreement": 0.8242337164750958
+  },
+  "spearman_map_agreement": {
+    "confidence": -0.2202941565751807,
+    "top_votes": -0.08906506036782855
+  }
+}
