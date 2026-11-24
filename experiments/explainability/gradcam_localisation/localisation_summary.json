@@ -1,0 +1,162 @@
+{
+  "masks": "HAM10000 lesion segmentations, doi:10.7910/DVN/DBW86T",
+  "maps": "gradcam_oof.py, 1/8 resolution, out-of-fold models",
+  "layers": {
+    "ensemble": {
+      "n_images": 1500,
+      "lesion_energy_mean": 0.6075579616676855,
+      "lesion_area_mean": 0.46481377793219647,
+      "enrichment_median": 1.3679298815885823,
+      "share_prefers_lesion": 0.962,
+      "pointing_rate": 0.9313333333333333,
+      "lesion_energy_correct": 0.6062601278523764,
+      "lesion_energy_wrong": 0.6174483503981445,
+      "pointing_rate_correct": 0.9343891402714932,
+      "pointing_rate_wrong": 0.9080459770114943,
+      "auroc_error_low_lesion_energy": 0.4766907647232191,
+      "auroc_error_low_enrichment": 0.5008191605554688
+    },
+    "densenet201": {
+      "n_images": 1499,
+      "lesion_energy_mean": 0.6528395567807109,
+      "lesion_area_mean": 0.46505247641326386,
+      "enrichment_median": 1.4906951789511083,
+      "share_prefers_lesion": 0.9446297531687792,
+      "pointing_rate": 0.9166110740493663,
+      "lesion_energy_correct": 0.6527734339376459,
+      "lesion_energy_wrong": 0.6533463711732213,
+      "pointing_rate_correct": 0.9238310708898945,
+      "pointing_rate_wrong": 0.861271676300578,
+      "auroc_error_low_lesion_energy": 0.4738227883416595,
+      "auroc_error_low_enrichment": 0.5212948674356359
+    },
+    "swinv2": {
+      "n_images": 1500,
+      "lesion_energy_mean": 0.5309110471545463,
+      "lesion_area_mean": 0.46481377793219647,
+      "enrichment_median": 1.123803688019053,
+      "share_prefers_lesion": 0.786,
+      "pointing_rate": 0.502,
+      "lesion_energy_correct": 0.5276748918823866,
+      "lesion_energy_wrong": 0.555572782159625,
+      "pointing_rate_correct": 0.49547511312217196,
+      "pointing_rate_wrong": 0.5517241379310345,
+      "auroc_error_low_lesion_energy": 0.46820010055304173,
+      "auroc_error_low_enrichment": 0.4756202215634264
+    },
+    "vit": {
+      "n_images": 1494,
+      "lesion_energy_mean": 0.6857966502647146,
+      "lesion_area_mean": 0.46470709623671724,
+      "enrichment_median": 1.45498040013505,
+      "share_prefers_lesion": 0.821285140562249,
+      "pointing_rate": 0.7663989290495314,
+      "lesion_energy_correct": 0.6901180619529381,
+      "lesion_energy_wrong": 0.6530135271126727,
+      "pointing_rate_correct": 0.7696969696969697,
+      "pointing_rate_wrong": 0.7413793103448276,
+      "auroc_error_low_lesion_energy": 0.5383969000348311,
+      "auroc_error_low_enrichment": 0.5368730407523511
+    },
+    "vit_hybrid": {
+      "n_images": 1500,
+      "lesion_energy_mean": 0.4781005861190379,
+      "lesion_area_mean": 0.46481377793219647,
+      "enrichment_median": 0.9973420557735166,
+      "share_prefers_lesion": 0.4826666666666667,
+      "pointing_rate": 0.5446666666666666,
+      "lesion_energy_correct": 0.46937412186575855,
+      "lesion_energy_wrong": 0.5446022619802351,
+      "pointing_rate_correct": 0.5271493212669683,
+      "pointing_rate_wrong": 0.6781609195402298,
+      "auroc_error_low_lesion_energy": 0.42810024098056554,
+      "auroc_error_low_enrichment": 0.3982897314540316
+    },
+    "xception": {
+      "n_images": 1498,
+      "lesion_energy_mean": 0.8157678855378203,
+      "lesion_area_mean": 0.46494013927952027,
+      "enrichment_median": 1.989335658383927,
+      "share_prefers_lesion": 0.9826435246995995,
+      "pointing_rate": 0.9786381842456608,
+      "lesion_energy_correct": 0.8186928842052232,
+      "lesion_energy_wrong": 0.793218186508889,
+      "pointing_rate_correct": 0.9856711915535445,
+      "pointing_rate_wrong": 0.9244186046511628,
+      "auroc_error_low_lesion_energy": 0.48671910624715,
+      "auroc_error_low_enrichment": 0.5265749412466239
+    }
+  },
+  "ensemble_by_class": {
+    "akiec": {
+      "n": 43,
+      "error_rate": 0.233,
+      "lesion_area": 0.662,
+      "lesion_energy": 0.74,
+      "enrichment_median": 1.132,
+      "pointing_rate": 0.907
+    },
+    "bcc": {
+      "n": 81,
+      "error_rate": 0.037,
+      "lesion_area": 0.451,
+      "lesion_energy": 0.59,
+      "enrichment_median": 1.388,
+      "pointing_rate": 0.877
+    },
+    "bkl": {
+      "n": 158,
+      "error_rate": 0.253,
+      "lesion_area": 0.537,
+      "lesion_energy": 0.664,
+      "enrichment_median": 1.264,
+      "pointing_rate": 0.943
+    },
+    "df": {
+      "n": 12,
+      "error_rate": 0.25,
+      "lesion_area": 0.442,
+      "lesion_energy": 0.573,
+      "enrichment_median": 1.37,
+      "pointing_rate": 0.833
+    },
+    "mel": {
+      "n": 160,
+      "error_rate": 0.381,
+      "lesion_area": 0.563,
+      "lesion_energy": 0.733,
+      "enrichment_median": 1.294,
+      "pointing_rate": 0.95
+    },
+    "nv": {
+      "n": 1027,
+      "error_rate": 0.053,
+      "lesion_area": 0.436,
+      "lesion_energy": 0.58,
+      "enrichment_median": 1.409,
+      "pointing_rate": 0.936
+    },
+    "vasc": {
+      "n": 19,
+      "error_rate": 0.158,
+      "lesion_area": 0.224,
+      "lesion_energy": 0.356,
+      "enrichment_median": 2.11,
+      "pointing_rate": 0.789
+    }
+  },
+  "ensemble_lesions_below_0.25": {
+    "n_images": 384,
+    "lesion_energy_mean": 0.2996541199455703,
+    "lesion_area_mean": 0.14361534642526905,
+    "enrichment_median": 2.103645437890081,
+    "share_prefers_lesion": 0.96875,
+    "pointing_rate": 0.8020833333333334,
+    "lesion_energy_correct": 0.30184788163990334,
+    "lesion_energy_wrong": 0.28429778808523926,
+    "pointing_rate_correct": 0.8095238095238095,
+    "pointing_rate_wrong": 0.75,
+    "auroc_error_low_lesion_energy": 0.5401785714285714,
+    "auroc_error_low_enrichment": 0.41592261904761907
+  }
+}
