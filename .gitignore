@@ -39,3 +39,6 @@ outputs/**
 
 # Editor-specific local settings
 .vscode/
+
+# External benchmark images and ground truth
+/data/external/
