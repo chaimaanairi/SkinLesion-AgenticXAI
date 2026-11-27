@@ -92,3 +92,44 @@ training and HAM10000 test data; no images are excluded.
 **Reporting.** Balanced accuracy (the challenge's ranking metric), macro-F1, melanoma recall and
 calibration, with lesion-cluster bootstrap CIs. Called a cross-benchmark evaluation: the images
 partly share institutional sources with HAM10000, so it is not independent clinical validation.
+
+## D-P4-01: Grad-CAM for the frozen ensemble (visual attribution)
+
+**Decision.** Each of the five frozen ensemble members (D-P2-07) produces a Grad-CAM map for the
+class the ensemble predicts, at its last feature layer (DenseNet201 `features`, Xception `act4`,
+ViT-B/16 and ViT Hybrid `blocks[-1].norm1` with patch tokens reshaped to 14 x 14, Swin V2
+`layers[-1]`). Every map is mapped back to the original image through the member's own resize
+and centre crop; the ensemble map is the equal-weight mean on the region all members see.
+
+**Out-of-fold analysis (no test image used).** Each development image is explained by the
+cross-validation models that never saw it, with cross-fitted member and ensemble temperatures.
+On all analysed images the fold models reproduced the stored out-of-fold predictions within
+numerical tolerance (largest difference 4e-5).
+
+**Results.**
+- Error detection (1,500 images, 300 per fold): low map agreement does not mark errors (AUROC
+  0.44, against 0.88 for low confidence and 0.82 for vote disagreement) and adds nothing to
+  them (cross-validated AUROC 0.872 without, 0.871 with). Unanimous errors show higher map
+  agreement than unanimous correct predictions (0.34 vs 0.24).
+- Localisation (same 1,500 images, HAM10000 lesion masks, doi:10.7910/DVN/DBW86T): 61% of the
+  ensemble map lies on the lesion against 47% for a uniform map; the map's maximum is on the
+  lesion in 93% of images. Localisation is unrelated to errors (AUROC 0.48). Xception is the
+  most lesion-focused member; the ViT Hybrid and Swin V2 maps are close to uniform, possibly
+  because of the target layer, so they are not interpreted individually.
+- Faithfulness (200 images, 40 per fold; 16-pixel blocks replaced by a Gaussian blur, radius
+  10): Grad-CAM order beats the reverse order on deletion (AUC 0.71 vs 0.82, better on 82% of
+  images) and insertion (0.82 vs 0.72, 81%), both p < 1e-16 (Wilcoxon). Against a random order,
+  insertion is better (90% of images) and deletion shows no overall difference, because many
+  scattered blurred blocks create artefacts of their own.
+
+**Design change after the 2-image check.** The faithfulness test was first planned with a random
+control only. The check showed that scattered random blocks lower the prediction through
+artefacts, so the reverse (least important first) order was added as the main control before
+the full run. No result of the full run was seen before this change.
+
+**Consequence for the agent.** Uncertainty is signalled by ensemble confidence and vote
+disagreement, not by map agreement. Grad-CAM maps are used to explain where the visual evidence
+lies, including for wrong predictions, where the maps remain faithful.
+
+**Limitation.** The blur baseline keeps colour and overall shape: blurring the whole analysed
+region lowers the predicted-class probability only from 0.88 to 0.67 on average.
