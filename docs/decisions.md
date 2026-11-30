@@ -133,3 +133,49 @@ lies, including for wrong predictions, where the maps remain faithful.
 
 **Limitation.** The blur baseline keeps colour and overall shape: blurring the whole analysed
 region lowers the predicted-class probability only from 0.88 to 0.67 on average.
+
+## D-P4-02: Similar-case retrieval and patient metadata as evidence
+
+**Question.** Can evidence beyond the ensemble's own outputs catch what the ensemble gets wrong,
+in particular the shared errors (all five members wrong, mostly melanoma and benign keratosis)?
+Both studies use out-of-fold data only; no test image is used.
+
+**Retrieval (1,500 development images, 300 per fold).** Embeddings: the frozen members' pre-logit
+features from the fold models that never saw the query, L2-normalised; similarity = mean cosine
+over the five members. Gallery: the other four folds (lesion-disjoint). The fold models reproduced
+the stored out-of-fold predictions (largest difference 1.9e-7).
+- As a search, retrieval works: the nearest case has the true diagnosis for 87% of queries (78%
+  averaged over classes); melanoma 59% against a prevalence of 11%.
+- As independent evidence, it adds nothing: a 10-neighbour vote matches the ensemble (balanced
+  accuracy 0.802 vs 0.805), is right on 21 of the ensemble's 174 errors but wrong on 28 images
+  the ensemble gets right, and is right on none of the 33 shared errors (neighbour support for the
+  wrong prediction 0.99). Error detection is unchanged (AUROC 0.872 with and without neighbour
+  support). Only 12 of 61 missed melanomas have 3 or more melanoma neighbours, against 65 of
+  1,340 non-melanomas.
+- Interpretation: the similarity comes from the same models, so retrieval inherits their blind
+  spots.
+
+**Metadata (all 8,011 development images).** Multinomial logistic regression on age, sex and body
+site, trained on the other folds; dx_type excluded because it reveals the label.
+- Alone: balanced accuracy 0.196, melanoma AUROC 0.72.
+- With the ensemble: stacking lowers balanced accuracy (0.813 to 0.795); finding melanomas among
+  images not called melanoma 0.903 to 0.909; error detection 0.874 to 0.876; 4 of 291 shared
+  errors corrected.
+
+**Exploratory follow-up (not pre-specified).** On the 5,593 unanimous predictions (153 wrong),
+confidence still separates errors (AUROC 0.844). The metadata signal (0.711) disappears within
+predicted classes (0.42 to 0.56), except for nevus predictions (0.68). Within unanimous nevus
+predictions (4,368; 78 wrong, of which 58 melanoma and 18 benign keratosis), raw confidence gives
+AUROC 0.875; referring the 10% least confident catches 43 of 78 errors and 33 of 58 missed
+melanomas. Adding metadata does not improve this (cross-validated AUROC 0.866; 28 of 58 missed
+melanomas). A first version of this check used an unscaled, regularised logistic model, which
+understated confidence (0.776); the corrected version is reported.
+
+**Decision.**
+- Retrieval is kept in the agent as a case-based explanation (similar confirmed cases), not as an
+  uncertainty or correction signal.
+- Metadata is not used as evidence for the diagnosis or for error detection.
+- Shared errors cannot be detected by vote disagreement, but confidence partly detects them.
+  Candidate agent rule: refer unanimous nevus predictions below a confidence threshold. The
+  threshold is fixed on development data when the agent configuration is frozen, and the rule is
+  evaluated once on the HAM10000 test set in Stage 5.
