@@ -1,0 +1,114 @@
+fold 0: gallery of 6408 embedded (0.069 s/image)
+fold 0: 300 queries done, OOF reproduction error 1.8e-07, 465 s
+fold 1: gallery of 6409 embedded (0.070 s/image)
+fold 1: 300 queries done, OOF reproduction error 1.7e-07, 470 s
+fold 2: gallery of 6409 embedded (0.069 s/image)
+fold 2: 300 queries done, OOF reproduction error 1.7e-07, 463 s
+fold 3: gallery of 6409 embedded (0.070 s/image)
+fold 3: 300 queries done, OOF reproduction error 1.9e-07, 473 s
+fold 4: gallery of 6409 embedded (0.070 s/image)
+fold 4: 300 queries done, OOF reproduction error 1.8e-07, 472 s
+{
+  "members": [
+    "densenet201",
+    "swinv2",
+    "vit",
+    "vit_hybrid",
+    "xception"
+  ],
+  "embedding": "pre-logit features, L2-normalised, mean cosine over members",
+  "k_vote": 10,
+  "max_oof_reproduction_error": 1.883949846126498e-07,
+  "n_queries": 1500,
+  "precision_at_k": {
+    "p_at_1": 0.8726666666666667,
+    "p_at_5": 0.8745333333333333,
+    "p_at_10": 0.8739333333333333
+  },
+  "macro_precision_at_k": {
+    "p_at_1": 0.7833425910219028,
+    "p_at_5": 0.7880107350243346,
+    "p_at_10": 0.7921889262566925
+  },
+  "per_class": {
+    "akiec": {
+      "n": 43,
+      "gallery_prevalence": 0.032580202221944826,
+      "p_at_1": 0.7441860465116279,
+      "p_at_5": 0.7488372093023257,
+      "p_at_10": 0.7651162790697674
+    },
+    "bcc": {
+      "n": 81,
+      "gallery_prevalence": 0.05130445637248783,
+      "p_at_1": 0.9135802469135802,
+      "p_at_5": 0.9259259259259259,
+      "p_at_10": 0.9283950617283951
+    },
+    "bkl": {
+      "n": 158,
+      "gallery_prevalence": 0.10972412932218199,
+      "p_at_1": 0.7341772151898734,
+      "p_at_5": 0.7126582278481012,
+      "p_at_10": 0.7139240506329114
+    },
+    "df": {
+      "n": 12,
+      "gallery_prevalence": 0.011484209212333042,
+      "p_at_1": 0.6666666666666666,
+      "p_at_5": 0.7000000000000001,
+      "p_at_10": 0.7083333333333334
+    },
+    "mel": {
+      "n": 160,
+      "gallery_prevalence": 0.11122206965422544,
+      "p_at_1": 0.5875,
+      "p_at_5": 0.61125,
+      "p_at_10": 0.6025
+    },
+    "nv": {
+      "n": 1027,
+      "gallery_prevalence": 0.6695793284234178,
+      "p_at_1": 0.9425511197663097,
+      "p_at_5": 0.9437195715676728,
+      "p_at_10": 0.9428432327166504
+    },
+    "vasc": {
+      "n": 19,
+      "gallery_prevalence": 0.014105604793409063,
+      "p_at_1": 0.8947368421052632,
+      "p_at_5": 0.8736842105263158,
+      "p_at_10": 0.8842105263157896
+    }
+  },
+  "knn_vs_ensemble": {
+    "ensemble_accuracy": 0.884,
+    "knn_accuracy": 0.8793333333333333,
+    "ensemble_balanced_accuracy": 0.8050735997946578,
+    "knn_balanced_accuracy": 0.8019210865377697,
+    "ensemble_wrong": 174,
+    "knn_right_where_ensemble_wrong": 21,
+    "knn_wrong_where_ensemble_right": 28,
+    "shared_errors": 33,
+    "knn_right_on_shared_errors": 0
+  },
+  "support_for_prediction": {
+    "correct": 0.9697586726998493,
+    "wrong": 0.8086206896551723,
+    "unanimous_correct": 0.9984790874524716,
+    "shared_errors": 0.9878787878787879
+  },
+  "melanoma": {
+    "n_melanoma": 160,
+    "auroc_mel_share": 0.8529780783582089,
+    "missed_by_ensemble": 61,
+    "missed_with_at_least_3_mel_neighbours": 12,
+    "non_mel_with_at_least_3_mel_neighbours": 65,
+    "n_non_melanoma": 1340
+  },
+  "error_detection_auroc": {
+    "low_support_alone": 0.6996953069468282,
+    "confidence_plus_votes_cv": 0.8722933028206863,
+    "plus_neighbour_support_cv": 0.8716908514068757
+  }
+}
