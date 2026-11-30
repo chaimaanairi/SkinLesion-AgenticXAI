@@ -51,3 +51,7 @@ experiments/external/isic2018/*review_*.png
 experiments/explainability/**/*.png
 experiments/explainability/**/*.npz
 experiments/retrieval/**/*.npz
+
+# local AI-tool settings
+.agents/
+.claude/
