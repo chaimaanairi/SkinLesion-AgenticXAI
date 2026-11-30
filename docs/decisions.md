@@ -179,3 +179,24 @@ understated confidence (0.776); the corrected version is reported.
   Candidate agent rule: refer unanimous nevus predictions below a confidence threshold. The
   threshold is fixed on development data when the agent configuration is frozen, and the rule is
   evaluated once on the HAM10000 test set in Stage 5.
+
+## D-P4-03: Agent referral rules (frozen on development data)
+
+**Decision.** Recommendations follow four rules applied to the frozen ensemble (D-P2-07); a case is
+referred if any fires. R1: the decision (argmax, melanoma if p(mel) >= 0.24) is melanoma, basal
+cell carcinoma or actinic keratosis/intraepithelial carcinoma. R2: at least one member votes
+melanoma but the decision is not melanoma. R3: ensemble confidence below the 20th percentile of
+development confidence (T_CONF = 0.7514). R4: all five members vote nevus, the decision is nevus,
+and confidence is below the 10th percentile of such cases (T_NV = 0.9182; D-P4-02). Thresholds
+are in configs/frozen_agent.json.
+
+**Data.** Cross-fitted out-of-fold predictions of all 8,011 development images; no test image.
+
+**Choice of R3 level.** Levels of 5-25% were compared before freezing. Without R3, 37.3% of
+images are referred and 50 of 891 melanomas are not. R3 at 20% raises referral to 41.6% (28.1%
+of benign lesions) and leaves 33 of 891 melanomas and 45 of 1,563 malignant lesions unreferred;
+accuracy on retained cases is 0.982. Going to 25% adds 1.1% referrals for one more melanoma, so
+20% was chosen as the point of diminishing returns.
+
+**Evaluation.** The frozen rules are evaluated once on the HAM10000 test set in Stage 5.
+Referral rates reflect HAM10000's high share of malignant lesions and are not clinic estimates.
