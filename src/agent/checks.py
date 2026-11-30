@@ -45,9 +45,12 @@ def _matches(value: float, is_pct: bool, pool: list[float]) -> bool:
     return False
 
 
-def check(explanation: dict, package: dict, statements: dict) -> dict:
+def check(explanation: dict, package: dict, statements: dict,
+          offered: list[str] | None = None) -> dict:
+    """offered: evidence IDs given to the LLM (default: those selected for the
+    case; baseline B2 is offered the whole evidence base)."""
     facts = case_facts(package)
-    offered = set(package["evidence_ids"])
+    offered = set(package["evidence_ids"] if offered is None else offered)
     errors, warnings = [], []
     for i, c in enumerate(explanation["claims"], start=1):
         if not c["case_fields"] and not c["evidence_ids"]:

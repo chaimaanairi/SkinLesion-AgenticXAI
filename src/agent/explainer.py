@@ -37,6 +37,10 @@ GENERATOR = {
     # so the model that actually runs is pinned by name.
     "model": "gemini-3.6-flash",
     "prompt": "generator_v3",
+    # Stage 5 comparisons (src/agent/variants.py) change these two:
+    "evidence": "selected",  # selected for the case | all | none
+    "schema": "cited",  # cited claims | free claims (no citations)
+    "variant": "agent",
     # None keeps the provider's default temperature (Google advises against
     # lowering it for Gemini 3 models). Outputs are logged, not re-generated.
     "temperature": None,
@@ -71,6 +75,20 @@ class Claim(BaseModel):
 class Explanation(BaseModel):
     summary: str
     claims: list[Claim]
+    uncertainty: str
+    recommendation: Literal["refer", "no_referral"]
+
+
+class FreeClaim(BaseModel):
+    text: str
+    kind: Literal["case", "evidence", "policy", "limitation"]
+
+
+class FreeExplanation(BaseModel):
+    """Baseline B1: the same structure without citations."""
+
+    summary: str
+    claims: list[FreeClaim]
     uncertainty: str
     recommendation: Literal["refer", "no_referral"]
 
@@ -141,21 +159,44 @@ class Generator:
     def __init__(self, settings: dict | None = None, log_path: Path = LOG):
         self.settings = {**GENERATOR, **(settings or {})}
         self.prompt = (PROMPT_DIR / f"{self.settings['prompt']}.md").read_text()
+        self.repair_prompt = (PROMPT_DIR / "repair_v1.md").read_text()
+        self.schema = (
+            FreeExplanation if self.settings["schema"] == "free" else Explanation
+        )
         self.evidence = yaml.safe_load(EVIDENCE.read_text())
         self.statements = {s["id"]: s for s in self.evidence["statements"]}
         self.log_path = log_path
         self._client = None
 
-    def request(self, package: dict) -> dict:
+    def offered(self, package: dict) -> list[str]:
+        """Evidence IDs offered to the LLM for this case."""
+        mode = self.settings["evidence"]
+        if mode == "none":
+            return []
+        if mode == "all":
+            return list(self.statements)
+        return list(package["evidence_ids"])
+
+    def request(self, package: dict, repair: dict | None = None) -> dict:
         """The exact content sent to the LLM (besides the system prompt)."""
-        return {
-            "case_facts": case_facts(package),
-            "evidence": [
-                {k: self.statements[i][k] for k in ("id", "diagnosis", "type", "text")}
-                for i in package["evidence_ids"]
-            ],
-            "referral_policy": REFERRAL_POLICY,
-        }
+        if self.settings["evidence"] == "none":  # B1: the case output as is
+            keep = ("decision", "probabilities", "confidence", "most_likely_alternative",
+                    "member_votes", "votes_for_decision", "referral", "gradcam",
+                    "similar_cases")
+            content = {"case": {k: package[k] for k in keep}}
+        else:
+            content = {
+                "case_facts": case_facts(package),
+                "evidence": [
+                    {k: self.statements[i][k] for k in ("id", "diagnosis", "type", "text")}
+                    for i in self.offered(package)
+                ],
+                "referral_policy": REFERRAL_POLICY,
+            }
+        if repair:
+            content["previous_explanation"] = repair["previous"]
+            content["rejected_claims"] = repair["rejected"]
+        return content
 
     def client(self):
         if self._client is None:
@@ -166,14 +207,14 @@ class Generator:
             self._client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
         return self._client
 
-    def _call_gemini(self, content: str):
+    def _call_gemini(self, content: str, system: str):
         from google.genai import errors, types
 
         s = self.settings
         cfg = types.GenerateContentConfig(
-            system_instruction=self.prompt,
+            system_instruction=system,
             response_mime_type="application/json",
-            response_schema=Explanation,
+            response_schema=self.schema,
             temperature=s["temperature"],
             seed=s["seed"],
             max_output_tokens=s["max_output_tokens"],
@@ -189,17 +230,23 @@ class Generator:
                     raise  # a daily quota will not recover by waiting
                 time.sleep(30 * (attempt + 1))
 
-    def generate(self, package: dict, source: str = "app") -> dict:
-        """Generate one explanation, log it, and return the log record."""
-        content = json.dumps(self.request(package), indent=1)
+    def generate(self, package: dict, source: str = "app",
+                 repair: dict | None = None) -> dict:
+        """Generate one explanation, log it, and return the log record.
+        With repair = {"previous": output, "rejected": [...]}, the LLM revises a
+        previous explanation (full agent, one round)."""
+        content = json.dumps(self.request(package, repair), indent=1)
+        system = self.prompt + ("\n\n" + self.repair_prompt if repair else "")
         record = {
             "time": datetime.now(UTC).isoformat(timespec="seconds"),
             "source": source,
             "image_id": package.get("image_id"),
             "provider": self.settings["provider"],
             "model_requested": self.settings["model"],
-            "prompt": self.settings["prompt"],
-            "prompt_sha": sha(self.prompt),
+            "variant": self.settings["variant"],
+            "prompt": self.settings["prompt"] + ("+repair_v1" if repair else ""),
+            "prompt_sha": sha(system),
+            "evidence_mode": self.settings["evidence"],
             "evidence_version": self.evidence["version"],
             "package_sha": sha(json.dumps(package, sort_keys=True)),
             "request_sha": sha(content),
@@ -209,7 +256,7 @@ class Generator:
         }
         start = time.perf_counter()
         try:
-            response = self._call_gemini(content)
+            response = self._call_gemini(content, system)
         except Exception as e:  # logged, never silently dropped
             record.update(error=f"{type(e).__name__}: {e}", output=None)
             self._log(record)
@@ -232,7 +279,7 @@ class Generator:
         record["cost_usd"] = self._cost(tokens)
         record["raw"] = response.text
         try:
-            record["output"] = Explanation.model_validate_json(response.text).model_dump()
+            record["output"] = self.schema.model_validate_json(response.text).model_dump()
             record["error"] = None
         except (ValidationError, TypeError) as e:
             record["output"] = None
