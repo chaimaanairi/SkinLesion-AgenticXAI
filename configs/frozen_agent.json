@@ -1,0 +1,43 @@
+{
+  "frozen_at": "2026-11-30T14:27:29+00:00",
+  "data": "out-of-fold predictions of all development images (no test image)",
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "decision": {
+    "rule": "argmax, melanoma if p(mel) >= mel_threshold",
+    "mel_threshold": 0.24
+  },
+  "referral_rules": {
+    "R1_malignant": {
+      "classes": [
+        "mel",
+        "bcc",
+        "akiec"
+      ]
+    },
+    "R2_escalation": {
+      "description": "any member votes mel, decision not mel"
+    },
+    "R3_uncertain": {
+      "t_conf": 0.7513712061108523,
+      "development_share": 0.2
+    },
+    "R4_nevus": {
+      "t_nv": 0.9182091509691969,
+      "quantile_within_unanimous_nevus": 0.1
+    }
+  },
+  "development_outcome": {
+    "referred_share": 0.4159280988640619,
+    "benign_referred_share": 0.2813275434243176,
+    "malignant_not_referred": 45,
+    "melanoma_not_referred": 33,
+    "accuracy_retained": 0.9820474460354777,
+    "errors_referred_share": 0.9222941720629048,
+    "per_rule_share": {
+      "R1_malignant": 0.2515291474222943,
+      "R2_escalation": 0.0747721882411684,
+      "R3_uncertain": 0.19997503432779928,
+      "R4_nevus": 0.05454999375858195
+    }
+  }
+}
