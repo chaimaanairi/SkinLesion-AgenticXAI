@@ -123,6 +123,9 @@ def main() -> None:
                 "supported_nli": s.get("supported"),
             })
     claims = pd.DataFrame(rows)
+    if claims.empty:
+        print("No results yet.")
+        return
     claims.to_csv(out / "claims.csv", index=False)
 
     rng = random.Random(0)
