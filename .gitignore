@@ -50,3 +50,4 @@ experiments/external/isic2018/*review_*.png
 # Grad-CAM figures (regenerable)
 experiments/explainability/**/*.png
 experiments/explainability/**/*.npz
+experiments/retrieval/**/*.npz
