@@ -99,8 +99,21 @@ def main() -> None:
     index = build_image_index()
     generator = Generator({"model": args.model}, log_path=OUT / "generator_log.jsonl")
     statements = generator.statements
-    rows = []
+    prompt = generator.settings["prompt"]
+    log = OUT / "generator_log.jsonl"
+    done = set()
+    if log.exists() and not args.dry_run:
+        for line in log.read_text().splitlines():
+            r = json.loads(line)
+            served = r.get("model_returned") or r["model_requested"]
+            if r.get("output") and r["prompt"] == prompt and served.startswith(args.model):
+                done.add(r["image_id"])
+    cases = cases[~cases["image_id"].isin(done)]
+    print(f"Already generated with {prompt}: {len(done)} | to do: {len(cases)}")
+    rows, stop = [], False
     for fold, group in cases.groupby("fold"):
+        if stop:
+            break
         builder = CaseBuilder(fold=int(fold), device=args.device)
         for case in group.itertuples():
             with Image.open(index[case.image_id]) as im:
@@ -138,13 +151,22 @@ def main() -> None:
                 f"passed={row['passed']} claims={row['claims']} "
                 f"warnings={len(result['warnings'])}"
             )
-            print(f"{case.image_id} {case.stratum:13s} {status}")
+            if record.get("model_mismatch"):
+                status += f" | WARNING served by {record['model_returned']}"
+            print(f"{case.image_id} {case.stratum:13s} {status[:200]}")
             rows.append(row)
+            if "PerDay" in (record.get("error") or ""):
+                print("\nDaily quota reached: stopping. Rerun later; done cases are skipped.")
+                stop = True
+                break
         del builder
 
-    table = pd.DataFrame(rows)
-    prompt = generator.settings["prompt"]
     name = "dry_run.csv" if args.dry_run else f"pilot_results_{prompt}.csv"
+    table = pd.DataFrame(rows)
+    if not args.dry_run and (OUT / name).exists():  # keep rows of earlier partial runs
+        old = pd.read_csv(OUT / name)
+        old = old[old["error"].isna() & ~old["image_id"].isin(table.get("image_id", []))]
+        table = pd.concat([old, table], ignore_index=True)
     table.to_csv(OUT / name, index=False)
     if not args.dry_run:
         ok = table["error"].isna()

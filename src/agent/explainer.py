@@ -33,7 +33,9 @@ LOG = config.ROOT / "experiments" / "agent" / "generator_log.jsonl"
 
 GENERATOR = {
     "provider": "google",
-    "model": "gemini-3.5-flash",
+    # Requests for gemini-3.5-flash were served by gemini-3.6-flash (pilot log),
+    # so the model that actually runs is pinned by name.
+    "model": "gemini-3.6-flash",
     "prompt": "generator_v3",
     # None keeps the provider's default temperature (Google advises against
     # lowering it for Gemini 3 models). Outputs are logged, not re-generated.
@@ -182,8 +184,9 @@ class Generator:
                     model=s["model"], contents=content, config=cfg
                 )
             except errors.APIError as e:
-                if e.code not in (429, 500, 503) or attempt == 3:
-                    raise
+                daily = e.code == 429 and "PerDay" in str(e)
+                if daily or e.code not in (429, 500, 503) or attempt == 3:
+                    raise  # a daily quota will not recover by waiting
                 time.sleep(30 * (attempt + 1))
 
     def generate(self, package: dict, source: str = "app") -> dict:
@@ -213,6 +216,11 @@ class Generator:
             return record
         record["latency_s"] = round(time.perf_counter() - start, 2)
         record["model_returned"] = getattr(response, "model_version", None)
+        # True if the provider served a different model than requested.
+        record["model_mismatch"] = bool(
+            record["model_returned"]
+            and not record["model_returned"].startswith(self.settings["model"])
+        )
         usage = response.usage_metadata
         tokens = {
             "input": getattr(usage, "prompt_token_count", None),
