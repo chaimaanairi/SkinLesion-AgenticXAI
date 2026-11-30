@@ -133,7 +133,7 @@ def main() -> None:
     rng.shuffle(uids)
     claims["uid"] = [f"C{u:05d}" for u in uids]
     sheet = claims.sample(frac=1, random_state=0)[["uid", "image_id", "text"]]
-    sheet = sheet.assign(human_label="", human_note="")
+    sheet = sheet.assign(support="", image_claim="", misleading="", note="")  # docs/annotation_guidelines.md
     sheet.to_csv(out / "annotation_sheet.csv", index=False)
     claims[["uid", "image_id", "system", "claim"]].to_csv(
         out / "annotation_key.csv", index=False)
