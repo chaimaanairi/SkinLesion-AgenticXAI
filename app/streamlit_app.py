@@ -28,6 +28,8 @@ import streamlit as st
 from PIL import Image
 
 from src.agent.case_package import NAMES, CaseBuilder
+from src.agent.checks import check
+from src.agent.explainer import Generator, sha
 from src.data.datasets import build_image_index
 from src.data.training_utils import CLASSES
 from src.explainability.gradcam import FROZEN_ENSEMBLE
@@ -39,6 +41,11 @@ st.set_page_config(page_title="Skin Lesion Agent Inspector", layout="wide")
 @st.cache_resource(max_entries=1, show_spinner="Loading the five ensemble models ...")
 def get_builder(fold, device):
     return CaseBuilder(fold=fold, device=device)
+
+
+@st.cache_resource
+def get_generator():
+    return Generator()
 
 
 @st.cache_resource
@@ -133,14 +140,60 @@ def show(image, package, maps, builder, true_label=None):
             st.write(s["text"])
             st.caption(f"Source: {sources[s['source']]['citation']}")
 
-    with st.expander("Case package (exactly what the LLM will receive)"):
+    explanation_panel(package)
+
+    with st.expander("Case package"):
         st.json(package)
+
+
+def explanation_panel(package):
+    generator = get_generator()
+    s = generator.settings
+    st.markdown("#### Explanation (LLM)")
+    st.caption(
+        f"Model {s['model']} · prompt {s['prompt']} · evidence "
+        f"{generator.evidence['version']}. The LLM receives the case facts and "
+        "evidence below, never the image."
+    )
+    with st.expander("Exact request sent to the LLM"):
+        st.json(generator.request(package))
+    key = "explanation_" + sha(json.dumps(package, sort_keys=True)) + s["prompt"]
+    if st.button("Generate explanation"):
+        with st.spinner(f"Calling {s['model']} ..."):
+            st.session_state[key] = generator.generate(package, source="app")
+    record = st.session_state.get(key)
+    if record is None:
+        return
+    if record.get("error"):
+        st.error(record["error"])
+        return
+    out = record["output"]
+    result = check(out, package, generator.statements)
+    st.write(f"**{out['summary']}**")
+    for i, c in enumerate(out["claims"], start=1):
+        cites = ", ".join([f"`{k}`" for k in c["case_fields"]] + c["evidence_ids"])
+        st.markdown(f"{i}. {c['text']}  \n<small>{c['kind']} · {cites}</small>",
+                    unsafe_allow_html=True)
+    st.write(f"*Uncertainty:* {out['uncertainty']}")
+    st.write(f"*Recommendation:* {out['recommendation']}")
+    if result["passed"]:
+        st.success("Deterministic checks passed")
+    else:
+        st.error("Deterministic checks failed: " + json.dumps(result["errors"]))
+    if result["warnings"]:
+        st.warning("Warnings for review: " + json.dumps(result["warnings"]))
+    t = record["tokens"]
+    st.caption(
+        f"Returned model {record.get('model_returned')} · tokens in {t['input']}, "
+        f"out {t['output']}, thinking {t['thinking']} · {record['latency_s']} s · "
+        "logged to experiments/agent/generator_log.jsonl"
+    )
 
 
 st.title("Skin lesion agent: case inspector")
 st.caption(
-    "Research prototype, not for clinical use. The explanation generator and "
-    "verifier will be added here once built."
+    "Research prototype, not for clinical use. The explanation is checked "
+    "deterministically; the independent verifier is not built yet."
 )
 
 with st.sidebar:
