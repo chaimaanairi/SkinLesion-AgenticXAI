@@ -1,0 +1,405 @@
+# Curated evidence base for the explanation agent (Stage 4).
+#
+# STATUS: DRAFT 0.2 - all seven diagnoses.
+# Not frozen. Every statement must be checked against its source and reviewed
+# (supervisor or dermatologist) before freezing. After freezing, no statement is
+# changed on the basis of agent results.
+#
+# Rules for the agent and the verifier:
+# - These are general literature facts. None of them says anything about a
+#   specific image. Statements about the case come only from the model outputs
+#   (probabilities, votes, Grad-CAM, similar cases) in the case package.
+# - The agent may cite only IDs listed here; a citation must support the claim
+#   it is attached to.
+# - type: definition | criterion | differential | dataset | limitation
+#   Referral rules are NOT literature facts: they are system policy, recorded in
+#   docs/decisions.md and passed to the agent separately.
+
+version: "0.2-draft"
+frozen: false
+
+sources:
+  TSCHANDL2018:
+    citation: >-
+      Tschandl P, Rosendahl C, Kittler H. The HAM10000 dataset, a large collection
+      of multi-source dermatoscopic images of common pigmented skin lesions.
+      Sci Data. 2018;5:180161.
+    url: https://doi.org/10.1038/sdata.2018.161
+  ARGENZIANO1998:
+    citation: >-
+      Argenziano G, Fabbrocini G, Carli P, De Giorgi V, Sammarco E, Delfino M.
+      Epiluminescence microscopy for the diagnosis of doubtful melanocytic skin
+      lesions. Comparison of the ABCD rule of dermatoscopy and a new 7-point
+      checklist based on pattern analysis. Arch Dermatol. 1998;134(12):1563-1570.
+    url: https://pubmed.ncbi.nlm.nih.gov/9875194/
+  ARGENZIANO2003:
+    citation: >-
+      Argenziano G, Soyer HP, Chimenti S, et al. Dermoscopy of pigmented skin
+      lesions: results of a consensus meeting via the Internet. J Am Acad Dermatol.
+      2003;48(5):679-693.
+    url: https://pubmed.ncbi.nlm.nih.gov/12734496/
+  MARGHOOB2013:
+    citation: >-
+      Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the family physician.
+      Am Fam Physician. 2013;88(7):441-450 (with online appendix).
+    url: https://www.aafp.org/pubs/afp/issues/2013/1001/p441.html
+  ZALAUDEK2009:
+    citation: >-
+      Zalaudek I, Docimo G, Argenziano G. Using dermoscopic criteria and
+      patient-related factors for the management of pigmented melanocytic nevi.
+      Arch Dermatol. 2009;145(7):816-826.
+    url: https://pubmed.ncbi.nlm.nih.gov/19620566/
+  CARRERA2017:
+    citation: >-
+      Carrera C, Segura S, Aguilera P, et al. Dermoscopic clues for diagnosing
+      melanomas that resemble seborrheic keratosis. JAMA Dermatol.
+      2017;153(6):544-551.
+    url: https://pubmed.ncbi.nlm.nih.gov/28355453/
+  LALLAS2012:
+    citation: >-
+      Lallas A, Apalla Z, Moscarella E, Zalaudek I, Tzellos T, Lefaki I, Cota C,
+      Argenziano G. Extensive regression in pigmented skin lesions: a dangerous
+      confounding feature. Dermatol Pract Concept. 2012;2(2):202a08.
+    url: https://doi.org/10.5826/dpc.0202a08
+  MENZIES2000:
+    citation: >-
+      Menzies SW, Westerhoff K, Rabinovitz H, Kopf AW, McCarthy WH, Katz B.
+      Surface microscopy of pigmented basal cell carcinoma. Arch Dermatol.
+      2000;136(8):1012-1016.
+    url: https://doi.org/10.1001/archderm.136.8.1012
+  ZABALLOS2008:
+    citation: >-
+      Zaballos P, Puig S, Llambrich A, Malvehy J. Dermoscopy of dermatofibromas:
+      a prospective morphological study of 412 cases. Arch Dermatol.
+      2008;144(1):75-83.
+    url: https://pubmed.ncbi.nlm.nih.gov/18209171/
+  AYHAN2015:
+    citation: >-
+      Ayhan E, Ucmak D, Akkurt ZM. Vascular structures in dermoscopy.
+      An Bras Dermatol. 2015;90(4):545-553.
+    url: https://doi.org/10.1590/abd1806-4841.20153452
+
+statements:
+  # ------------------------------------------------------------------ general
+  - id: GEN-01
+    diagnosis: all
+    type: dataset
+    text: >-
+      In HAM10000, more than half of the lesions (53.3%) were confirmed by
+      histopathology; the others were confirmed by follow-up (nevi only), expert
+      consensus or reflectance confocal microscopy.
+    source: TSCHANDL2018
+  - id: GEN-02
+    diagnosis: all
+    type: criterion
+    text: >-
+      Dermoscopic diagnosis is often described as a two-step approach: first
+      melanocytic versus non-melanocytic lesion, then melanoma versus benign
+      melanocytic lesion, using methods such as pattern analysis, the ABCD rule,
+      the Menzies method or the 7-point checklist.
+    source: ARGENZIANO2003
+  - id: GEN-03
+    diagnosis: all
+    type: limitation
+    text: >-
+      Even among experienced dermoscopists, agreement on most individual
+      dermoscopic criteria was poor, although agreement on the overall diagnostic
+      methods was fair to good.
+    source: ARGENZIANO2003
+
+  # ----------------------------------------------------------------- melanoma
+  - id: MEL-01
+    diagnosis: mel
+    type: definition
+    text: >-
+      Melanoma is a malignant neoplasm derived from melanocytes; its
+      dermatoscopic appearance is usually, but not always, chaotic.
+    source: TSCHANDL2018
+  - id: MEL-02
+    diagnosis: mel
+    type: criterion
+    text: >-
+      The 7-point checklist has three major criteria worth 2 points each:
+      atypical pigment network, blue-white veil and atypical vascular pattern.
+    source: ARGENZIANO1998
+  - id: MEL-03
+    diagnosis: mel
+    type: criterion
+    text: >-
+      The 7-point checklist has four minor criteria worth 1 point each: irregular
+      streaks, irregular dots and globules, irregular blotches and regression
+      structures.
+    source: ARGENZIANO1998
+  - id: MEL-04
+    diagnosis: mel
+    type: criterion
+    text: >-
+      In the original 7-point checklist study, a total score of 3 or more
+      identified melanoma with about 95% sensitivity and 75% specificity.
+    source: ARGENZIANO1998
+  - id: MEL-05
+    diagnosis: mel
+    type: criterion
+    text: >-
+      The blue-white veil is confluent blue pigmentation with an overlying white,
+      ground-glass haze.
+    source: MARGHOOB2013
+  - id: MEL-06
+    diagnosis: mel
+    type: criterion
+    text: >-
+      Polymorphous vessels, most commonly dotted together with serpentine
+      vessels, are associated with melanoma.
+    source: MARGHOOB2013
+  - id: MEL-07
+    diagnosis: mel
+    type: criterion
+    text: >-
+      In melanocytic lesions, more colours and more different structures
+      increase the suspicion of melanoma.
+    source: ZALAUDEK2009
+  - id: MEL-08
+    diagnosis: mel
+    type: differential
+    text: >-
+      Melanomas can clinically resemble seborrheic keratosis. In a study of 134
+      such melanomas, dermoscopy recognised 82% as melanoma, while 18% still
+      looked like seborrheic keratosis.
+    source: CARRERA2017
+  - id: MEL-09
+    diagnosis: mel
+    type: differential
+    text: >-
+      Among melanomas resembling seborrheic keratosis, the blue-black sign,
+      pigment network, blue-white veil and pseudopods or streaks were the main
+      dermoscopic clues to the correct diagnosis.
+    source: CARRERA2017
+  - id: MEL-10
+    diagnosis: mel
+    type: differential
+    text: >-
+      Hyperkeratosis and fissures and ridges were associated with misclassifying
+      a melanoma as seborrheic keratosis.
+    source: CARRERA2017
+  - id: MEL-11
+    diagnosis: mel
+    type: limitation
+    text: >-
+      Spontaneous regression occurs in an estimated 10-35% of primary cutaneous
+      melanomas and appears as white scar-like areas and grey-blue granules;
+      similar features also occur in regressing nevi and in lichen planus-like
+      keratosis.
+    source: LALLAS2012
+
+  # -------------------------------------------------------------------- nevus
+  - id: NV-01
+    diagnosis: nv
+    type: definition
+    text: >-
+      Melanocytic nevi are benign neoplasms of melanocytes with many variants;
+      unlike melanomas, they are usually symmetric in the distribution of colour
+      and structure.
+    source: TSCHANDL2018
+  - id: NV-02
+    diagnosis: nv
+    type: criterion
+    text: >-
+      Common dermoscopic patterns of melanocytic nevi are globular, reticular,
+      starburst and homogeneous blue; a uniform, regularly distributed pattern
+      supports a nevus.
+    source: ZALAUDEK2009
+  - id: NV-03
+    diagnosis: nv
+    type: criterion
+    text: >-
+      Pigmented nevi generally show only one or two of the colours black, brown,
+      grey and blue.
+    source: ZALAUDEK2009
+  - id: NV-04
+    diagnosis: nv
+    type: criterion
+    text: >-
+      The pigment network is a grid of pigmented lines and hypopigmented holes;
+      the lines correspond to the rete ridges.
+    source: MARGHOOB2013
+  - id: NV-05
+    diagnosis: nv
+    type: criterion
+    text: >-
+      Comma-shaped vessels are associated with dermal and congenital nevi.
+    source: MARGHOOB2013
+  - id: NV-06
+    diagnosis: nv
+    type: differential
+    text: >-
+      A nevus that differs from the patient's predominant nevus pattern (the
+      "ugly duckling" sign) deserves attention even without clear melanoma
+      criteria.
+    source: ZALAUDEK2009
+  - id: NV-07
+    diagnosis: nv
+    type: differential
+    text: >-
+      An evolving nevus with a peripheral rim of globules is unusual after the
+      age of 60 and should raise suspicion.
+    source: ZALAUDEK2009
+  - id: NV-08
+    diagnosis: nv
+    type: differential
+    text: >-
+      On acral skin, a parallel furrow pattern suggests a nevus, while a
+      parallel ridge pattern suggests melanoma.
+    source: ZALAUDEK2009
+  - id: NV-09
+    diagnosis: nv
+    type: dataset
+    text: >-
+      In HAM10000, follow-up was accepted as ground truth only for nevi that
+      showed no change over three follow-up visits or 1.5 years.
+    source: TSCHANDL2018
+
+  # ---------------------------------------------------------- benign keratosis
+  - id: BKL-01
+    diagnosis: bkl
+    type: definition
+    text: >-
+      In HAM10000, "benign keratosis" is a generic class that includes
+      seborrheic keratoses, solar lentigines and lichen planus-like keratoses;
+      the latter correspond to a seborrheic keratosis or solar lentigo with
+      inflammation and regression.
+    source: TSCHANDL2018
+  - id: BKL-02
+    diagnosis: bkl
+    type: criterion
+    text: >-
+      Dermoscopic structures of seborrheic keratosis include milia-like cysts,
+      comedo-like openings, fingerprint-like structures, and gyri and sulci.
+    source: MARGHOOB2013
+  - id: BKL-03
+    diagnosis: bkl
+    type: criterion
+    text: >-
+      Hairpin vessels surrounded by a white halo are common in keratinocytic
+      tumours such as seborrheic keratosis.
+    source: MARGHOOB2013
+  - id: BKL-04
+    diagnosis: bkl
+    type: differential
+    text: >-
+      Lichen planus-like keratosis in late regression shows a diffuse grey-blue
+      granular pattern that resembles regressed melanocytic lesions; with
+      extensive regression and no other clues, dermoscopic interpretation can be
+      problematic.
+    source: LALLAS2012
+  - id: BKL-05
+    diagnosis: bkl
+    type: differential
+    text: >-
+      Features typical of seborrheic keratosis, such as hyperkeratosis and
+      fissures and ridges, can also occur in melanoma and have led to melanoma
+      being misclassified as seborrheic keratosis.
+    source: CARRERA2017
+
+  # ------------------------------------- actinic keratosis / Bowen's disease
+  - id: AKIEC-01
+    diagnosis: akiec
+    type: definition
+    text: >-
+      In HAM10000, this class contains actinic (solar) keratoses and
+      intraepithelial carcinoma (Bowen's disease), common non-invasive lesions
+      that commonly show surface scaling and are commonly devoid of pigment.
+    source: TSCHANDL2018
+  - id: AKIEC-02
+    diagnosis: akiec
+    type: criterion
+    text: >-
+      Non-pigmented actinic keratosis can show a "strawberry pattern": a
+      red-pink pseudo-network of erythema around keratin-filled follicular
+      openings, reported in over 90% of non-pigmented actinic keratoses.
+    source: AYHAN2015
+  - id: AKIEC-03
+    diagnosis: akiec
+    type: criterion
+    text: >-
+      In Bowen's disease, glomerular vessels occur together with dotted vessels
+      in small, dense clusters; glomerular vessels were reported in 100% of
+      non-pigmented and 80% of pigmented cases.
+    source: AYHAN2015
+
+  # ---------------------------------------------------- basal cell carcinoma
+  - id: BCC-01
+    diagnosis: bcc
+    type: definition
+    text: >-
+      Basal cell carcinoma is a common epithelial skin cancer that rarely
+      metastasises but grows destructively if untreated.
+    source: TSCHANDL2018
+  - id: BCC-02
+    diagnosis: bcc
+    type: criterion
+    text: >-
+      In the Menzies model, a pigmented lesion is diagnosed as basal cell
+      carcinoma if it has no pigment network and at least one of six features:
+      large blue-grey ovoid nests, multiple blue-grey globules, leaf-like areas,
+      spoke-wheel areas, ulceration or arborising telangiectasia.
+    source: MENZIES2000
+  - id: BCC-03
+    diagnosis: bcc
+    type: criterion
+    text: >-
+      On an independent test set, the Menzies model detected pigmented basal
+      cell carcinoma with 97% sensitivity, and 93% specificity against invasive
+      melanoma and 92% against benign pigmented lesions.
+    source: MENZIES2000
+  - id: BCC-04
+    diagnosis: bcc
+    type: criterion
+    text: >-
+      Arborising vessels are large-diameter vessels that branch into fine
+      capillaries; they are a characteristic structure of basal cell carcinoma.
+    source: MARGHOOB2013
+
+  # ---------------------------------------------------------- dermatofibroma
+  - id: DF-01
+    diagnosis: df
+    type: definition
+    text: >-
+      Dermatofibroma is a benign skin lesion, regarded either as a benign
+      proliferation or as an inflammatory reaction to minimal trauma; it
+      typically shows reticular lines at the periphery and a central white patch
+      denoting fibrosis.
+    source: TSCHANDL2018
+  - id: DF-02
+    diagnosis: df
+    type: differential
+    text: >-
+      In a prospective study of 412 dermatofibromas, the classic pattern of a
+      central white patch with a peripheral pigment network occurred in 34.7%
+      of cases; the other 65.3% showed different patterns, including some that
+      simulate melanoma.
+    source: ZABALLOS2008
+  - id: DF-03
+    diagnosis: df
+    type: criterion
+    text: >-
+      In the same study, a pigment network was present in 71.8% of
+      dermatofibromas (atypical in 3%) and a white scar-like patch in 57.0%.
+    source: ZABALLOS2008
+
+  # -------------------------------------------------------- vascular lesions
+  - id: VASC-01
+    diagnosis: vasc
+    type: definition
+    text: >-
+      In HAM10000, vascular lesions range from cherry angiomas to angiokeratomas
+      and pyogenic granulomas, and include haemorrhage; angiomas are red or
+      purple with solid, well-circumscribed structures (red clods or lacunae).
+    source: TSCHANDL2018
+  - id: VASC-02
+    diagnosis: vasc
+    type: criterion
+    text: >-
+      Lacunae are red (haemangioma), maroon (haemangioma and angiokeratoma) or
+      black (angiokeratoma) lagoons, often separated by septa; they correspond to
+      dilated vascular spaces.
+    source: MARGHOOB2013
