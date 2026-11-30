@@ -34,6 +34,7 @@ from src.explainability.gradcam_oof import (
 AGENT_CONFIG = config.ROOT / "configs" / "frozen_agent.json"
 EVIDENCE = config.ROOT / "evidence" / "evidence_base.yaml"
 GALLERY_DIR = config.ROOT / "experiments" / "retrieval" / "oof"
+FINAL_GALLERY = config.ROOT / "experiments" / "retrieval" / "final" / "gallery_final.npz"
 TOP_K = 5
 IDX = {c: i for i, c in enumerate(CLASSES)}
 NAMES = {
@@ -109,17 +110,24 @@ class CaseBuilder:
     """Builds case packages with the out-of-fold models of one fold, or the
     final models when fold is None."""
 
-    def __init__(self, fold: int | None = None, device: str = "cpu"):
+    def __init__(self, fold: int | None = None, device: str = "cpu",
+                 load_gallery: bool = True):
         frozen = json.loads(FROZEN_ENSEMBLE.read_text())["ensemble"]
         self.cfg = json.loads(AGENT_CONFIG.read_text())
         self.evidence = yaml.safe_load(EVIDENCE.read_text())
         self.mel_threshold = self.cfg["decision"]["mel_threshold"]
         self.fold = fold
+        members = list(frozen["members"])
         if fold is None:
             self.explainer = EnsembleExplainer(device)
             self.gallery = None
+            if load_gallery and FINAL_GALLERY.exists():
+                # development images embedded with the final models
+                data = np.load(FINAL_GALLERY)
+                self.gallery_ids = [str(i) for i in data["image_ids"]]
+                self.gallery = {m: data[m].astype(np.float32) for m in members}
+                self.labels = oof_tables(members)[members[0]]["true"]
         else:
-            members = list(frozen["members"])
             weights = np.asarray(frozen["weights"], dtype=np.float64)
             tables = oof_tables(members)
             member_t, ens_t = fold_parameters(members, tables, weights)
