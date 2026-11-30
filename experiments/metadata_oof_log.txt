@@ -1,0 +1,58 @@
+Metadata: data/raw/HAM10000_metadata.csv
+Development images: 8011 | age missing 43
+Sex: {'male': 4356, 'female': 3607, 'unknown': 48}
+Sites: 15 categories
+Ensemble OOF rebuilt vs oof_gradcam.csv confidence: max diff 4.3e-06
+{
+  "metadata_source": "data/raw/HAM10000_metadata.csv",
+  "features": "age (+ missing indicator), sex, localization; dx_type excluded",
+  "n_images": 8011,
+  "ensemble_reconstruction_max_diff": 4.318897426247581e-06,
+  "metadata_alone": {
+    "balanced_accuracy": 0.19579496877842356,
+    "macro_f1": 0.18759832519983125,
+    "melanoma_recall": 0.0707070707070707,
+    "melanoma_auroc": 0.7185092970907578
+  },
+  "ensemble_alone": {
+    "balanced_accuracy": 0.8125608181712033,
+    "macro_f1": 0.816489511248618,
+    "melanoma_recall": 0.6610549943883277,
+    "melanoma_auroc": 0.9539606426310545
+  },
+  "ensemble_plus_metadata_stacked": {
+    "balanced_accuracy": 0.7951083579716781,
+    "macro_f1": 0.8044471382371032,
+    "melanoma_recall": 0.6442199775533108,
+    "melanoma_auroc": 0.9528851246547876
+  },
+  "missed_melanoma": {
+    "ensemble_negatives": 7191,
+    "melanomas_among_them": 302,
+    "auroc_ensemble_mel_prob_cv": 0.9033169300516516,
+    "auroc_plus_metadata_cv": 0.9085710110849525,
+    "auroc_metadata_alone": 0.6563734391808037
+  },
+  "error_detection_auroc": {
+    "low_metadata_support_alone": 0.744438176400999,
+    "confidence_plus_votes_cv": 0.8737994871158237,
+    "plus_metadata_support_cv": 0.8755017477495899
+  },
+  "shared_errors": {
+    "n": 291,
+    "n_unanimous_correct": 5440,
+    "metadata_support_shared_errors": 0.3436399552471029,
+    "metadata_support_unanimous_correct": 0.6665047864070284,
+    "metadata_top_class_true_on_shared_errors": 74,
+    "stacked_right_on_shared_errors": 4,
+    "by_true_class": {
+      "mel": 89,
+      "bkl": 81,
+      "nv": 66,
+      "akiec": 26,
+      "df": 17,
+      "bcc": 10,
+      "vasc": 2
+    }
+  }
+}
