@@ -170,7 +170,7 @@ if mode.startswith("Development"):
         show(image, package, maps, builder, true_label=table.loc[image_id, "true"])
 else:
     st.warning(
-        "Uploaded images use the final models. Do not upload HAM10000 or ISIC 2018 "
+        "The models were trained on dermoscopic images only: predictions on ordinary clinical or phone photos are not reliable. Uploaded images use the final models. Do not upload HAM10000 or ISIC 2018 "
         "test images; development images belong in the other mode."
     )
     upload = st.file_uploader("Dermoscopic image", type=["jpg", "jpeg", "png"])
