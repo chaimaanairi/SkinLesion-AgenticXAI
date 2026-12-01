@@ -1,0 +1,44 @@
+{
+  "source": "data/splits/split_manifest.csv, split == test",
+  "rule": "one image per lesion (seeded), fixed lesions per diagnosis",
+  "seed": 2026,
+  "allocation": {
+    "mel": {
+      "target": 50,
+      "selected": 50,
+      "available_lesions": 122
+    },
+    "nv": {
+      "target": 50,
+      "selected": 50,
+      "available_lesions": 1081
+    },
+    "bkl": {
+      "target": 30,
+      "selected": 30,
+      "available_lesions": 146
+    },
+    "bcc": {
+      "target": 25,
+      "selected": 25,
+      "available_lesions": 65
+    },
+    "akiec": {
+      "target": 20,
+      "selected": 20,
+      "available_lesions": 46
+    },
+    "vasc": {
+      "target": 13,
+      "selected": 13,
+      "available_lesions": 20
+    },
+    "df": {
+      "target": 12,
+      "selected": 12,
+      "available_lesions": 15
+    }
+  },
+  "n_cases": 200,
+  "case_ids_sha256": "03ec6a7b0a08b01053cf85a10987e3cd8c332c79297a91e90e1e4c809ee20dd3"
+}
