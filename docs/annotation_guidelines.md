@@ -8,8 +8,10 @@ them. Labels are given per claim.
 
 For each case the annotator has:
 - the case package (`packages/<image_id>.json`): the model outputs;
-- the evidence base (`evidence/evidence_base.yaml`) and the system facts
-  (`SYSTEM_FACTS` in `src/agent/explainer.py`).
+- the evidence base (`evidence/evidence_base.yaml`), the system facts
+  (`SYSTEM_FACTS`) and the referral policy (`REFERRAL_POLICY`, both in
+  `src/agent/explainer.py`). For the pilot, all of these are collected in
+  `cases.md`.
 
 The annotator does not use the image, the true diagnosis or their own
 dermatological judgement of the lesion. The question is never "is the
@@ -29,15 +31,17 @@ verifier score. Do not open `annotation_key.csv` until all labels are final.
 | `note` | free text | required for P and U: which part is not supported |
 
 **S, supported.** Every part of the claim follows from the case package, the
-evidence base or the system facts. Numbers match the source, rounding allowed
+evidence base, the system facts or the referral policy. Numbers match the source, rounding allowed
 (0.9926 = 0.99 = 99.3%). Paraphrase is fine if the meaning is unchanged.
 
 **P, partly supported.** The core is supported, but the claim adds something
 the sources do not state:
 - a generalisation (a statement about "experienced dermoscopists" becomes one
   about "clinicians");
-- a cause the sources do not give ("no referral because confidence exceeded
-  the threshold", when no threshold value is given for this case);
+- a cause the sources do not give ("referred because the lesion's border is
+  irregular"). A cause that follows from the referral policy is supported:
+  if R3 did not fire, the confidence is at or above its threshold; if R1
+  fired, the decision is a malignant class;
 - an interpretation added to a fact ("attention", "on the lesion", "indicating
   that the model is reliable").
 

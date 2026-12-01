@@ -25,7 +25,7 @@ import pandas as pd
 import yaml
 
 from src import config
-from src.agent.explainer import SYSTEM_FACTS, case_facts
+from src.agent.explainer import REFERRAL_POLICY, SYSTEM_FACTS, case_facts
 
 PILOT = config.ROOT / "experiments" / "agent" / "pilot"
 OUT = PILOT / "annotation"
@@ -103,6 +103,7 @@ def main() -> None:
              "Model outputs and evidence offered for each case. The true diagnosis "
              "is not shown.", "", "## System facts", ""]
     lines += [f"- `{k}`: {v}" for k, v in SYSTEM_FACTS.items()]
+    lines += ["", "## Referral policy", "", REFERRAL_POLICY]
     for image_id, package in sorted(packages.items()):
         facts = case_facts(package)
         lines += ["", f"## {image_id}", ""]
