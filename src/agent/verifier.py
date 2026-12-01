@@ -24,6 +24,14 @@ from src.agent.case_package import NAMES
 from src.agent.explainer import case_facts
 
 NLI_MODEL = "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
+# v1: rendered facts, framing removal. v2 (pilot v3 review): "all N" phrasing for
+# full counts, a range sentence for cited similarities, and clause splitting
+# for compound claims that fail as a whole.
+VERIFIER_VERSION = "nli_v2"
+CLAUSE = re.compile(
+    r";\s+|,\s+(?:and|while|whereas|although|though|but)\s+|\s+(?:whereas|while)\s+",
+    re.IGNORECASE,
+)
 THRESHOLD = 0.5  # provisional; fixed on development annotations in Stage 5
 
 
@@ -66,13 +74,18 @@ def render(key: str, value, facts: dict) -> str:
     if parts[0] == "system":
         return value
     if parts[0] == "votes" and parts[1] == "count":
-        return (f"{value} of the {facts['members_total']} ensemble members vote for "
-                f"{name(parts[2])}.")
+        total = facts["members_total"]
+        if value == total:
+            return (f"All {total} ensemble members ({value} of {total}) vote for "
+                    f"{name(parts[2])}.")
+        return f"{value} of the {total} ensemble members vote for {name(parts[2])}."
     if parts[0] == "votes":
         return f"Ensemble member {parts[1]} votes for {name(value)}."
     if key == "votes_for_decision":
-        return (f"{value} of the {facts['members_total']} ensemble members vote for "
-                f"the decision, {facts['decision.name']}.")
+        total = facts["members_total"]
+        lead = f"All {total} ensemble members ({value} of {total})" if value == total \
+            else f"{value} of the {total} ensemble members"
+        return f"{lead} vote for the decision, {facts['decision.name']}."
     if key == "members_total":
         return f"The ensemble has {value} members."
     if key == "referral.refer":
@@ -95,6 +108,9 @@ def render(key: str, value, facts: dict) -> str:
                 else "No similar cases are available for this image.")
     if parts[0] == "similar" and parts[1] == "count":
         n = sum(1 for k in facts if k.endswith(".diagnosis") and k.startswith("similar."))
+        if value == n:
+            return (f"All {n} of the {n} most similar development cases are "
+                    f"{name(parts[2])}.")
         return f"{value} of the {n} most similar development cases are {name(parts[2])}."
     if parts[0] == "similar" and parts[-1] == "diagnosis":
         return f"Similar case {parts[1]} has a confirmed diagnosis of {name(value)}."
@@ -105,6 +121,11 @@ def render(key: str, value, facts: dict) -> str:
 
 def premise(claim: dict, facts: dict, statements: dict) -> str:
     sentences = [render(k, facts[k], facts) for k in claim["case_fields"] if k in facts]
+    sims = [facts[k] for k in claim["case_fields"]
+            if k.startswith("similar.") and k.endswith(".similarity") and k in facts]
+    if len(sims) >= 2:
+        sentences.append(f"The similarities of these similar cases range from "
+                         f"{min(sims)} to {max(sims)}.")
     sentences += [statements[i]["text"].strip() for i in claim["evidence_ids"]
                   if i in statements]
     return " ".join(dict.fromkeys(sentences))  # drop repeated sentences
@@ -150,15 +171,37 @@ class Verifier:
         results = self.scores([texts[i] for i in scored],
                               [normalise(claims[i]["text"]) for i in scored])
         by_index = dict(zip(scored, results, strict=True))
+        # A compound claim that fails as a whole is accepted only if every
+        # clause is entailed by the same cited support.
+        parts = {}
+        for i in scored:
+            if by_index[i]["entailment"] >= self.threshold:
+                continue
+            clauses = [c.strip(" ,.") for c in CLAUSE.split(normalise(claims[i]["text"]))]
+            clauses = [c[:1].upper() + c[1:] + "." for c in clauses if len(c.split()) >= 3]
+            if len(clauses) >= 2:
+                parts[i] = clauses
+        flat = [(i, c) for i, cl in parts.items() for c in cl]
+        if flat:
+            clause_scores = self.scores([texts[i] for i, _ in flat], [c for _, c in flat])
+            for (i, _), s in zip(flat, clause_scores, strict=True):
+                parts.setdefault(("min", i), 1.0)
+                parts[("min", i)] = min(parts[("min", i)], s["entailment"])
         rows = []
         for i, c in enumerate(claims):
-            s = by_index.get(i, {"entailment": 0.0, "contradiction": None})
+            s = dict(by_index.get(i, {"entailment": 0.0, "contradiction": None}))
+            clause_min = parts.get(("min", i))
+            if clause_min is not None and clause_min > s["entailment"]:
+                s["entailment_whole"] = s["entailment"]
+                s["entailment"] = round(clause_min, 4)
             rows.append({
                 "claim": i + 1,
                 "kind": c["kind"],
                 "text": c["text"],
                 "premise": texts[i],
                 **s,
+                "split": clause_min is not None,
                 "supported": s["entailment"] >= self.threshold,
+                "verifier_version": VERIFIER_VERSION,
             })
         return rows
