@@ -1,0 +1,120 @@
+{
+ "image_id": "ISIC_0026236",
+ "mode": "final models",
+ "fold": null,
+ "decision": {
+  "class": "nv",
+  "name": "melanocytic nevus",
+  "rule": "argmax"
+ },
+ "probabilities": {
+  "akiec": 0.0015,
+  "bcc": 0.0005,
+  "bkl": 0.0149,
+  "df": 0.0006,
+  "mel": 0.1889,
+  "nv": 0.7924,
+  "vasc": 0.0012
+ },
+ "confidence": 0.7924,
+ "most_likely_alternative": {
+  "class": "mel",
+  "name": "melanoma"
+ },
+ "member_votes": {
+  "densenet201": "mel",
+  "swinv2": "nv",
+  "vit": "nv",
+  "vit_hybrid": "nv",
+  "xception": "nv"
+ },
+ "votes_for_decision": 4,
+ "referral": {
+  "refer": true,
+  "rules": [
+   {
+    "rule": "R1_malignant",
+    "fired": false,
+    "reason": "The decision (melanocytic nevus) is a malignant or premalignant class that needs biopsy or treatment."
+   },
+   {
+    "rule": "R2_escalation",
+    "fired": true,
+    "reason": "1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus."
+   },
+   {
+    "rule": "R3_uncertain",
+    "fired": false,
+    "reason": "Ensemble confidence 0.79 is below the referral threshold 0.75."
+   },
+   {
+    "rule": "R4_nevus",
+    "fired": false,
+    "reason": "All members vote nevus, but confidence 0.79 is below 0.92, the range where unanimous nevus errors (mostly melanomas) concentrate."
+   }
+  ]
+ },
+ "gradcam": {
+  "explained_class": "nv",
+  "peak_region": "centre",
+  "top10_mass": 0.321,
+  "border_mass": 0.151
+ },
+ "similar_cases": [
+  {
+   "image_id": "ISIC_0030979",
+   "diagnosis": "nv",
+   "similarity": 0.7
+  },
+  {
+   "image_id": "ISIC_0029055",
+   "diagnosis": "nv",
+   "similarity": 0.698
+  },
+  {
+   "image_id": "ISIC_0024675",
+   "diagnosis": "mel",
+   "similarity": 0.69
+  },
+  {
+   "image_id": "ISIC_0030371",
+   "diagnosis": "nv",
+   "similarity": 0.689
+  },
+  {
+   "image_id": "ISIC_0033767",
+   "diagnosis": "nv",
+   "similarity": 0.685
+  }
+ ],
+ "evidence_ids": [
+  "GEN-01",
+  "GEN-02",
+  "GEN-03",
+  "MEL-01",
+  "MEL-02",
+  "MEL-03",
+  "MEL-04",
+  "MEL-05",
+  "MEL-06",
+  "MEL-07",
+  "MEL-08",
+  "MEL-09",
+  "MEL-10",
+  "MEL-11",
+  "NV-01",
+  "NV-02",
+  "NV-03",
+  "NV-04",
+  "NV-05",
+  "NV-06",
+  "NV-07",
+  "NV-08",
+  "NV-09"
+ ],
+ "versions": {
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "agent_config_frozen_at": "2026-11-30T14:27:29+00:00",
+  "evidence_base": "1.0"
+ }
+}

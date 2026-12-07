@@ -1,0 +1,111 @@
+{
+ "image_id": "ISIC_0031950",
+ "mode": "final models",
+ "fold": null,
+ "decision": {
+  "class": "vasc",
+  "name": "vascular lesion",
+  "rule": "argmax"
+ },
+ "probabilities": {
+  "akiec": 0.0002,
+  "bcc": 0.007,
+  "bkl": 0.0003,
+  "df": 0.0029,
+  "mel": 0.0006,
+  "nv": 0.0895,
+  "vasc": 0.8996
+ },
+ "confidence": 0.8996,
+ "most_likely_alternative": {
+  "class": "nv",
+  "name": "melanocytic nevus"
+ },
+ "member_votes": {
+  "densenet201": "vasc",
+  "swinv2": "vasc",
+  "vit": "vasc",
+  "vit_hybrid": "vasc",
+  "xception": "vasc"
+ },
+ "votes_for_decision": 5,
+ "referral": {
+  "refer": false,
+  "rules": [
+   {
+    "rule": "R1_malignant",
+    "fired": false,
+    "reason": "The decision (vascular lesion) is a malignant or premalignant class that needs biopsy or treatment."
+   },
+   {
+    "rule": "R2_escalation",
+    "fired": false,
+    "reason": "0 of 5 ensemble members vote melanoma, although the decision is vascular lesion."
+   },
+   {
+    "rule": "R3_uncertain",
+    "fired": false,
+    "reason": "Ensemble confidence 0.90 is below the referral threshold 0.75."
+   },
+   {
+    "rule": "R4_nevus",
+    "fired": false,
+    "reason": "All members vote nevus, but confidence 0.90 is below 0.92, the range where unanimous nevus errors (mostly melanomas) concentrate."
+   }
+  ]
+ },
+ "gradcam": {
+  "explained_class": "vasc",
+  "peak_region": "centre",
+  "top10_mass": 0.401,
+  "border_mass": 0.098
+ },
+ "similar_cases": [
+  {
+   "image_id": "ISIC_0030770",
+   "diagnosis": "vasc",
+   "similarity": 0.666
+  },
+  {
+   "image_id": "ISIC_0033591",
+   "diagnosis": "vasc",
+   "similarity": 0.661
+  },
+  {
+   "image_id": "ISIC_0027385",
+   "diagnosis": "vasc",
+   "similarity": 0.648
+  },
+  {
+   "image_id": "ISIC_0032538",
+   "diagnosis": "vasc",
+   "similarity": 0.647
+  },
+  {
+   "image_id": "ISIC_0032240",
+   "diagnosis": "vasc",
+   "similarity": 0.636
+  }
+ ],
+ "evidence_ids": [
+  "GEN-01",
+  "GEN-02",
+  "GEN-03",
+  "NV-01",
+  "NV-02",
+  "NV-03",
+  "NV-04",
+  "NV-05",
+  "NV-06",
+  "NV-07",
+  "NV-08",
+  "NV-09",
+  "VASC-01",
+  "VASC-02"
+ ],
+ "versions": {
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "agent_config_frozen_at": "2026-11-30T14:27:29+00:00",
+  "evidence_base": "1.0"
+ }
+}

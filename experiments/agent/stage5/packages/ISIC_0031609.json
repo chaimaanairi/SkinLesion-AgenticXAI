@@ -1,0 +1,112 @@
+{
+ "image_id": "ISIC_0031609",
+ "mode": "final models",
+ "fold": null,
+ "decision": {
+  "class": "nv",
+  "name": "melanocytic nevus",
+  "rule": "argmax"
+ },
+ "probabilities": {
+  "akiec": 0.2803,
+  "bcc": 0.002,
+  "bkl": 0.1817,
+  "df": 0.0013,
+  "mel": 0.071,
+  "nv": 0.4631,
+  "vasc": 0.0007
+ },
+ "confidence": 0.4631,
+ "most_likely_alternative": {
+  "class": "akiec",
+  "name": "actinic keratosis / intraepithelial carcinoma"
+ },
+ "member_votes": {
+  "densenet201": "akiec",
+  "swinv2": "nv",
+  "vit": "nv",
+  "vit_hybrid": "bkl",
+  "xception": "nv"
+ },
+ "votes_for_decision": 3,
+ "referral": {
+  "refer": true,
+  "rules": [
+   {
+    "rule": "R1_malignant",
+    "fired": false,
+    "reason": "The decision (melanocytic nevus) is a malignant or premalignant class that needs biopsy or treatment."
+   },
+   {
+    "rule": "R2_escalation",
+    "fired": false,
+    "reason": "0 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus."
+   },
+   {
+    "rule": "R3_uncertain",
+    "fired": true,
+    "reason": "Ensemble confidence 0.46 is below the referral threshold 0.75."
+   },
+   {
+    "rule": "R4_nevus",
+    "fired": false,
+    "reason": "All members vote nevus, but confidence 0.46 is below 0.92, the range where unanimous nevus errors (mostly melanomas) concentrate."
+   }
+  ]
+ },
+ "gradcam": {
+  "explained_class": "nv",
+  "peak_region": "lower centre",
+  "top10_mass": 0.433,
+  "border_mass": 0.095
+ },
+ "similar_cases": [
+  {
+   "image_id": "ISIC_0027859",
+   "diagnosis": "bkl",
+   "similarity": 0.614
+  },
+  {
+   "image_id": "ISIC_0027829",
+   "diagnosis": "akiec",
+   "similarity": 0.614
+  },
+  {
+   "image_id": "ISIC_0027346",
+   "diagnosis": "nv",
+   "similarity": 0.609
+  },
+  {
+   "image_id": "ISIC_0024505",
+   "diagnosis": "bkl",
+   "similarity": 0.586
+  },
+  {
+   "image_id": "ISIC_0031131",
+   "diagnosis": "nv",
+   "similarity": 0.577
+  }
+ ],
+ "evidence_ids": [
+  "GEN-01",
+  "GEN-02",
+  "GEN-03",
+  "NV-01",
+  "NV-02",
+  "NV-03",
+  "NV-04",
+  "NV-05",
+  "NV-06",
+  "NV-07",
+  "NV-08",
+  "NV-09",
+  "AKIEC-01",
+  "AKIEC-02",
+  "AKIEC-03"
+ ],
+ "versions": {
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "agent_config_frozen_at": "2026-11-30T14:27:29+00:00",
+  "evidence_base": "1.0"
+ }
+}

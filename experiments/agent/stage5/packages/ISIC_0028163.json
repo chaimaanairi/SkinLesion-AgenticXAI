@@ -1,0 +1,106 @@
+{
+ "image_id": "ISIC_0028163",
+ "mode": "final models",
+ "fold": null,
+ "decision": {
+  "class": "vasc",
+  "name": "vascular lesion",
+  "rule": "argmax"
+ },
+ "probabilities": {
+  "akiec": 0.0001,
+  "bcc": 0.0027,
+  "bkl": 0.0001,
+  "df": 0.0007,
+  "mel": 0.0002,
+  "nv": 0.001,
+  "vasc": 0.9952
+ },
+ "confidence": 0.9952,
+ "most_likely_alternative": {
+  "class": "bcc",
+  "name": "basal cell carcinoma"
+ },
+ "member_votes": {
+  "densenet201": "vasc",
+  "swinv2": "vasc",
+  "vit": "vasc",
+  "vit_hybrid": "vasc",
+  "xception": "vasc"
+ },
+ "votes_for_decision": 5,
+ "referral": {
+  "refer": false,
+  "rules": [
+   {
+    "rule": "R1_malignant",
+    "fired": false,
+    "reason": "The decision (vascular lesion) is a malignant or premalignant class that needs biopsy or treatment."
+   },
+   {
+    "rule": "R2_escalation",
+    "fired": false,
+    "reason": "0 of 5 ensemble members vote melanoma, although the decision is vascular lesion."
+   },
+   {
+    "rule": "R3_uncertain",
+    "fired": false,
+    "reason": "Ensemble confidence 1.00 is below the referral threshold 0.75."
+   },
+   {
+    "rule": "R4_nevus",
+    "fired": false,
+    "reason": "All members vote nevus, but confidence 1.00 is below 0.92, the range where unanimous nevus errors (mostly melanomas) concentrate."
+   }
+  ]
+ },
+ "gradcam": {
+  "explained_class": "vasc",
+  "peak_region": "centre",
+  "top10_mass": 0.259,
+  "border_mass": 0.188
+ },
+ "similar_cases": [
+  {
+   "image_id": "ISIC_0026163",
+   "diagnosis": "vasc",
+   "similarity": 0.764
+  },
+  {
+   "image_id": "ISIC_0025873",
+   "diagnosis": "vasc",
+   "similarity": 0.742
+  },
+  {
+   "image_id": "ISIC_0025197",
+   "diagnosis": "vasc",
+   "similarity": 0.738
+  },
+  {
+   "image_id": "ISIC_0033158",
+   "diagnosis": "vasc",
+   "similarity": 0.725
+  },
+  {
+   "image_id": "ISIC_0030956",
+   "diagnosis": "vasc",
+   "similarity": 0.723
+  }
+ ],
+ "evidence_ids": [
+  "GEN-01",
+  "GEN-02",
+  "GEN-03",
+  "BCC-01",
+  "BCC-02",
+  "BCC-03",
+  "BCC-04",
+  "VASC-01",
+  "VASC-02"
+ ],
+ "versions": {
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "agent_config_frozen_at": "2026-11-30T14:27:29+00:00",
+  "evidence_base": "1.0"
+ }
+}

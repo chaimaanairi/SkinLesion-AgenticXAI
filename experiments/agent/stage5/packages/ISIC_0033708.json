@@ -1,0 +1,116 @@
+{
+ "image_id": "ISIC_0033708",
+ "mode": "final models",
+ "fold": null,
+ "decision": {
+  "class": "mel",
+  "name": "melanoma",
+  "rule": "melanoma threshold"
+ },
+ "probabilities": {
+  "akiec": 0.0802,
+  "bcc": 0.0104,
+  "bkl": 0.5713,
+  "df": 0.0015,
+  "mel": 0.3055,
+  "nv": 0.0303,
+  "vasc": 0.0009
+ },
+ "confidence": 0.5713,
+ "most_likely_alternative": {
+  "class": "bkl",
+  "name": "benign keratosis"
+ },
+ "member_votes": {
+  "densenet201": "akiec",
+  "swinv2": "bkl",
+  "vit": "mel",
+  "vit_hybrid": "bkl",
+  "xception": "bkl"
+ },
+ "votes_for_decision": 1,
+ "referral": {
+  "refer": true,
+  "rules": [
+   {
+    "rule": "R1_malignant",
+    "fired": true,
+    "reason": "The decision (melanoma) is a malignant or premalignant class that needs biopsy or treatment."
+   },
+   {
+    "rule": "R2_escalation",
+    "fired": false,
+    "reason": "1 of 5 ensemble members vote melanoma, although the decision is melanoma."
+   },
+   {
+    "rule": "R3_uncertain",
+    "fired": true,
+    "reason": "Ensemble confidence 0.57 is below the referral threshold 0.75."
+   },
+   {
+    "rule": "R4_nevus",
+    "fired": false,
+    "reason": "All members vote nevus, but confidence 0.57 is below 0.92, the range where unanimous nevus errors (mostly melanomas) concentrate."
+   }
+  ]
+ },
+ "gradcam": {
+  "explained_class": "mel",
+  "peak_region": "centre",
+  "top10_mass": 0.279,
+  "border_mass": 0.197
+ },
+ "similar_cases": [
+  {
+   "image_id": "ISIC_0030565",
+   "diagnosis": "bkl",
+   "similarity": 0.645
+  },
+  {
+   "image_id": "ISIC_0024382",
+   "diagnosis": "bkl",
+   "similarity": 0.61
+  },
+  {
+   "image_id": "ISIC_0031825",
+   "diagnosis": "bkl",
+   "similarity": 0.61
+  },
+  {
+   "image_id": "ISIC_0027760",
+   "diagnosis": "bkl",
+   "similarity": 0.609
+  },
+  {
+   "image_id": "ISIC_0028662",
+   "diagnosis": "bkl",
+   "similarity": 0.596
+  }
+ ],
+ "evidence_ids": [
+  "GEN-01",
+  "GEN-02",
+  "GEN-03",
+  "MEL-01",
+  "MEL-02",
+  "MEL-03",
+  "MEL-04",
+  "MEL-05",
+  "MEL-06",
+  "MEL-07",
+  "MEL-08",
+  "MEL-09",
+  "MEL-10",
+  "MEL-11",
+  "BKL-01",
+  "BKL-02",
+  "BKL-03",
+  "BKL-04",
+  "BKL-05"
+ ],
+ "versions": {
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "agent_config_frozen_at": "2026-11-30T14:27:29+00:00",
+  "evidence_base": "1.0"
+ }
+}

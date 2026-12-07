@@ -1,0 +1,108 @@
+{
+ "image_id": "ISIC_0027037",
+ "mode": "final models",
+ "fold": null,
+ "decision": {
+  "class": "bkl",
+  "name": "benign keratosis",
+  "rule": "argmax"
+ },
+ "probabilities": {
+  "akiec": 0.222,
+  "bcc": 0.0023,
+  "bkl": 0.705,
+  "df": 0.0029,
+  "mel": 0.0451,
+  "nv": 0.0219,
+  "vasc": 0.0007
+ },
+ "confidence": 0.705,
+ "most_likely_alternative": {
+  "class": "akiec",
+  "name": "actinic keratosis / intraepithelial carcinoma"
+ },
+ "member_votes": {
+  "densenet201": "bkl",
+  "swinv2": "akiec",
+  "vit": "bkl",
+  "vit_hybrid": "bkl",
+  "xception": "bkl"
+ },
+ "votes_for_decision": 4,
+ "referral": {
+  "refer": true,
+  "rules": [
+   {
+    "rule": "R1_malignant",
+    "fired": false,
+    "reason": "The decision (benign keratosis) is a malignant or premalignant class that needs biopsy or treatment."
+   },
+   {
+    "rule": "R2_escalation",
+    "fired": false,
+    "reason": "0 of 5 ensemble members vote melanoma, although the decision is benign keratosis."
+   },
+   {
+    "rule": "R3_uncertain",
+    "fired": true,
+    "reason": "Ensemble confidence 0.71 is below the referral threshold 0.75."
+   },
+   {
+    "rule": "R4_nevus",
+    "fired": false,
+    "reason": "All members vote nevus, but confidence 0.71 is below 0.92, the range where unanimous nevus errors (mostly melanomas) concentrate."
+   }
+  ]
+ },
+ "gradcam": {
+  "explained_class": "bkl",
+  "peak_region": "upper left",
+  "top10_mass": 0.173,
+  "border_mass": 0.231
+ },
+ "similar_cases": [
+  {
+   "image_id": "ISIC_0027771",
+   "diagnosis": "bkl",
+   "similarity": 0.619
+  },
+  {
+   "image_id": "ISIC_0032006",
+   "diagnosis": "bkl",
+   "similarity": 0.602
+  },
+  {
+   "image_id": "ISIC_0029627",
+   "diagnosis": "bkl",
+   "similarity": 0.596
+  },
+  {
+   "image_id": "ISIC_0030329",
+   "diagnosis": "bkl",
+   "similarity": 0.595
+  },
+  {
+   "image_id": "ISIC_0024358",
+   "diagnosis": "bkl",
+   "similarity": 0.586
+  }
+ ],
+ "evidence_ids": [
+  "GEN-01",
+  "GEN-02",
+  "GEN-03",
+  "BKL-01",
+  "BKL-02",
+  "BKL-03",
+  "BKL-04",
+  "BKL-05",
+  "AKIEC-01",
+  "AKIEC-02",
+  "AKIEC-03"
+ ],
+ "versions": {
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "agent_config_frozen_at": "2026-11-30T14:27:29+00:00",
+  "evidence_base": "1.0"
+ }
+}

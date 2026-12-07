@@ -1,0 +1,112 @@
+{
+ "image_id": "ISIC_0025980",
+ "mode": "final models",
+ "fold": null,
+ "decision": {
+  "class": "nv",
+  "name": "melanocytic nevus",
+  "rule": "argmax"
+ },
+ "probabilities": {
+  "akiec": 0.0004,
+  "bcc": 0.0001,
+  "bkl": 0.0052,
+  "df": 0.4932,
+  "mel": 0.0036,
+  "nv": 0.4968,
+  "vasc": 0.0008
+ },
+ "confidence": 0.4968,
+ "most_likely_alternative": {
+  "class": "df",
+  "name": "dermatofibroma"
+ },
+ "member_votes": {
+  "densenet201": "nv",
+  "swinv2": "nv",
+  "vit": "df",
+  "vit_hybrid": "nv",
+  "xception": "df"
+ },
+ "votes_for_decision": 3,
+ "referral": {
+  "refer": true,
+  "rules": [
+   {
+    "rule": "R1_malignant",
+    "fired": false,
+    "reason": "The decision (melanocytic nevus) is a malignant or premalignant class that needs biopsy or treatment."
+   },
+   {
+    "rule": "R2_escalation",
+    "fired": false,
+    "reason": "0 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus."
+   },
+   {
+    "rule": "R3_uncertain",
+    "fired": true,
+    "reason": "Ensemble confidence 0.50 is below the referral threshold 0.75."
+   },
+   {
+    "rule": "R4_nevus",
+    "fired": false,
+    "reason": "All members vote nevus, but confidence 0.50 is below 0.92, the range where unanimous nevus errors (mostly melanomas) concentrate."
+   }
+  ]
+ },
+ "gradcam": {
+  "explained_class": "nv",
+  "peak_region": "middle right",
+  "top10_mass": 0.206,
+  "border_mass": 0.325
+ },
+ "similar_cases": [
+  {
+   "image_id": "ISIC_0030830",
+   "diagnosis": "df",
+   "similarity": 0.657
+  },
+  {
+   "image_id": "ISIC_0027216",
+   "diagnosis": "df",
+   "similarity": 0.649
+  },
+  {
+   "image_id": "ISIC_0029973",
+   "diagnosis": "df",
+   "similarity": 0.627
+  },
+  {
+   "image_id": "ISIC_0030665",
+   "diagnosis": "df",
+   "similarity": 0.623
+  },
+  {
+   "image_id": "ISIC_0029297",
+   "diagnosis": "df",
+   "similarity": 0.618
+  }
+ ],
+ "evidence_ids": [
+  "GEN-01",
+  "GEN-02",
+  "GEN-03",
+  "NV-01",
+  "NV-02",
+  "NV-03",
+  "NV-04",
+  "NV-05",
+  "NV-06",
+  "NV-07",
+  "NV-08",
+  "NV-09",
+  "DF-01",
+  "DF-02",
+  "DF-03"
+ ],
+ "versions": {
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "agent_config_frozen_at": "2026-11-30T14:27:29+00:00",
+  "evidence_base": "1.0"
+ }
+}

@@ -1,8 +1,9 @@
 # Curated evidence base for the explanation agent (Stage 4).
 #
-# STATUS: DRAFT 0.2 - all seven diagnoses.
-# Not frozen. Every statement must be checked against its source and reviewed
-# (supervisor or dermatologist) before freezing. After freezing, no statement is
+# STATUS: FROZEN 1.0 (2026-12-07). Statements were compiled from the
+# cited sources during Stage 4 and confirmed by the author; they were not
+# re-verified one by one against the full texts. No clinical expert review.
+# After freezing, no statement is
 # changed on the basis of agent results.
 #
 # Rules for the agent and the verifier:
@@ -15,8 +16,8 @@
 #   Referral rules are NOT literature facts: they are system policy, recorded in
 #   docs/decisions.md and passed to the agent separately.
 
-version: "0.2-draft"
-frozen: false
+version: "1.0"
+frozen: true
 
 sources:
   TSCHANDL2018:

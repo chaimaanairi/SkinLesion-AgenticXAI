@@ -1,0 +1,113 @@
+{
+ "image_id": "ISIC_0028890",
+ "mode": "final models",
+ "fold": null,
+ "decision": {
+  "class": "bcc",
+  "name": "basal cell carcinoma",
+  "rule": "argmax"
+ },
+ "probabilities": {
+  "akiec": 0.007,
+  "bcc": 0.7723,
+  "bkl": 0.0404,
+  "df": 0.0049,
+  "mel": 0.0485,
+  "nv": 0.1257,
+  "vasc": 0.0012
+ },
+ "confidence": 0.7723,
+ "most_likely_alternative": {
+  "class": "nv",
+  "name": "melanocytic nevus"
+ },
+ "member_votes": {
+  "densenet201": "bcc",
+  "swinv2": "nv",
+  "vit": "bcc",
+  "vit_hybrid": "bcc",
+  "xception": "bcc"
+ },
+ "votes_for_decision": 4,
+ "referral": {
+  "refer": true,
+  "rules": [
+   {
+    "rule": "R1_malignant",
+    "fired": true,
+    "reason": "The decision (basal cell carcinoma) is a malignant or premalignant class that needs biopsy or treatment."
+   },
+   {
+    "rule": "R2_escalation",
+    "fired": false,
+    "reason": "0 of 5 ensemble members vote melanoma, although the decision is basal cell carcinoma."
+   },
+   {
+    "rule": "R3_uncertain",
+    "fired": false,
+    "reason": "Ensemble confidence 0.77 is below the referral threshold 0.75."
+   },
+   {
+    "rule": "R4_nevus",
+    "fired": false,
+    "reason": "All members vote nevus, but confidence 0.77 is below 0.92, the range where unanimous nevus errors (mostly melanomas) concentrate."
+   }
+  ]
+ },
+ "gradcam": {
+  "explained_class": "bcc",
+  "peak_region": "centre",
+  "top10_mass": 0.251,
+  "border_mass": 0.168
+ },
+ "similar_cases": [
+  {
+   "image_id": "ISIC_0033720",
+   "diagnosis": "bcc",
+   "similarity": 0.58
+  },
+  {
+   "image_id": "ISIC_0031697",
+   "diagnosis": "bcc",
+   "similarity": 0.572
+  },
+  {
+   "image_id": "ISIC_0034255",
+   "diagnosis": "bcc",
+   "similarity": 0.566
+  },
+  {
+   "image_id": "ISIC_0026395",
+   "diagnosis": "bcc",
+   "similarity": 0.564
+  },
+  {
+   "image_id": "ISIC_0027046",
+   "diagnosis": "bcc",
+   "similarity": 0.553
+  }
+ ],
+ "evidence_ids": [
+  "GEN-01",
+  "GEN-02",
+  "GEN-03",
+  "NV-01",
+  "NV-02",
+  "NV-03",
+  "NV-04",
+  "NV-05",
+  "NV-06",
+  "NV-07",
+  "NV-08",
+  "NV-09",
+  "BCC-01",
+  "BCC-02",
+  "BCC-03",
+  "BCC-04"
+ ],
+ "versions": {
+  "ensemble_config": "configs/frozen_ensemble.json",
+  "agent_config_frozen_at": "2026-11-30T14:27:29+00:00",
+  "evidence_base": "1.0"
+ }
+}
