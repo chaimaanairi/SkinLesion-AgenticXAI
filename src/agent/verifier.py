@@ -27,12 +27,19 @@ NLI_MODEL = "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
 # v1: rendered facts, framing removal. v2 (pilot v3 review): "all N" phrasing for
 # full counts, a range sentence for cited similarities, and clause splitting
 # for compound claims that fail as a whole.
-VERIFIER_VERSION = "nli_v2"
+# v3 (Claude dev trial): class names carry their code ("benign keratosis
+# (bkl)"), and compound claims are also split at sentence boundaries.
+VERIFIER_VERSION = "nli_v3"
 CLAUSE = re.compile(
-    r";\s+|,\s+(?:and|while|whereas|although|though|but)\s+|\s+(?:whereas|while)\s+",
+    r"(?<=[a-z0-9%)])\.\s+(?=[A-Z])|;\s+|,\s+(?:and|while|whereas|although|though|but)\s+"
+    r"|\s+(?:whereas|while)\s+",
     re.IGNORECASE,
 )
 THRESHOLD = 0.5  # provisional; fixed on development annotations in Stage 5
+
+
+MEMBERS = {"densenet201": "DenseNet201", "swinv2": "SwinV2", "vit": "ViT",
+           "vit_hybrid": "ViT-hybrid", "xception": "Xception"}
 
 
 def _pct(v: float) -> str:
@@ -56,12 +63,14 @@ def normalise(claim_text: str) -> str:
 
 def render(key: str, value, facts: dict) -> str:
     """One cited case fact as a plain sentence."""
-    name = lambda c: NAMES.get(c, c)  # noqa: E731
+    name = lambda c: f"{NAMES[c]} ({c})" if c in NAMES else c  # noqa: E731
+    dn = f"{facts['decision.name']} ({facts['decision.class']})"
+    an = f"{facts.get('alternative.name')} ({facts.get('alternative.class')})"
     parts = key.split(".")
     if key == "decision.class" or key == "decision.name":
-        return f"The ensemble's decision is {facts['decision.name']}."
+        return f"The ensemble's decision is {dn}."
     if key == "decision.probability":
-        return f"The ensemble probability of the decision, {facts['decision.name']}, is {_pct(value)}."
+        return f"The ensemble probability of the decision, {dn}, is {_pct(value)}."
     if key == "decision.rule":
         return f"The decision was made by the {value} rule."
     if parts[0] == "probabilities":
@@ -70,7 +79,7 @@ def render(key: str, value, facts: dict) -> str:
         return (f"The ensemble confidence, its highest class probability, is "
                 f"{_pct(value)}.")
     if parts[0] == "alternative":
-        return f"The most likely alternative diagnosis is {facts['alternative.name']}."
+        return f"The most likely alternative diagnosis is {an}."
     if parts[0] == "system":
         return value
     if parts[0] == "votes" and parts[1] == "count":
@@ -79,13 +88,15 @@ def render(key: str, value, facts: dict) -> str:
             return (f"All {total} ensemble members ({value} of {total}) vote for "
                     f"{name(parts[2])}.")
         return f"{value} of the {total} ensemble members vote for {name(parts[2])}."
+    if parts[0] == "votes" and parts[1] in MEMBERS:
+        return f"Ensemble member {parts[1]} ({MEMBERS[parts[1]]}) votes for {name(value)}."
     if parts[0] == "votes":
         return f"Ensemble member {parts[1]} votes for {name(value)}."
     if key == "votes_for_decision":
         total = facts["members_total"]
         lead = f"All {total} ensemble members ({value} of {total})" if value == total \
             else f"{value} of the {total} ensemble members"
-        return f"{lead} vote for the decision, {facts['decision.name']}."
+        return f"{lead} vote for the decision, {dn}."
     if key == "members_total":
         return f"The ensemble has {value} members."
     if key == "referral.refer":

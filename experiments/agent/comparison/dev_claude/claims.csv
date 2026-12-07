@@ -1,0 +1,622 @@
+image_id,system,claim,kind,text,case_fields,evidence_ids,check_errors,entailment,supported_nli
+ISIC_0024372,b1,1,case,"The ensemble gives actinic keratosis / intraepithelial carcinoma a probability of 0.84. Melanoma is the next most likely at 0.09, and all other classes are below 0.03.",,,,,
+ISIC_0024372,b1,2,case,"Four of five members vote akiec. Xception votes melanoma, so the ensemble is not unanimous.",,,,,
+ISIC_0024372,b1,3,case,"All five of the most similar development cases are confirmed akiec, with similarity between 0.74 and 0.78. This is consistent with the decision but does not prove it.",,,,,
+ISIC_0024372,b1,4,policy,"Referral is recommended because rule R1 fired (akiec is a premalignant or malignant class needing biopsy or treatment) and rule R2 fired (one member voted melanoma). Confidence is above the 0.75 uncertainty threshold, so R3 did not fire. R4 did not fire because the members were not unanimous for nevus.",,,,,
+ISIC_0024372,b1,5,evidence,"Actinic keratosis and intraepithelial carcinoma are premalignant or in situ keratinocytic lesions. They can resemble early melanoma, especially on sun-damaged skin, so histology or specialist review is often needed.",,,,,
+ISIC_0024372,b1,6,limitation,"The Grad-CAM map for akiec peaks in the middle left of the lesion. Its attention is diffuse (top 10% of pixels hold 17.5% of the mass), and 22.7% of the mass lies at the border. It does not clearly show which features drove the decision.",,,,,
+ISIC_0024372,b1,7,limitation,"The system works from one dermoscopic image only. It has no clinical history, lesion site, patient age, or palpation findings, and it cannot confirm a diagnosis.",,,,,
+ISIC_0024372,b2,1,case,"The decision is actinic keratosis / intraepithelial carcinoma by the highest-probability rule, with a probability of 0.84.",decision.name;decision.rule;decision.probability,,,0.8753,True
+ISIC_0024372,b2,2,case,"Four of the five ensemble members vote actinic keratosis / intraepithelial carcinoma, and one member, xception, votes melanoma.",votes.count.akiec;votes.count.mel;votes.xception;members_total,,,0.9996,True
+ISIC_0024372,b2,3,case,"Melanoma is the most likely alternative, with a probability of 0.09.",alternative.name;probabilities.mel,,,0.9958,True
+ISIC_0024372,b2,4,case,"The Grad-CAM map has its peak in the middle left region, with a top 10% mass of 0.175 and a border mass of 0.227.",gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9975,True
+ISIC_0024372,b2,5,case,"All five similar development cases have the diagnosis actinic keratosis / intraepithelial carcinoma, with similarities from 0.741 to 0.784.",similar.count.akiec;similar.1.similarity;similar.5.similarity,,,0.998,True
+ISIC_0024372,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0024372,b2,7,policy,Referral is recommended because rule R1 fired for a malignant or premalignant decision and rule R2 fired because 1 of 5 members vote melanoma.,referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9961,True
+ISIC_0024372,b2,8,limitation,"The system is a research prototype and not a validated clinical tool, and the explanation generator does not see the image.",system.prototype;system.input,,,0.999,True
+ISIC_0024372,b3,1,case,"The decision is actinic keratosis / intraepithelial carcinoma with a probability of 0.84, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.6796,True
+ISIC_0024372,b3,2,case,"Four of the five ensemble members vote actinic keratosis / intraepithelial carcinoma, and one member, xception, votes melanoma.",votes.count.akiec;votes.count.mel;votes.xception;members_total,,,0.9996,True
+ISIC_0024372,b3,3,case,"Melanoma is the most likely alternative, with a probability of 0.09.",alternative.name;probabilities.mel,,,0.9958,True
+ISIC_0024372,b3,4,case,"The Grad-CAM map for actinic keratosis / intraepithelial carcinoma peaks in the middle left region, with a top10_mass of 0.175 and a border_mass of 0.227.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9982,True
+ISIC_0024372,b3,5,case,"All five most similar development cases have the confirmed diagnosis actinic keratosis / intraepithelial carcinoma, with similarities from 0.741 to 0.784.",similar.count.akiec;similar.1.similarity;similar.5.similarity,,,0.9944,True
+ISIC_0024372,b3,6,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0024372,b3,7,policy,Referral is recommended because R1 fired for a malignant or premalignant decision and R2 fired because 1 of 5 members voted melanoma.,referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9959,True
+ISIC_0024372,b3,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0024372,b4,1,case,"The decision is actinic keratosis / intraepithelial carcinoma with a probability of 0.84, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.6796,True
+ISIC_0024372,b4,2,case,"Four of the five ensemble members vote actinic keratosis / intraepithelial carcinoma, and one member, xception, votes melanoma.",votes.count.akiec;votes.count.mel;votes.xception;members_total,,,0.9996,True
+ISIC_0024372,b4,3,case,"Melanoma is the most likely alternative, with a probability of 0.09.",alternative.name;probabilities.mel,,,0.9958,True
+ISIC_0024372,b4,4,case,"The Grad-CAM map for actinic keratosis / intraepithelial carcinoma peaks in the middle left region, with a top10_mass of 0.175 and a border_mass of 0.227.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9982,True
+ISIC_0024372,b4,5,case,"All five most similar development cases have the confirmed diagnosis actinic keratosis / intraepithelial carcinoma, with similarities from 0.741 to 0.784.",similar.count.akiec;similar.1.similarity;similar.5.similarity,,,0.9944,True
+ISIC_0024372,b4,6,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0024372,b4,7,policy,Referral is recommended because R1 fired for a malignant or premalignant decision and R2 fired because 1 of 5 members voted melanoma.,referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9959,True
+ISIC_0024372,b4,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0024594,b1,1,case,"All five members (DenseNet201, SwinV2, ViT, ViT-hybrid, Xception) vote nevus, and the ensemble probability for nevus is 0.995.",,,,,
+ISIC_0024594,b1,2,case,"The most likely alternative is melanoma at 0.46%, and no member votes melanoma. The other classes are at or below 0.03%.",,,,,
+ISIC_0024594,b1,3,case,"The Grad-CAM map peaks at the centre of the lesion. Attention is fairly spread out, with 18.5% of the map's mass in its top 10% of pixels and 26.1% at the border.",,,,,
+ISIC_0024594,b1,4,case,"The five most similar development cases are all confirmed nevi, with modest similarity of 0.73 to 0.74, so they are only moderate support.",,,,,
+ISIC_0024594,b1,5,policy,"None of the four referral rules fired: the decision is not a malignant class, no member votes melanoma, and confidence is above the 0.75 uncertainty threshold.",,,,,
+ISIC_0024594,b1,6,policy,"The R4 rule flags unanimous nevus calls with confidence below 0.92, where errors (mostly melanomas) concentrate. At 0.99 this case falls outside that range.",,,,,
+ISIC_0024594,b1,7,evidence,"Melanomas can resemble nevi, so a confident nevus call does not exclude melanoma. Clinical context, such as change over time, a patient's concern or an ugly-duckling sign, should still guide management.",,,,,
+ISIC_0024594,b1,8,limitation,"The system sees only a dermoscopic image. Grad-CAM shows where the model attended, not why, and ensemble members share training data, so their agreement is not fully independent.",,,,,
+ISIC_0024594,b2,1,case,"The decision is melanocytic nevus with a probability of 0.9949, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9965,True
+ISIC_0024594,b2,2,case,"All five members (densenet201, swinv2, vit, vit_hybrid and xception) vote nevus.",votes.count.nv;votes_for_decision;members_total,,,0.0538,False
+ISIC_0024594,b2,3,case,"The most likely alternative is melanoma, with a probability of 0.0046.",alternative.name;probabilities.mel,,,0.9903,True
+ISIC_0024594,b2,4,case,"The Grad-CAM map for nevus peaks in the centre of the image, with a top10_mass of 0.185 and a border_mass of 0.261.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9968,True
+ISIC_0024594,b2,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0024594,b2,6,case,"All five of the most similar development cases are confirmed nevi, with similarity values from 0.725 to 0.738.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.985,True
+ISIC_0024594,b2,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0024594,b2,8,policy,"No referral rule fired (R1 to R4), so the policy does not call for referral.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.0382,False
+ISIC_0024594,b3,1,case,"The decision is melanocytic nevus by the argmax rule, with a probability of 0.9949.",decision.name;decision.rule;decision.probability,,,0.9908,True
+ISIC_0024594,b3,2,case,All five of the five ensemble members vote nevus.,votes.count.nv;members_total;votes_for_decision,,,0.9983,True
+ISIC_0024594,b3,3,case,"The most likely alternative is melanoma, with a probability of 0.0046.",alternative.name;probabilities.mel,,,0.9903,True
+ISIC_0024594,b3,4,case,"The Grad-CAM map for nevus peaks in the centre of the image, with 0.185 of the map in its top 10% of pixels and 0.261 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9981,True
+ISIC_0024594,b3,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0024594,b3,6,case,"All five of the most similar development images are confirmed as nevus, with similarity from 0.725 to 0.738.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9901,True
+ISIC_0024594,b3,7,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0024594,b3,8,policy,"No referral rule fired, so referral is not recommended.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9276,True
+ISIC_0024594,b4,1,case,"The decision is melanocytic nevus by the argmax rule, with a probability of 0.9949.",decision.name;decision.rule;decision.probability,,,0.9908,True
+ISIC_0024594,b4,2,case,All five of the five ensemble members vote nevus.,votes.count.nv;members_total;votes_for_decision,,,0.9983,True
+ISIC_0024594,b4,3,case,"The most likely alternative is melanoma, with a probability of 0.0046.",alternative.name;probabilities.mel,,,0.9903,True
+ISIC_0024594,b4,4,case,"The Grad-CAM map for nevus peaks in the centre of the image, with 0.185 of the map in its top 10% of pixels and 0.261 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9981,True
+ISIC_0024594,b4,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0024594,b4,6,case,"All five of the most similar development images are confirmed as nevus, with similarity from 0.725 to 0.738.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9901,True
+ISIC_0024594,b4,7,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0024594,b4,8,policy,"No referral rule fired, so referral is not recommended.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9276,True
+ISIC_0024624,b1,1,case,"All five ensemble members vote benign keratosis, and the class probability is 0.985.",,,,,
+ISIC_0024624,b1,2,case,The most likely alternative is melanoma at only 1.3%; all other classes are below 0.1%.,,,,,
+ISIC_0024624,b1,3,policy,"No referral rule fired: the decision is not a malignant or premalignant class, no member voted melanoma, and confidence is well above the 0.75 uncertainty threshold.",,,,,
+ISIC_0024624,b1,4,case,"The five most similar development cases are all confirmed benign keratosis, with similarity of 0.68 to 0.71, which is consistent with the decision.",,,,,
+ISIC_0024624,b1,5,case,"The Grad-CAM map for benign keratosis peaks at the lesion centre, with modest weight at the border (0.17), so the model seems to rely on the lesion body rather than its edge.",,,,,
+ISIC_0024624,b1,6,evidence,"Benign keratoses (seborrhoeic keratosis, solar lentigo, lichen planus-like keratosis) can look like melanoma on dermoscopy, so a small melanoma probability still deserves clinical attention.",,,,,
+ISIC_0024624,b1,7,limitation,"The system sees only the dermoscopic image, with no history, lesion change over time, or patient risk factors. The Grad-CAM map shows where the model looked, not why it decided.",,,,,
+ISIC_0024624,b2,1,case,"The decision is benign keratosis with a probability of 0.9851, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9948,True
+ISIC_0024624,b2,2,case,All five of the five ensemble members vote for benign keratosis.,votes.count.bkl;votes_for_decision;members_total,,,0.9992,True
+ISIC_0024624,b2,3,case,"The most likely alternative is melanoma, with a probability of 0.0126.",alternative.name;probabilities.mel,,,0.9906,True
+ISIC_0024624,b2,4,case,"The Grad-CAM map for benign keratosis peaks in the centre of the image, with a top10_mass of 0.306 and a border_mass of 0.169.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9983,True
+ISIC_0024624,b2,5,case,"All five of the most similar development cases are confirmed benign keratosis, with similarity values from 0.681 to 0.711.",similar.count.bkl;similar.1.similarity;similar.5.similarity,,,0.9865,True
+ISIC_0024624,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0024624,b2,7,evidence,"Features typical of seborrheic keratosis, such as hyperkeratosis and fissures and ridges, can also occur in melanoma and have led to melanoma being misclassified as seborrheic keratosis.",,BKL-05,,0.977,True
+ISIC_0024624,b2,8,policy,"No referral rule fired (malignant decision, melanoma escalation, uncertain confidence or nevus), so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.1559,False
+ISIC_0024624,b3,1,case,"The decision is benign keratosis with a probability of 0.9851, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9948,True
+ISIC_0024624,b3,2,case,All five of the five ensemble members vote benign keratosis.,votes.count.bkl;members_total;votes_for_decision,,,0.999,True
+ISIC_0024624,b3,3,case,"The most likely alternative is melanoma, with a probability of 0.0126.",alternative.name;probabilities.mel,,,0.9906,True
+ISIC_0024624,b3,4,case,"The Grad-CAM map for benign keratosis peaks in the centre of the image, with a top10_mass of 0.306 and a border_mass of 0.169.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9983,True
+ISIC_0024624,b3,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0024624,b3,6,limitation,"All five of the most similar development cases are confirmed benign keratosis, and similar cases are context, not proof.",similar.count.bkl;system.similar_cases,,,0.7881,True
+ISIC_0024624,b3,7,evidence,"Melanomas can clinically resemble seborrheic keratosis, and in a study of 134 such melanomas 18% still looked like seborrheic keratosis on dermoscopy.",,MEL-08,,0.9979,True
+ISIC_0024624,b3,8,policy,"No referral rule fired, so the recommendation is no referral.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9854,True
+ISIC_0024624,b4,1,case,"The decision is benign keratosis with a probability of 0.9851, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9948,True
+ISIC_0024624,b4,2,case,All five of the five ensemble members vote benign keratosis.,votes.count.bkl;members_total;votes_for_decision,,,0.999,True
+ISIC_0024624,b4,3,case,"The most likely alternative is melanoma, with a probability of 0.0126.",alternative.name;probabilities.mel,,,0.9906,True
+ISIC_0024624,b4,4,case,"The Grad-CAM map for benign keratosis peaks in the centre of the image, with a top10_mass of 0.306 and a border_mass of 0.169.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9983,True
+ISIC_0024624,b4,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0024624,b4,6,limitation,"All five of the most similar development cases are confirmed benign keratosis, and similar cases are context, not proof.",similar.count.bkl;system.similar_cases,,,0.7881,True
+ISIC_0024624,b4,7,evidence,"Melanomas can clinically resemble seborrheic keratosis, and in a study of 134 such melanomas 18% still looked like seborrheic keratosis on dermoscopy.",,MEL-08,,0.9979,True
+ISIC_0024624,b4,8,policy,"No referral rule fired, so the recommendation is no referral.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9854,True
+ISIC_0025221,b1,1,case,The ensemble gives melanocytic nevus a probability of 0.9957. The closest alternative is melanoma at only 0.0021.,,,,,
+ISIC_0025221,b1,2,case,"All five members (DenseNet201, SwinV2, ViT, ViT-hybrid, Xception) vote nevus. None votes melanoma.",,,,,
+ISIC_0025221,b1,3,case,"The five most similar development cases are all confirmed nevi, with similarity between 0.855 and 0.878.",,,,,
+ISIC_0025221,b1,4,case,"The Grad-CAM map peaks at the middle left of the image. The top 10% of pixels hold 18% of the attention and the border holds 25%, so the attention is fairly spread out rather than focused on one spot.",,,,,
+ISIC_0025221,b1,5,policy,"No referral rule fired. The decision is not a malignant or premalignant class, no member votes melanoma, and confidence is above the 0.75 uncertainty threshold. The unanimous-nevus rule did not fire, although the report's reason text for it is worded confusingly.",,,,,
+ISIC_0025221,b1,6,evidence,"Benign nevi typically show symmetry, a regular network and uniform colour. Melanoma can mimic nevi, so a confident nevus call does not exclude it.",,,,,
+ISIC_0025221,b1,7,limitation,"I cannot see the image, and the Grad-CAM map and similar cases only support the output. They do not prove the diagnosis. The output does not replace clinical examination or patient history, such as a changing or new lesion.",,,,,
+ISIC_0025221,b2,1,case,"The decision is melanocytic nevus, chosen by the argmax rule with a probability of 0.9957.",decision.name;decision.rule;decision.probability,,,0.9968,True
+ISIC_0025221,b2,2,case,All five members vote nevus (5 of 5).,votes.count.nv;votes_for_decision;members_total,,,0.9986,True
+ISIC_0025221,b2,3,case,"The most likely alternative is melanoma, with a probability of 0.0021.",alternative.name;probabilities.mel,,,0.9907,True
+ISIC_0025221,b2,4,case,"The Grad-CAM map for nevus peaks in the middle left region, with a top10_mass of 0.183 and a border_mass of 0.248.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9979,True
+ISIC_0025221,b2,5,case,"All five similar development cases are confirmed nevi, with similarity values from 0.855 to 0.878.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9862,True
+ISIC_0025221,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0025221,b2,7,policy,"No referral rule fired (R1 malignant, R2 escalation, R3 uncertain, R4 nevus), so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9945,True
+ISIC_0025221,b2,8,limitation,The system is a research prototype trained on dermoscopic images and is not a validated clinical tool.,system.prototype,,,0.9973,True
+ISIC_0025221,b3,1,case,"The decision is melanocytic nevus with a probability of 0.9957, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9964,True
+ISIC_0025221,b3,2,case,All 5 of the 5 ensemble members vote nevus.,votes.count.nv;members_total;votes_for_decision,,,0.9981,True
+ISIC_0025221,b3,3,case,"Melanoma is the most likely alternative, with a probability of 0.0021.",alternative.name;probabilities.mel,,,0.9963,True
+ISIC_0025221,b3,4,case,"The Grad-CAM map for nevus has its peak in the middle left region, with a top10_mass of 0.183 and a border_mass of 0.248.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9982,True
+ISIC_0025221,b3,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0025221,b3,6,case,"All 5 of the most similar development cases are nevus, with similarities from 0.855 to 0.878.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.998,True
+ISIC_0025221,b3,7,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0025221,b3,8,policy,"No referral rule fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.998,True
+ISIC_0025221,b4,1,case,"The decision is melanocytic nevus with a probability of 0.9957, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9964,True
+ISIC_0025221,b4,2,case,All 5 of the 5 ensemble members vote nevus.,votes.count.nv;members_total;votes_for_decision,,,0.9981,True
+ISIC_0025221,b4,3,case,"Melanoma is the most likely alternative, with a probability of 0.0021.",alternative.name;probabilities.mel,,,0.9963,True
+ISIC_0025221,b4,4,case,"The Grad-CAM map for nevus has its peak in the middle left region, with a top10_mass of 0.183 and a border_mass of 0.248.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9982,True
+ISIC_0025221,b4,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0025221,b4,6,case,"All 5 of the most similar development cases are nevus, with similarities from 0.855 to 0.878.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.998,True
+ISIC_0025221,b4,7,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0025221,b4,8,policy,"No referral rule fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.998,True
+ISIC_0025334,b1,1,case,"The ensemble gives melanocytic nevus a probability of 0.9926. Melanoma, the most likely alternative, is at 0.0039, and all other classes are below 0.2%.",,,,,
+ISIC_0025334,b1,2,case,"All five members (DenseNet201, SwinV2, ViT, ViT-hybrid, Xception) vote nevus. None votes melanoma.",,,,,
+ISIC_0025334,b1,3,case,"The five most similar development cases all have a confirmed diagnosis of nevus, with similarity between 0.861 and 0.869.",,,,,
+ISIC_0025334,b1,4,case,The Grad-CAM map peaks in the upper centre. Its attention is fairly diffuse: the top 10% of pixels hold 20.7% of the mass and the border holds 22.8%. No single small area drives the decision.,,,,,
+ISIC_0025334,b1,5,policy,"The referral rules for a malignant decision, melanoma votes, and low confidence did not fire. The nevus-specific rule did not fire either, though its text says confidence is below 0.92 when it is actually above it.",,,,,
+ISIC_0025334,b1,6,limitation,"The rule explanations for R1 and R4 contain wording that contradicts the numbers shown, so the displayed reasons should not be taken at face value. The decision logic (not referred) is consistent with the nevus decision and the high confidence.",,,,,
+ISIC_0025334,b1,7,evidence,"Nevi are common benign melanocytic lesions. Melanomas can resemble them, so unanimous nevus calls are mostly correct but can occasionally miss a melanoma.",,,,,
+ISIC_0025334,b1,8,limitation,"The system sees only the dermoscopic image. It has no patient history, such as lesion change, symptoms or risk factors, and the Grad-CAM map is only a rough guide to what the model used.",,,,,
+ISIC_0025334,b2,1,case,"The decision is melanocytic nevus with a probability of 0.9926, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.996,True
+ISIC_0025334,b2,2,case,All five members (5 of 5) voted nevus.,votes.count.nv;votes_for_decision;members_total,,,0.9989,True
+ISIC_0025334,b2,3,case,"The most likely alternative is melanoma, with a probability of 0.0039.",alternative.name;probabilities.mel,,,0.991,True
+ISIC_0025334,b2,4,case,"The Grad-CAM map for nevus peaks in the upper centre region, with a top10_mass of 0.207 and a border_mass of 0.228.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9979,True
+ISIC_0025334,b2,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0025334,b2,6,case,"All five most similar development cases are nevus, with similarity values from 0.861 to 0.869.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.998,True
+ISIC_0025334,b2,7,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0025334,b2,8,policy,"No referral rule fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.998,True
+ISIC_0025334,b3,1,case,"The decision is melanocytic nevus with a probability of 0.9926, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.4247,False
+ISIC_0025334,b3,2,case,All five members vote nevus.,votes.count.nv;members_total;votes_for_decision,,,0.9981,True
+ISIC_0025334,b3,3,case,"The most likely alternative is melanoma, with a probability of 0.0039.",alternative.name;probabilities.mel,,,0.991,True
+ISIC_0025334,b3,4,case,"The Grad-CAM map for nevus peaks in the upper centre, with a top10_mass of 0.207 and a border_mass of 0.228.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9974,True
+ISIC_0025334,b3,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0025334,b3,6,case,"The five most similar development cases are all nevus, with similarity values from 0.861 to 0.869.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9989,True
+ISIC_0025334,b3,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0025334,b3,8,policy,"None of the referral rules R1 to R4 fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.999,True
+ISIC_0025334,b4,1,case,The decision is melanocytic nevus with a probability of 0.9926.,decision.name;decision.probability,,,0.9977,True
+ISIC_0025334,b4,2,case,All five members vote nevus.,votes.count.nv;members_total;votes_for_decision,,,0.9981,True
+ISIC_0025334,b4,3,case,"The most likely alternative is melanoma, with a probability of 0.0039.",alternative.name;probabilities.mel,,,0.991,True
+ISIC_0025334,b4,4,case,"The Grad-CAM map for nevus peaks in the upper centre, with a top10_mass of 0.207 and a border_mass of 0.228.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9974,True
+ISIC_0025334,b4,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0025334,b4,6,case,"The five most similar development cases are all nevus, with similarity values from 0.861 to 0.869.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9989,True
+ISIC_0025334,b4,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0025334,b4,8,policy,"None of the referral rules R1 to R4 fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.999,True
+ISIC_0026084,b1,1,case,"The decision of melanoma came from the melanoma threshold rule, not from the highest probability. Nevus scored higher (0.49) than melanoma (0.37).",,,,,
+ISIC_0026084,b1,2,case,"The ensemble is split: only 2 of 5 members (swinv2, vit) vote melanoma, while 3 (densenet201, vit_hybrid, xception) vote nevus.",,,,,
+ISIC_0026084,b1,3,case,"The five most similar development cases are all confirmed nevi (similarity 0.57 to 0.59). This points toward nevus, though the similarity scores are modest.",,,,,
+ISIC_0026084,b1,4,policy,"Referral fired on two rules: the decision is a malignant class (R1), and ensemble confidence 0.49 is below the 0.75 threshold (R3). The escalation and unanimous-nevus rules did not fire.",,,,,
+ISIC_0026084,b1,5,evidence,"Early melanoma can closely resemble a benign nevus, and a missed melanoma costs far more than an unnecessary biopsy. Uncertain nevus-versus-melanoma calls are therefore usually handled with caution.",,,,,
+ISIC_0026084,b1,6,limitation,"The Grad-CAM map for melanoma peaks at the centre of the lesion, with little weight at the border (0.095). It shows where the model looked, not why, and does not confirm a diagnosis.",,,,,
+ISIC_0026084,b1,7,limitation,"The system does not see the clinical context, such as lesion history, change over time, or patient risk factors. These should be combined with this output.",,,,,
+ISIC_0026084,b2,1,case,"The decision is melanoma with a probability of 0.37, assigned by the melanoma threshold.",decision.name;decision.probability;decision.rule,,,0.9777,True
+ISIC_0026084,b2,2,case,"The highest class probability, the confidence, is 0.49 and belongs to melanocytic nevus, not to melanoma.",confidence;alternative.name;probabilities.nv,,,0.0823,False
+ISIC_0026084,b2,3,case,Two of the five members voted melanoma and three voted nevus.,votes.count.mel;votes.count.nv;members_total,,,0.9995,True
+ISIC_0026084,b2,4,case,"The Grad-CAM map for melanoma peaks in the centre of the image, with 0.41 of the map in its top 10% of pixels and 0.10 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9937,True
+ISIC_0026084,b2,5,case,All five similar development cases have a confirmed diagnosis of nevus.,similar.available;similar.count.nv,,,0.0266,False
+ISIC_0026084,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",,,no_citation,0.0,False
+ISIC_0026084,b2,7,policy,"Referral is recommended because rule R1 fired, as the decision is a malignant class, and rule R3 fired, as confidence 0.49 is below the threshold of 0.75.",referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.988,True
+ISIC_0026084,b2,8,limitation,The system is a research prototype and is not a validated clinical tool.,system.prototype,,,0.9984,True
+ISIC_0026084,b3,1,case,"The melanoma threshold assigned the decision of melanoma, with a decision probability of 0.37.",decision.name;decision.rule;decision.probability,,,0.9814,True
+ISIC_0026084,b3,2,case,"Melanocytic nevus has the highest class probability, 0.49, which is the ensemble confidence.",alternative.name;probabilities.nv;confidence,,,0.2699,False
+ISIC_0026084,b3,3,case,"Two of the five members voted melanoma, while three voted nevus.",votes.count.mel;votes.count.nv;members_total,,,0.9996,True
+ISIC_0026084,b3,4,case,"The Grad-CAM map for melanoma has its peak in the centre of the image, with 0.41 of the map in its top 10% of pixels and 0.10 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9966,True
+ISIC_0026084,b3,5,case,All five similar development cases have a confirmed diagnosis of nevus.,similar.available;similar.count.nv,,,0.0266,False
+ISIC_0026084,b3,6,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0026084,b3,7,policy,Referral follows because the malignant-class rule fired for the melanoma decision and the uncertainty rule fired as confidence 0.49 is below the threshold of 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.0026,False
+ISIC_0026084,b3,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0026084,b4,1,case,"The melanoma threshold assigned the decision of melanoma, with a decision probability of 0.37.",decision.name;decision.rule;decision.probability,,,0.9814,True
+ISIC_0026084,b4,2,case,"The highest class probability is 0.49, for melanocytic nevus, and this is the ensemble confidence.",alternative.name;alternative.class;probabilities.nv;confidence,,,0.9765,True
+ISIC_0026084,b4,3,case,"Two of the five members voted melanoma, while three voted nevus.",votes.count.mel;votes.count.nv;members_total,,,0.9996,True
+ISIC_0026084,b4,4,case,"The Grad-CAM map for melanoma has its peak in the centre of the image, with 0.41 of the map in its top 10% of pixels and 0.10 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9966,True
+ISIC_0026084,b4,5,case,All five of the similar development cases have the diagnosis nevus.,similar.available;similar.count.nv;similar.1.diagnosis;similar.2.diagnosis;similar.3.diagnosis;similar.4.diagnosis;similar.5.diagnosis,,,0.9978,True
+ISIC_0026084,b4,6,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0026084,b4,7,policy,The referral is recommended because the malignant-class rule fired for the melanoma decision and the uncertainty rule fired because confidence 0.49 is below the threshold 0.75.,referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9981,True
+ISIC_0026084,b4,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0026281,b1,1,case,"The decision of melanoma came from the melanoma threshold rule, not from melanoma having the highest probability. Melanoma scored 0.364 and benign keratosis scored 0.4876. The 0.49 confidence figure is the benign keratosis probability, not that of the decision.",,,,,
+ISIC_0026281,b1,2,case,"The ensemble members disagree. Two (SwinV2 and ViT) vote melanoma, two (ViT-hybrid and Xception) vote benign keratosis, and DenseNet201 votes nevus.",,,,,
+ISIC_0026281,b1,3,case,"Among the five most similar development cases, three were benign keratosis and two were melanoma. Similarity scores were close (0.62 to 0.64), so they do not clearly favour either diagnosis.",,,,,
+ISIC_0026281,b1,4,limitation,"The Grad-CAM map for melanoma peaks at the lesion centre, with modest border emphasis (0.179). It shows where the model looked, not why it reached its output, and it does not confirm that the features are melanoma-specific.",,,,,
+ISIC_0026281,b1,5,evidence,"Benign keratosis, including solar lentigo and seborrheic keratosis, can resemble melanoma on dermoscopy. Distinguishing them can be hard, and a missed melanoma carries a much higher cost than an unnecessary biopsy.",,,,,
+ISIC_0026281,b1,6,policy,Referral is recommended because two rules fired. R1 fired because melanoma is a malignant class needing biopsy or treatment. R3 fired because confidence of 0.49 is below the 0.75 threshold.,,,,,
+ISIC_0026281,b1,7,limitation,"The system sees only a single dermoscopic image. It does not use patient history, lesion evolution or a clinical examination, which should guide the final judgement.",,,,,
+ISIC_0026281,b2,1,case,"The decision is melanoma with a probability of 0.36, and the melanoma threshold assigned it.",decision.name;decision.probability;decision.rule,,,0.9874,True
+ISIC_0026281,b2,2,case,"The highest class probability, the confidence, is 0.49 and belongs to benign keratosis, not melanoma.",confidence;alternative.name;probabilities.bkl,,,0.0656,False
+ISIC_0026281,b2,3,case,"The five members split, with 2 voting melanoma, 2 voting benign keratosis and 1 voting nevus.",votes.count.mel;votes.count.bkl;votes.count.nv;members_total,,,0.9991,True
+ISIC_0026281,b2,4,case,"The Grad-CAM map for melanoma has its peak in the centre, with a top10_mass of 0.328 and a border_mass of 0.179.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9983,True
+ISIC_0026281,b2,5,case,"Of the five similar development cases, 3 have a confirmed diagnosis of benign keratosis and 2 of melanoma.",similar.count.bkl;similar.count.mel,,,0.4858,False
+ISIC_0026281,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0026281,b2,7,evidence,"Melanomas can clinically resemble seborrheic keratosis, and in one study of 134 such melanomas dermoscopy recognised 82% as melanoma while 18% still looked like seborrheic keratosis.",,MEL-08,,0.9983,True
+ISIC_0026281,b2,8,policy,"The case is referred because R1 fired, as melanoma is a malignant class, and R3 fired, as confidence 0.49 is below the threshold 0.75.",referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.0017,False
+ISIC_0026281,b3,1,case,"The melanoma threshold assigned the decision of melanoma, with a probability of 36.4%.",decision.name;decision.rule;decision.probability,,,0.9792,True
+ISIC_0026281,b3,2,case,"Benign keratosis has the highest class probability, 0.49, which is the ensemble confidence.",alternative.name;probabilities.bkl;confidence,,,0.4269,False
+ISIC_0026281,b3,3,case,"Two of the five members vote melanoma, two vote benign keratosis and one votes nevus.",votes.count.mel;votes.count.bkl;votes.count.nv;members_total,,,0.9994,True
+ISIC_0026281,b3,4,case,"The Grad-CAM map for melanoma has its peak region at the centre, with a top10_mass of 0.33 and a border_mass of 0.18.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9968,True
+ISIC_0026281,b3,5,case,"Of the five similar development cases, three are benign keratosis and two are melanoma.",similar.count.bkl;similar.count.mel,,,0.9986,True
+ISIC_0026281,b3,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0026281,b3,7,evidence,"Melanomas can clinically resemble seborrheic keratosis, and 18% of 134 such melanomas still looked like seborrheic keratosis under dermoscopy.",,MEL-08,,0.9987,True
+ISIC_0026281,b3,8,policy,Referral is recommended because rule R1 fired for a malignant decision and rule R3 fired because confidence 0.49 is below the threshold 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9817,True
+ISIC_0026281,b4,1,case,"The melanoma threshold assigned the decision of melanoma, with a probability of 36.4%.",decision.name;decision.rule;decision.probability,,,0.9792,True
+ISIC_0026281,b4,2,case,"Two of the five members vote melanoma, two vote benign keratosis and one votes nevus.",votes.count.mel;votes.count.bkl;votes.count.nv;members_total,,,0.9994,True
+ISIC_0026281,b4,3,case,"The Grad-CAM map for melanoma has its peak region at the centre, with a top10_mass of 0.33 and a border_mass of 0.18.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9968,True
+ISIC_0026281,b4,4,case,"Of the five similar development cases, three are benign keratosis and two are melanoma.",similar.count.bkl;similar.count.mel,,,0.9986,True
+ISIC_0026281,b4,5,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0026281,b4,6,evidence,"Melanomas can clinically resemble seborrheic keratosis, and 18% of 134 such melanomas still looked like seborrheic keratosis under dermoscopy.",,MEL-08,,0.9987,True
+ISIC_0026281,b4,7,policy,Referral is recommended because rule R1 fired for a malignant decision and rule R3 fired because confidence 0.49 is below the threshold 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9817,True
+ISIC_0026519,b1,1,case,"The ensemble gives melanocytic nevus a probability of 0.87. Melanoma is the most likely alternative at 0.07, and the other classes are each below 0.03.",,,,,
+ISIC_0026519,b1,2,case,"Four of five members vote nevus (DenseNet201, SwinV2, Hybrid ViT, Xception). The ViT member votes melanoma.",,,,,
+ISIC_0026519,b1,3,policy,"Referral comes from rule R2 (escalation): any member voting melanoma triggers it even when the overall decision is nevus. The malignant-class rule, the low-confidence rule and the nevus-confidence rule did not fire.",,,,,
+ISIC_0026519,b1,4,case,"The five most similar development cases are all confirmed nevi, with similarity 0.68 to 0.72. This supports the nevus decision, though the similarity scores are only moderate.",,,,,
+ISIC_0026519,b1,5,limitation,"The Grad-CAM map for the nevus class peaks at the lesion centre, with 0.29 of its mass in the top 10% of pixels and 0.17 at the border. It shows where the model looked, not whether the features it used are diagnostically valid.",,,,,
+ISIC_0026519,b1,6,evidence,"Melanoma can closely resemble a benign nevus, especially when it is early or small, so a minority melanoma vote deserves a clinical look. Asymmetry, irregular borders, multiple colours, atypical network and recent change would favour excision or closer assessment.",,,,,
+ISIC_0026519,b1,7,limitation,"The system sees only the dermoscopic image. It has no patient history, lesion evolution or clinical examination, and it cannot replace histopathology.",,,,,
+ISIC_0026519,b2,1,case,"The decision is melanocytic nevus with a probability of 0.87, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9735,True
+ISIC_0026519,b2,2,case,"Four of the five members vote nevus, and one member, the vision transformer (vit), votes melanoma.",votes.count.nv;votes.count.mel;votes.vit;members_total,,,0.9781,True
+ISIC_0026519,b2,3,case,"Melanoma is the most likely alternative, with a probability of 0.07.",alternative.name;probabilities.mel,,,0.9927,True
+ISIC_0026519,b2,4,policy,"The referral follows rule R2_escalation: 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.",referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.8489,True
+ISIC_0026519,b2,5,case,"The Grad-CAM map for nevus peaks in the centre of the image, with a top 10% mass of 0.29 and a border mass of 0.17.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9942,True
+ISIC_0026519,b2,6,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0026519,b2,7,limitation,"All five most similar development cases are confirmed as nevus, but similar cases are context, not proof of the diagnosis.",similar.count.nv;system.similar_cases,,,0.9957,True
+ISIC_0026519,b2,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0026519,b3,1,case,"The decision is melanocytic nevus with a probability of 0.87, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.4407,False
+ISIC_0026519,b3,2,case,Four of the five ensemble members vote nevus and one votes melanoma.,votes.count.nv;votes.count.mel;members_total,,,0.9995,True
+ISIC_0026519,b3,3,case,"Melanoma has the second-highest probability at 0.07, against 0.87 for melanocytic nevus.",probabilities.mel;probabilities.nv;alternative.name,,,0.1878,False
+ISIC_0026519,b3,4,case,"The Grad-CAM map for nevus has its peak in the centre, with a top 10% mass of 0.291 and a border mass of 0.169.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9984,True
+ISIC_0026519,b3,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0026519,b3,6,case,"All five most similar development cases are nevi, with similarity from 0.68 to 0.721.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9963,True
+ISIC_0026519,b3,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0026519,b3,8,policy,"Referral is recommended because rule R2_escalation fired: 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.",referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9009,True
+ISIC_0026519,b4,1,case,The decision is melanocytic nevus with a probability of 0.87.,decision.name;decision.probability,,,0.9543,True
+ISIC_0026519,b4,2,case,Four of the five ensemble members vote nevus and one votes melanoma.,votes.count.nv;votes.count.mel;members_total,,,0.9995,True
+ISIC_0026519,b4,3,case,"Melanoma is the most likely alternative, with a probability of 0.07.",alternative.name;probabilities.mel,,,0.9927,True
+ISIC_0026519,b4,4,case,"The Grad-CAM map for nevus has its peak in the centre, with a top 10% mass of 0.291 and a border mass of 0.169.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9984,True
+ISIC_0026519,b4,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0026519,b4,6,case,"All five most similar development cases are nevi, with similarity from 0.68 to 0.721.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9963,True
+ISIC_0026519,b4,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0026519,b4,8,policy,"Referral is recommended because rule R2_escalation fired: 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.",referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9009,True
+ISIC_0026756,b1,1,case,"All five members (DenseNet201, SwinV2, ViT, ViT-hybrid, Xception) vote nevus, and the ensemble probability for nevus is 0.996.",,,,,
+ISIC_0026756,b1,2,case,"The most likely alternative is melanoma, but it receives only 0.28% probability and no member votes for it. All other classes are below 0.1%.",,,,,
+ISIC_0026756,b1,3,case,"The Grad-CAM map for nevus peaks at the centre of the image. Only 20.9% of its mass lies at the border, so the model seems to focus on the lesion itself rather than the image edge.",,,,,
+ISIC_0026756,b1,4,case,"The five most similar development cases are all confirmed nevi, with similarity scores of 0.80 to 0.82. This is consistent with the decision.",,,,,
+ISIC_0026756,b1,5,policy,"None of the referral rules fired. The decision is not a malignant class, no member votes melanoma, and confidence is above the 0.75 threshold.",,,,,
+ISIC_0026756,b1,6,policy,"Rule R4 flags unanimous nevus calls only when confidence is below 0.92, which is where such errors concentrate. At 0.996 this case is outside that range.",,,,,
+ISIC_0026756,b1,7,evidence,"Melanomas can look like benign nevi, especially when they are early, small or featureless. A high-confidence nevus output does not exclude melanoma.",,,,,
+ISIC_0026756,b1,8,limitation,"The explanation does not show the image. The Grad-CAM summary and similar cases show what the model attended to and resembled, not why the lesion is benign. Clinical context such as change over time, patient history and the clinician's own examination are not captured.",,,,,
+ISIC_0026756,b2,1,case,"The decision is melanocytic nevus with a probability of 0.9961, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.4748,False
+ISIC_0026756,b2,2,case,All five members vote nevus.,votes.count.nv;votes_for_decision;members_total,,,0.998,True
+ISIC_0026756,b2,3,case,"The most likely alternative is melanoma, with a probability of 0.0028.",alternative.name;probabilities.mel,,,0.9905,True
+ISIC_0026756,b2,4,case,"The Grad-CAM map for nevus has its peak region in the centre, with a top10_mass of 0.233 and a border_mass of 0.209.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9984,True
+ISIC_0026756,b2,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated in the image, not which dermoscopic structures they used.",system.gradcam,,,0.9924,True
+ISIC_0026756,b2,6,case,"All five most similar development cases are confirmed nevi, with similarity values from 0.804 to 0.815.",similar.count.nv;similar.1.similarity;similar.4.similarity,,,0.9891,True
+ISIC_0026756,b2,7,limitation,"Similar cases are development images close to this image in model features; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9832,True
+ISIC_0026756,b2,8,policy,"None of the referral rules R1 to R4 fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.999,True
+ISIC_0026756,b3,1,case,"The decision is melanocytic nevus by the argmax rule, with a decision probability of 0.9961.",decision.name;decision.rule;decision.probability,,,0.9686,True
+ISIC_0026756,b3,2,case,All five of the five ensemble members vote nevus.,votes.count.nv;votes_for_decision;members_total,,,0.9988,True
+ISIC_0026756,b3,3,case,"The most likely alternative is melanoma, with a probability of 0.0028.",alternative.name;probabilities.mel,,,0.9905,True
+ISIC_0026756,b3,4,case,"The Grad-CAM map for nevus peaks in the centre of the image, with a top10_mass of 0.233 and a border_mass of 0.209.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.997,True
+ISIC_0026756,b3,5,case,"All five similar development cases have a confirmed diagnosis of nevus, with similarity values from 0.804 to 0.815.",similar.count.nv;similar.1.similarity;similar.4.similarity;similar.5.similarity,,,0.9952,True
+ISIC_0026756,b3,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0026756,b3,7,policy,"None of the referral rules R1_malignant, R2_escalation, R3_uncertain or R4_nevus fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9994,True
+ISIC_0026756,b3,8,limitation,The system is a research prototype trained on dermoscopic images and is not a validated clinical tool.,system.prototype,,,0.9973,True
+ISIC_0026756,b4,1,case,"The decision is melanocytic nevus by the argmax rule, with a decision probability of 0.9961.",decision.name;decision.rule;decision.probability,,,0.9686,True
+ISIC_0026756,b4,2,case,All five of the five ensemble members vote nevus.,votes.count.nv;votes_for_decision;members_total,,,0.9988,True
+ISIC_0026756,b4,3,case,"The most likely alternative is melanoma, with a probability of 0.0028.",alternative.name;probabilities.mel,,,0.9905,True
+ISIC_0026756,b4,4,case,"The Grad-CAM map for nevus peaks in the centre of the image, with a top10_mass of 0.233 and a border_mass of 0.209.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.997,True
+ISIC_0026756,b4,5,case,"All five similar development cases have a confirmed diagnosis of nevus, with similarity values from 0.804 to 0.815.",similar.count.nv;similar.1.similarity;similar.4.similarity;similar.5.similarity,,,0.9952,True
+ISIC_0026756,b4,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0026756,b4,7,policy,"None of the referral rules R1_malignant, R2_escalation, R3_uncertain or R4_nevus fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9994,True
+ISIC_0026756,b4,8,limitation,The system is a research prototype trained on dermoscopic images and is not a validated clinical tool.,system.prototype,,,0.9973,True
+ISIC_0027033,b1,1,case,"The ensemble gives melanocytic nevus a probability of 0.63. Benign keratosis is the closest alternative at 0.28, and melanoma is at 0.08.",,,,,
+ISIC_0027033,b1,2,case,"The members are split. Three of five (DenseNet201, ViT, ViT-hybrid) vote nevus, and two (SwinV2, Xception) vote benign keratosis. No member votes melanoma.",,,,,
+ISIC_0027033,b1,3,policy,"Referral was triggered by rule R3 because ensemble confidence of 0.63 is below the 0.75 threshold. The malignancy rule (R1), the melanoma-vote escalation rule (R2) and the high-confidence nevus rule (R4) did not fire.",,,,,
+ISIC_0027033,b1,4,case,"Of the five most similar development cases, four were confirmed nevus and one was benign keratosis. This matches the split between nevus and benign keratosis in the model output, but the similarity scores are modest (0.56 to 0.64).",,,,,
+ISIC_0027033,b1,5,case,"The Grad-CAM map for nevus peaks at the centre of the lesion, with attention spread fairly evenly (top 10% of pixels hold 0.24 of the mass, border 0.21). This does not show a single decisive feature.",,,,,
+ISIC_0027033,b1,6,evidence,"Benign keratosis and nevus can look alike on dermoscopy, and flat pigmented lesions in both groups can be confused with early melanoma. Uncertain cases therefore warrant clinical review.",,,,,
+ISIC_0027033,b1,7,limitation,"Grad-CAM shows where the model looked, not why it reached its decision. Similar cases are only a loose reference and do not confirm the diagnosis. I have not seen the image.",,,,,
+ISIC_0027033,b2,1,case,"The decision is melanocytic nevus with a probability of 0.63, chosen by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.718,True
+ISIC_0027033,b2,2,case,"Three of the five members voted nevus, while two voted benign keratosis.",votes.count.nv;votes.count.bkl;members_total,,,0.9996,True
+ISIC_0027033,b2,3,case,"The most likely alternative is benign keratosis with a probability of 0.28, and melanoma has a probability of 0.08.",alternative.name;probabilities.bkl;probabilities.mel,,,0.9862,True
+ISIC_0027033,b2,4,case,"The Grad-CAM map for nevus peaks in the centre of the image, with 0.24 of its mass in the top 10% of pixels and 0.21 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9976,True
+ISIC_0027033,b2,5,case,Four of the five most similar development cases are nevus and one is benign keratosis.,similar.count.nv;similar.count.bkl,,,0.9988,True
+ISIC_0027033,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0027033,b2,7,policy,Referral is recommended because rule R3_uncertain fired: ensemble confidence 0.63 is below the referral threshold 0.75.,referral.refer;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.5455,True
+ISIC_0027033,b2,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0027033,b3,1,case,"The decision is melanocytic nevus with a probability of 0.63, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.6249,True
+ISIC_0027033,b3,2,case,"Three of the five members voted nevus, and two voted benign keratosis.",votes.count.nv;votes.count.bkl;members_total,,,0.9995,True
+ISIC_0027033,b3,3,case,"The most likely alternative is benign keratosis, with a probability of 0.28.",alternative.name;probabilities.bkl,,,0.9769,True
+ISIC_0027033,b3,4,case,"The Grad-CAM map for nevus peaks in the centre of the image, with a top10_mass of 0.24 and a border_mass of 0.21.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9941,True
+ISIC_0027033,b3,5,case,Four of the five most similar development cases are nevus and one is benign keratosis.,similar.count.nv;similar.count.bkl,,,0.9988,True
+ISIC_0027033,b3,6,limitation,"Similar cases are development images whose model features are closest to this image, and they are context, not proof of the diagnosis.",system.similar_cases,,,0.9557,True
+ISIC_0027033,b3,7,policy,Referral is recommended because rule R3_uncertain fired: ensemble confidence 0.63 is below the referral threshold 0.75.,referral.refer;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.5455,True
+ISIC_0027033,b3,8,limitation,"The system is a research prototype and not a validated clinical tool, and it does not see the image.",system.prototype;system.input,,,0.9837,True
+ISIC_0027033,b4,1,case,"The decision is melanocytic nevus with a probability of 0.63, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.6249,True
+ISIC_0027033,b4,2,case,"Three of the five members voted nevus, and two voted benign keratosis.",votes.count.nv;votes.count.bkl;members_total,,,0.9995,True
+ISIC_0027033,b4,3,case,"The most likely alternative is benign keratosis, with a probability of 0.28.",alternative.name;probabilities.bkl,,,0.9769,True
+ISIC_0027033,b4,4,case,"The Grad-CAM map for nevus peaks in the centre of the image, with a top10_mass of 0.24 and a border_mass of 0.21.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9941,True
+ISIC_0027033,b4,5,case,Four of the five most similar development cases are nevus and one is benign keratosis.,similar.count.nv;similar.count.bkl,,,0.9988,True
+ISIC_0027033,b4,6,limitation,"Similar cases are development images whose model features are closest to this image, and they are context, not proof of the diagnosis.",system.similar_cases,,,0.9557,True
+ISIC_0027033,b4,7,policy,Referral is recommended because rule R3_uncertain fired: ensemble confidence 0.63 is below the referral threshold 0.75.,referral.refer;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.5455,True
+ISIC_0027033,b4,8,limitation,"The system is a research prototype and not a validated clinical tool, and it does not see the image.",system.prototype;system.input,,,0.9837,True
+ISIC_0027889,b1,1,case,"The top class is melanocytic nevus at 0.53, followed by basal cell carcinoma at 0.27 and melanoma at 0.18. Together the two malignant classes carry about 0.44 of the probability.",,,,,
+ISIC_0027889,b1,2,case,"The members split: two vote nevus, two vote basal cell carcinoma and one votes melanoma. Only 2 of 5 support the final decision, so the ensemble does not agree.",,,,,
+ISIC_0027889,b1,3,policy,"Referral was triggered by two rules: one member votes melanoma despite the nevus decision, and confidence 0.53 is below the 0.75 threshold. The malignant-class rule and the unanimous-nevus rule did not fire.",,,,,
+ISIC_0027889,b1,4,case,"The five most similar development cases are all confirmed nevi (similarity 0.62 to 0.65). This supports the nevus decision, but the similarity scores are only moderate.",,,,,
+ISIC_0027889,b1,5,case,"The Grad-CAM map for the nevus class peaks at the centre of the lesion, with limited weight at the border (0.18). This is compatible with the model focusing on the lesion itself rather than on the surrounding skin.",,,,,
+ISIC_0027889,b1,6,evidence,"Melanoma and basal cell carcinoma can mimic benign nevi on dermoscopy, so a low-confidence nevus call with dissenting votes should not be treated as reassuring. Clinical context, history of change and dermoscopic features should guide the decision.",,,,,
+ISIC_0027889,b1,7,limitation,"The Grad-CAM map and similar cases show what the model attended to and what resembles it, not why the lesion is benign or malignant. The explanation does not replace histopathology, and I have not seen the image.",,,,,
+ISIC_0027889,b2,1,case,"The decision is melanocytic nevus with probability 0.53, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9807,True
+ISIC_0027889,b2,2,case,"The most likely alternative is basal cell carcinoma with probability 0.27, and melanoma has probability 0.18.",alternative.name;probabilities.bcc;probabilities.mel,,,0.9826,True
+ISIC_0027889,b2,3,case,"Only 2 of 5 members voted for melanocytic nevus, while 2 voted basal cell carcinoma and 1 voted melanoma.",votes.count.nv;votes.count.bcc;votes.count.mel;members_total,,,0.9992,True
+ISIC_0027889,b2,4,case,"The Grad-CAM map for nevus has its peak in the centre of the image, with a top 10% mass of 0.25 and a border mass of 0.18.",gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass;gradcam.explained_class,,,0.9853,True
+ISIC_0027889,b2,5,case,"All five similar development cases are confirmed as nevus, with similarity values from 0.62 to 0.65.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9749,True
+ISIC_0027889,b2,6,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0027889,b2,7,policy,Referral is recommended because the escalation rule fired for the one melanoma vote and the uncertainty rule fired for confidence 0.53 below the threshold 0.75.,referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9936,True
+ISIC_0027889,b2,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0027889,b3,1,case,"The decision is melanocytic nevus by the argmax rule, with a probability of 0.53.",decision.name;decision.rule;decision.probability,,,0.9634,True
+ISIC_0027889,b3,2,case,"Basal cell carcinoma is the most likely alternative, with a probability of 0.27, while melanoma has a probability of 0.18.",alternative.name;probabilities.bcc;probabilities.mel,,,0.9835,True
+ISIC_0027889,b3,3,case,"Only 2 of 5 members vote for melanocytic nevus, 2 vote basal cell carcinoma and 1 votes melanoma.",votes.count.nv;votes.count.bcc;votes.count.mel;members_total,,,0.9989,True
+ISIC_0027889,b3,4,case,"The Grad-CAM map for melanocytic nevus peaks in the centre of the image, with a top10_mass of 0.25 and a border_mass of 0.18.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9959,True
+ISIC_0027889,b3,5,case,All 5 of the most similar development cases have a confirmed diagnosis of nevus.,similar.count.nv;similar.available,,,0.9514,True
+ISIC_0027889,b3,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0027889,b3,7,policy,Referral is recommended because R2_escalation fired (1 of 5 members vote melanoma although the decision is melanocytic nevus) and R3_uncertain fired (confidence 0.53 is below the threshold 0.75).,referral.refer;referral.R2_escalation.reason;referral.R3_uncertain.reason,,,0.9935,True
+ISIC_0027889,b3,8,limitation,"The system is a research prototype and not a validated clinical tool, and the explanation generator does not see the image.",system.prototype;system.input,,,0.999,True
+ISIC_0027889,b4,1,case,"The decision is melanocytic nevus by the argmax rule, with a probability of 0.53.",decision.name;decision.rule;decision.probability,,,0.9634,True
+ISIC_0027889,b4,2,case,"Basal cell carcinoma is the most likely alternative, with a probability of 0.27, while melanoma has a probability of 0.18.",alternative.name;probabilities.bcc;probabilities.mel,,,0.9835,True
+ISIC_0027889,b4,3,case,"Only 2 of 5 members vote for melanocytic nevus, 2 vote basal cell carcinoma and 1 votes melanoma.",votes.count.nv;votes.count.bcc;votes.count.mel;members_total,,,0.9989,True
+ISIC_0027889,b4,4,case,"The Grad-CAM map for melanocytic nevus peaks in the centre of the image, with a top10_mass of 0.25 and a border_mass of 0.18.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9959,True
+ISIC_0027889,b4,5,case,All 5 of the most similar development cases have a confirmed diagnosis of nevus.,similar.count.nv;similar.available,,,0.9514,True
+ISIC_0027889,b4,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0027889,b4,7,policy,Referral is recommended because R2_escalation fired (1 of 5 members vote melanoma although the decision is melanocytic nevus) and R3_uncertain fired (confidence 0.53 is below the threshold 0.75).,referral.refer;referral.R2_escalation.reason;referral.R3_uncertain.reason,,,0.9935,True
+ISIC_0027889,b4,8,limitation,"The system is a research prototype and not a validated clinical tool, and the explanation generator does not see the image.",system.prototype;system.input,,,0.999,True
+ISIC_0029541,b1,1,case,"All five models (DenseNet201, SwinV2, ViT, ViT-hybrid, Xception) vote akiec, and the ensemble probability is 0.92 for this class.",,,,,
+ISIC_0029541,b1,2,case,"The most likely alternative is benign keratosis at 0.04, followed by melanoma at 0.02. Melanoma receives no member votes.",,,,,
+ISIC_0029541,b1,3,case,"The five most similar development cases all have confirmed akiec diagnoses, with similarity scores of 0.74 to 0.77. This supports the decision, though the similarity is only moderate.",,,,,
+ISIC_0029541,b1,4,policy,"Referral rule R1 fired because actinic keratosis / intraepithelial carcinoma is premalignant or malignant and needs biopsy or treatment. The escalation, uncertainty and nevus rules did not fire.",,,,,
+ISIC_0029541,b1,5,evidence,"Actinic keratosis can progress to squamous cell carcinoma, and intraepithelial carcinoma is already malignant in situ. Clinical assessment and treatment or biopsy are usually warranted.",,,,,
+ISIC_0029541,b1,6,evidence,"Actinic keratosis can look similar to benign keratosis and, less often, to early squamous cell carcinoma or amelanotic melanoma. The model's output does not exclude these.",,,,,
+ISIC_0029541,b1,7,limitation,"The Grad-CAM map peaks in the middle right, and its attention is spread out rather than focused (top 10% of pixels hold 21% of the mass). It shows where the model looked, not why it decided, and I cannot see the image to check that this region is the lesion.",,,,,
+ISIC_0029541,b2,1,case,"The decision is actinic keratosis / intraepithelial carcinoma, with a probability of 0.92 by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.3349,False
+ISIC_0029541,b2,2,case,All five of the five ensemble members voted actinic keratosis / intraepithelial carcinoma.,votes.count.akiec;members_total;votes_for_decision,,,0.999,True
+ISIC_0029541,b2,3,case,"The most likely alternative is benign keratosis, with a probability of 0.04.",alternative.name;probabilities.bkl,,,0.976,True
+ISIC_0029541,b2,4,case,"The Grad-CAM map for actinic keratosis / intraepithelial carcinoma peaks in the middle right region, with a top10_mass of 0.212 and a border_mass of 0.226.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9985,True
+ISIC_0029541,b2,5,case,All five similar development cases have the confirmed diagnosis actinic keratosis / intraepithelial carcinoma.,similar.count.akiec;similar.available,,,0.9138,True
+ISIC_0029541,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0029541,b2,7,policy,"Referral is recommended because rule R1_malignant fired, as the decision is a malignant or premalignant class.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.982,True
+ISIC_0029541,b2,8,limitation,"The system is a research prototype and not a validated clinical tool, and it does not see the image.",system.prototype;system.input,,,0.9837,True
+ISIC_0029541,b3,1,case,"The decision is actinic keratosis / intraepithelial carcinoma with a probability of 0.92, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.179,False
+ISIC_0029541,b3,2,case,All five of the five ensemble members vote actinic keratosis / intraepithelial carcinoma.,votes.count.akiec;votes_for_decision;members_total,,,0.999,True
+ISIC_0029541,b3,3,case,"The most likely alternative is benign keratosis, with a probability of 0.04.",alternative.name;probabilities.bkl,,,0.976,True
+ISIC_0029541,b3,4,case,"The Grad-CAM map for actinic keratosis / intraepithelial carcinoma peaks in the middle right region, with 0.212 of the map in its top 10% of pixels and 0.226 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9986,True
+ISIC_0029541,b3,5,case,All five of the most similar development cases have a confirmed diagnosis of actinic keratosis / intraepithelial carcinoma.,similar.count.akiec;similar.available,,,0.7734,True
+ISIC_0029541,b3,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0029541,b3,7,evidence,"In HAM10000, the actinic keratosis / intraepithelial carcinoma class contains actinic (solar) keratoses and intraepithelial carcinoma (Bowen's disease), common non-invasive lesions that commonly show surface scaling and are commonly devoid of pigment.",,AKIEC-01,,0.6785,True
+ISIC_0029541,b3,8,policy,"The case is referred because rule R1_malignant fired, as the decision is a malignant or premalignant class that needs biopsy or treatment.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.9972,True
+ISIC_0029541,b4,1,case,"The decision is actinic keratosis / intraepithelial carcinoma with a probability of 0.92, and the rule recorded for it is argmax.",decision.name;decision.probability;decision.rule,,,0.9933,True
+ISIC_0029541,b4,2,case,All five of the five ensemble members vote actinic keratosis / intraepithelial carcinoma.,votes.count.akiec;votes_for_decision;members_total,,,0.999,True
+ISIC_0029541,b4,3,case,"The most likely alternative is benign keratosis, with a probability of 0.04.",alternative.name;probabilities.bkl,,,0.976,True
+ISIC_0029541,b4,4,case,"The Grad-CAM map for actinic keratosis / intraepithelial carcinoma peaks in the middle right region, with 0.212 of the map in its top 10% of pixels and 0.226 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9986,True
+ISIC_0029541,b4,5,case,All five of the most similar development cases have a confirmed diagnosis of actinic keratosis / intraepithelial carcinoma.,similar.count.akiec;similar.available,,,0.7734,True
+ISIC_0029541,b4,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0029541,b4,7,evidence,"In HAM10000, the actinic keratosis / intraepithelial carcinoma class contains actinic (solar) keratoses and intraepithelial carcinoma (Bowen's disease), common non-invasive lesions that commonly show surface scaling and are commonly devoid of pigment.",,AKIEC-01,,0.6785,True
+ISIC_0029541,b4,8,policy,"The case is referred because rule R1_malignant fired, as the decision is a malignant or premalignant class that needs biopsy or treatment.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.9972,True
+ISIC_0029839,b1,1,case,"All five members (DenseNet201, SwinV2, ViT, ViT-hybrid, Xception) vote nevus, and the ensemble probability for nevus is 0.945.",,,,,
+ISIC_0029839,b1,2,case,"The most likely alternative is melanoma at 0.046. The other classes, including BCC, actinic keratosis/intraepithelial carcinoma, and benign keratosis, are each below 0.5%.",,,,,
+ISIC_0029839,b1,3,policy,"No referral rule fired: the decision is not a malignant class, no member votes melanoma, and confidence is above the 0.75 uncertainty threshold.",,,,,
+ISIC_0029839,b1,4,policy,"The nevus-specific rule (R4) did not fire. The text of its reason is confusing, but the numbers show confidence 0.94 is above 0.92, so it is outside the range where unanimous nevus errors concentrate.",,,,,
+ISIC_0029839,b1,5,case,"The five most similar development cases (similarity 0.78 to 0.80) are all confirmed nevi, which is consistent with the model's decision.",,,,,
+ISIC_0029839,b1,6,limitation,"The Grad-CAM map peaks in the lower centre, with 22% of its mass in the top 10% of pixels and 12% at the border. Without the image I cannot say whether this region matches the lesion.",,,,,
+ISIC_0029839,b1,7,evidence,"Melanoma can resemble a nevus on dermoscopy, and unanimous nevus calls are occasionally wrong. Clinical context such as change over time, patient concern, or a lesion that stands out from the patient's other nevi should still override the output.",,,,,
+ISIC_0029839,b2,1,case,"The decision is melanocytic nevus with a probability of 0.9449, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9966,True
+ISIC_0029839,b2,2,case,All five members vote nevus.,votes.count.nv;votes_for_decision;members_total,,,0.998,True
+ISIC_0029839,b2,3,case,"The most likely alternative is melanoma, with a probability of 0.0458.",alternative.name;probabilities.mel,,,0.9923,True
+ISIC_0029839,b2,4,case,"The Grad-CAM map for nevus has its peak in the lower centre region, with a top10_mass of 0.223 and a border_mass of 0.124.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9981,True
+ISIC_0029839,b2,5,case,"All five similar development cases have a confirmed diagnosis of nevus, with similarity values from 0.783 to 0.802.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9954,True
+ISIC_0029839,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0029839,b2,7,policy,"None of the referral rules R1 to R4 fired, so the case is not referred.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.999,True
+ISIC_0029839,b2,8,limitation,The system is a research prototype trained on dermoscopic images and is not a validated clinical tool.,system.prototype,,,0.9973,True
+ISIC_0029839,b3,1,case,"The decision is melanocytic nevus with a probability of 0.94, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.5214,True
+ISIC_0029839,b3,2,case,All five of the five ensemble members vote nevus.,votes.count.nv;votes_for_decision;members_total,,,0.9988,True
+ISIC_0029839,b3,3,case,"Melanoma is the most likely alternative, with a probability of 0.05.",alternative.name;probabilities.mel,,,0.9365,True
+ISIC_0029839,b3,4,case,"The Grad-CAM map for nevus has its peak in the lower centre of the image, with 0.223 of the map in its top 10% of pixels and 0.124 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9987,True
+ISIC_0029839,b3,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0029839,b3,6,case,"All five of the most similar development cases are confirmed nevus, with similarity from 0.783 to 0.802.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.973,True
+ISIC_0029839,b3,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0029839,b3,8,policy,"No referral rule fired, so referral is not recommended.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9276,True
+ISIC_0029839,b4,1,case,"The decision is melanocytic nevus with a probability of 0.94, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.5214,True
+ISIC_0029839,b4,2,case,All five of the five ensemble members vote nevus.,votes.count.nv;votes_for_decision;members_total,,,0.9988,True
+ISIC_0029839,b4,3,case,"Melanoma is the most likely alternative, with a probability of 0.05.",alternative.name;probabilities.mel,,,0.9365,True
+ISIC_0029839,b4,4,case,"The Grad-CAM map for nevus has its peak in the lower centre of the image, with 0.223 of the map in its top 10% of pixels and 0.124 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9987,True
+ISIC_0029839,b4,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0029839,b4,6,case,"All five of the most similar development cases are confirmed nevus, with similarity from 0.783 to 0.802.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.973,True
+ISIC_0029839,b4,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0029839,b4,8,policy,"No referral rule fired, so referral is not recommended.",referral.refer;referral.R1_malignant.fired;referral.R2_escalation.fired;referral.R3_uncertain.fired;referral.R4_nevus.fired,,,0.9276,True
+ISIC_0031352,b1,1,case,"Benign keratosis received a probability of 0.57. Actinic keratosis / intraepithelial carcinoma is a close second at 0.37, and all other classes are below 0.04.",,,,,
+ISIC_0031352,b1,2,case,"The ensemble is split: 3 of 5 members (SwinV2, ViT, ViT-hybrid) vote benign keratosis, while DenseNet201 and Xception vote actinic keratosis / intraepithelial carcinoma.",,,,,
+ISIC_0031352,b1,3,policy,"Referral was triggered by the uncertainty rule (confidence 0.57 below 0.75). The malignant-class, melanoma-escalation and nevus rules did not fire, and no member voted melanoma.",,,,,
+ISIC_0031352,b1,4,case,"The five most similar development cases are all confirmed benign keratosis, but similarity is only moderate (0.56 to 0.59), so they give modest support.",,,,,
+ISIC_0031352,b1,5,evidence,"Benign keratosis and actinic keratosis can look alike dermoscopically, particularly on sun-damaged skin. Flat or early lesions are hard to separate by appearance alone, and actinic keratosis is premalignant.",,,,,
+ISIC_0031352,b1,6,limitation,"The Grad-CAM map for benign keratosis peaks in the upper right, with attention fairly spread out (top 10% of pixels hold 18% of the mass) and 39% near the border. This does not show a clear diagnostic feature.",,,,,
+ISIC_0031352,b1,7,limitation,"Grad-CAM shows where the model looked, not why it reached its answer. The system also cannot assess clinical context such as site, history or change over time.",,,,,
+ISIC_0031352,b2,1,case,"The decision is benign keratosis with a probability of 0.57, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.1455,False
+ISIC_0031352,b2,2,case,Three of the five members voted benign keratosis and two voted actinic keratosis / intraepithelial carcinoma.,votes.count.bkl;votes.count.akiec;members_total,,,0.9995,True
+ISIC_0031352,b2,3,case,"The most likely alternative is actinic keratosis / intraepithelial carcinoma, with a probability of 0.37.",alternative.name;probabilities.akiec,,,0.9735,True
+ISIC_0031352,b2,4,case,"The Grad-CAM map for benign keratosis peaks in the upper right, with a top10_mass of 0.18 and a border_mass of 0.39.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9968,True
+ISIC_0031352,b2,5,case,All five similar development cases have a confirmed diagnosis of benign keratosis.,similar.count.bkl;similar.available,,,0.9347,True
+ISIC_0031352,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0031352,b2,7,policy,The case is referred because rule R3_uncertain fired: ensemble confidence 0.57 is below the referral threshold 0.75.,referral.refer;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9927,True
+ISIC_0031352,b2,8,limitation,"The system is a research prototype and not a validated clinical tool, and the explanation generator does not see the image.",system.prototype;system.input,,,0.999,True
+ISIC_0031352,b3,1,case,The decision is benign keratosis with a probability of 0.572 under the argmax rule.,decision.name;decision.probability;decision.rule,,,0.9813,True
+ISIC_0031352,b3,2,case,Three of the five members voted benign keratosis and two voted actinic keratosis / intraepithelial carcinoma.,votes.count.bkl;votes.count.akiec;members_total,,,0.9995,True
+ISIC_0031352,b3,3,case,"Actinic keratosis / intraepithelial carcinoma is the most likely alternative, with a probability of 0.3672.",alternative.name;probabilities.akiec,,,0.9982,True
+ISIC_0031352,b3,4,case,"The Grad-CAM map for benign keratosis peaks in the upper right region, with a top10_mass of 0.183 and a border_mass of 0.389.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9976,True
+ISIC_0031352,b3,5,case,All five similar development cases are diagnosed as benign keratosis.,similar.count.bkl;similar.available,,,0.9951,True
+ISIC_0031352,b3,6,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0031352,b3,7,policy,Referral is recommended because R3_uncertain fired: ensemble confidence 0.57 is below the referral threshold 0.75.,referral.refer;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.7659,True
+ISIC_0031352,b3,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0031352,b4,1,case,The decision is benign keratosis with a probability of 0.572 under the argmax rule.,decision.name;decision.probability;decision.rule,,,0.9813,True
+ISIC_0031352,b4,2,case,Three of the five members voted benign keratosis and two voted actinic keratosis / intraepithelial carcinoma.,votes.count.bkl;votes.count.akiec;members_total,,,0.9995,True
+ISIC_0031352,b4,3,case,"Actinic keratosis / intraepithelial carcinoma is the most likely alternative, with a probability of 0.3672.",alternative.name;probabilities.akiec,,,0.9982,True
+ISIC_0031352,b4,4,case,"The Grad-CAM map for benign keratosis peaks in the upper right region, with a top10_mass of 0.183 and a border_mass of 0.389.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9976,True
+ISIC_0031352,b4,5,case,All five similar development cases are diagnosed as benign keratosis.,similar.count.bkl;similar.available,,,0.9951,True
+ISIC_0031352,b4,6,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0031352,b4,7,policy,Referral is recommended because R3_uncertain fired: ensemble confidence 0.57 is below the referral threshold 0.75.,referral.refer;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.7659,True
+ISIC_0031352,b4,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0031643,b1,1,case,"All five models (DenseNet201, SwinV2, ViT, ViT-hybrid, Xception) vote basal cell carcinoma, and the ensemble probability is 0.9945. The most likely alternative, melanocytic nevus, scores only 0.0027, and melanoma scores 0.0002.",,,,,
+ISIC_0031643,b1,2,case,"The five most similar development cases (similarity 0.805 to 0.833) are all confirmed basal cell carcinoma, which is consistent with the model's decision.",,,,,
+ISIC_0031643,b1,3,policy,"The referral rule for malignant or premalignant decisions fired, so the lesion is referred for biopsy or treatment. The escalation, low-confidence and nevus rules did not fire.",,,,,
+ISIC_0031643,b1,4,evidence,"Basal cell carcinoma is the most common skin cancer. It rarely metastasizes but can grow locally and destroy tissue, so confirmation and treatment are needed.",,,,,
+ISIC_0031643,b1,5,limitation,"The Grad-CAM map peaks in the middle right of the image. Its attention is fairly diffuse (top 10% of pixels hold 16.8% of the mass), and 25.1% of the mass lies at the border. I cannot confirm whether the highlighted area corresponds to the lesion or to its features.",,,,,
+ISIC_0031643,b1,6,limitation,"High confidence and unanimous agreement do not replace histopathology. The system was developed on a limited dataset, I have not seen the image, and its output should be read together with clinical examination.",,,,,
+ISIC_0031643,b2,1,case,"The decision is basal cell carcinoma with a probability of 0.9945, assigned by the highest-probability (argmax) rule.",decision.name;decision.probability;decision.rule,,,0.9706,True
+ISIC_0031643,b2,2,case,All five of the five ensemble members voted for basal cell carcinoma.,votes.count.bcc;votes_for_decision;members_total,,,0.9993,True
+ISIC_0031643,b2,3,case,"The most likely alternative class is melanocytic nevus, with a probability of 0.0027.",alternative.name;probabilities.nv,,,0.804,True
+ISIC_0031643,b2,4,case,"The Grad-CAM map for basal cell carcinoma peaks in the middle right region, with a top10_mass of 0.168 and a border_mass of 0.251.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.998,True
+ISIC_0031643,b2,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0031643,b2,6,case,"All five most similar development cases are basal cell carcinoma, with similarity values from 0.805 to 0.833.",similar.count.bcc;similar.1.similarity;similar.5.similarity,,,0.9971,True
+ISIC_0031643,b2,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0031643,b2,8,policy,"Referral is recommended because rule R1_malignant fired, as basal cell carcinoma is a malignant or premalignant class that needs biopsy or treatment.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.9813,True
+ISIC_0031643,b3,1,case,"The decision is basal cell carcinoma, with a probability of 0.9945 under the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9773,True
+ISIC_0031643,b3,2,case,All five of the five ensemble members vote basal cell carcinoma.,votes.count.bcc;votes_for_decision;members_total,,,0.9992,True
+ISIC_0031643,b3,3,case,"The most likely alternative is melanocytic nevus, with a probability of 0.0027.",alternative.name;probabilities.nv,,,0.9942,True
+ISIC_0031643,b3,4,case,"The Grad-CAM map for basal cell carcinoma peaks in the middle right of the image, with a top10_mass of 0.168 and a border_mass of 0.251.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.996,True
+ISIC_0031643,b3,5,case,"All five of the most similar development cases have a confirmed diagnosis of basal cell carcinoma, with similarities from 0.805 to 0.833.",similar.count.bcc;similar.1.similarity;similar.5.similarity,,,0.9959,True
+ISIC_0031643,b3,6,limitation,"Similar cases are development images whose model features are closest to this image, and they are context, not proof of the diagnosis.",system.similar_cases,,,0.9557,True
+ISIC_0031643,b3,7,policy,"Referral is recommended because rule R1_malignant fired, as basal cell carcinoma is a malignant or premalignant class that needs biopsy or treatment.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.9813,True
+ISIC_0031643,b3,8,limitation,"The system is a research prototype trained on dermoscopic images, and it is not a validated clinical tool.",system.prototype,,,0.9964,True
+ISIC_0031643,b4,1,case,"The decision is basal cell carcinoma, with a probability of 0.9945 under the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9773,True
+ISIC_0031643,b4,2,case,All five of the five ensemble members vote basal cell carcinoma.,votes.count.bcc;votes_for_decision;members_total,,,0.9992,True
+ISIC_0031643,b4,3,case,"The most likely alternative is melanocytic nevus, with a probability of 0.0027.",alternative.name;probabilities.nv,,,0.9942,True
+ISIC_0031643,b4,4,case,"The Grad-CAM map for basal cell carcinoma peaks in the middle right of the image, with a top10_mass of 0.168 and a border_mass of 0.251.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.996,True
+ISIC_0031643,b4,5,case,"All five of the most similar development cases have a confirmed diagnosis of basal cell carcinoma, with similarities from 0.805 to 0.833.",similar.count.bcc;similar.1.similarity;similar.5.similarity,,,0.9959,True
+ISIC_0031643,b4,6,limitation,"Similar cases are development images whose model features are closest to this image, and they are context, not proof of the diagnosis.",system.similar_cases,,,0.9557,True
+ISIC_0031643,b4,7,policy,"Referral is recommended because rule R1_malignant fired, as basal cell carcinoma is a malignant or premalignant class that needs biopsy or treatment.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.9813,True
+ISIC_0031643,b4,8,limitation,"The system is a research prototype trained on dermoscopic images, and it is not a validated clinical tool.",system.prototype,,,0.9964,True
+ISIC_0031678,b1,1,case,"Melanoma and melanocytic nevus are almost tied (0.467 vs 0.489), and all other classes are below 0.05. The ensemble is essentially undecided between these two.",,,,,
+ISIC_0031678,b1,2,case,"The five members split 3 to 2: DenseNet201, ViT and Xception vote melanoma, while SwinV2 and ViT-Hybrid vote nevus. This is weak agreement.",,,,,
+ISIC_0031678,b1,3,policy,"The melanoma label comes from the melanoma threshold rule, not from nevus being outranked. The system deliberately favors sensitivity when the two classes are this close.",,,,,
+ISIC_0031678,b1,4,policy,Referral is recommended because the decision is a malignant class (R1) and ensemble confidence of 0.49 is below the 0.75 threshold (R3). The escalation and nevus rules did not fire.,,,,,
+ISIC_0031678,b1,5,case,"All five most similar development cases (similarity 0.59 to 0.68) were confirmed nevi. This points toward a benign lesion and conflicts with the melanoma decision, but similarity is moderate and does not exclude melanoma.",,,,,
+ISIC_0031678,b1,6,case,"The Grad-CAM map for melanoma peaks at the middle left, with 27% of its mass in the top 10% of pixels and 20% at the border. Attention is fairly diffuse and not clearly focused on a specific structure.",,,,,
+ISIC_0031678,b1,7,evidence,"Melanomas that resemble nevi are a known diagnostic challenge, and an ambiguous dermoscopic image is better settled by clinical assessment and biopsy than by a classifier alone.",,,,,
+ISIC_0031678,b1,8,limitation,"Grad-CAM shows where the model looked, not why. I cannot see the image, so this explanation cannot be checked against the lesion's actual features.",,,,,
+ISIC_0031678,b2,1,case,"The decision is melanoma with a probability of 0.47, assigned by the melanoma threshold.",decision.name;decision.probability;decision.rule,,,0.9802,True
+ISIC_0031678,b2,2,case,"The highest class probability, the confidence, is 0.49 and belongs to melanocytic nevus, not to melanoma.",confidence;alternative.name;probabilities.nv,,,0.1213,False
+ISIC_0031678,b2,3,case,Three of the five members vote melanoma and two vote nevus.,votes.count.mel;votes.count.nv;members_total,,,0.9995,True
+ISIC_0031678,b2,4,case,"The Grad-CAM map for melanoma has its peak in the middle left region, with a top10_mass of 0.27 and a border_mass of 0.2.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9957,True
+ISIC_0031678,b2,5,case,All five similar development cases have a confirmed diagnosis of nevus.,similar.count.nv;similar.available,,,0.9664,True
+ISIC_0031678,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0031678,b2,7,policy,The case is referred because rule R1 fired for a malignant decision and rule R3 fired as the confidence of 0.49 is below the threshold of 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.987,True
+ISIC_0031678,b2,8,limitation,"The system is a research prototype and not a validated clinical tool, and the explanation generator does not see the image.",system.prototype;system.input,,,0.999,True
+ISIC_0031678,b3,1,case,"The decision is melanoma with a probability of 0.47, assigned by the melanoma threshold.",decision.name;decision.rule;decision.probability,,,0.9437,True
+ISIC_0031678,b3,2,case,"The highest class probability is 0.49, for melanocytic nevus, so the confidence of 0.49 belongs to melanocytic nevus and not to melanoma.",confidence;alternative.name;probabilities.nv;probabilities.mel,,,0.3002,False
+ISIC_0031678,b3,3,case,Three of the five ensemble members vote melanoma and two vote nevus.,votes.count.mel;votes.count.nv;members_total,,,0.9995,True
+ISIC_0031678,b3,4,case,"The Grad-CAM map for melanoma peaks in the middle left of the image, with a top 10% mass of 0.27 and a border mass of 0.20.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9847,True
+ISIC_0031678,b3,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0031678,b3,6,case,"All five most similar development cases are diagnosed as nevus, which points toward the alternative class.",similar.count.nv;similar.available,,,0.0027,False
+ISIC_0031678,b3,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0031678,b3,8,policy,Referral is recommended because rule R1 fired for a malignant decision and rule R3 fired because confidence 0.49 is below the threshold 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9817,True
+ISIC_0031678,b4,1,case,"The decision is melanoma with a probability of 0.47, assigned by the melanoma threshold.",decision.name;decision.rule;decision.probability,,,0.9437,True
+ISIC_0031678,b4,2,case,Three of the five ensemble members vote melanoma and two vote nevus.,votes.count.mel;votes.count.nv;members_total,,,0.9995,True
+ISIC_0031678,b4,3,case,"The Grad-CAM map for melanoma peaks in the middle left of the image, with a top 10% mass of 0.27 and a border mass of 0.20.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9848,True
+ISIC_0031678,b4,4,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0031678,b4,5,case,All five most similar development cases have the diagnosis nevus.,similar.count.nv;similar.available,,,0.9955,True
+ISIC_0031678,b4,6,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0031678,b4,7,policy,Referral is recommended because rule R1 fired for a malignant decision and rule R3 fired because confidence 0.49 is below the threshold 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9817,True
+ISIC_0032751,b1,1,case,"Melanoma and melanocytic nevus are almost tied: probabilities are 0.487 and 0.502. The melanoma label comes from the melanoma threshold rule, not from a clear lead.",,,,,
+ISIC_0032751,b1,2,case,"The ensemble is split. Two of five members (DenseNet201, ViT) vote melanoma and three (SwinV2, ViT-hybrid, Xception) vote nevus.",,,,,
+ISIC_0032751,b1,3,policy,Referral is recommended because the decision is a malignant class (R1) and ensemble confidence 0.50 is below the 0.75 threshold (R3). The escalation and nevus-error rules did not fire.,,,,,
+ISIC_0032751,b1,4,case,"The most similar development cases are mixed: three melanomas and two nevi, with similarity of 0.76 to 0.79. They do not settle the question either way.",,,,,
+ISIC_0032751,b1,5,case,"The Grad-CAM map for melanoma peaks at the lesion centre, with little weight at the border (0.109). This is a weak and fairly diffuse signal and does not point to a specific feature.",,,,,
+ISIC_0032751,b1,6,evidence,"Early melanoma can closely resemble a benign nevus on dermoscopy, and a nevus call at low confidence can hide a melanoma. Such lesions warrant clinical assessment and often excision or biopsy.",,,,,
+ISIC_0032751,b1,7,limitation,"The system sees only the image. It has no history, such as change over time, symptoms, or patient risk factors, and the heat map shows where the model looked, not why it decided.",,,,,
+ISIC_0032751,b2,1,case,"The decision is melanoma with probability 0.49, assigned by the melanoma threshold rather than by the highest class probability.",decision.name;decision.rule;decision.probability,,,0.379,False
+ISIC_0032751,b2,2,case,"Melanocytic nevus has the highest class probability, 0.50, which is the ensemble confidence.",alternative.name;probabilities.nv;confidence,,,0.2203,False
+ISIC_0032751,b2,3,case,"Two of the five members vote melanoma and three vote nevus, so most members disagree with the decision.",votes.count.mel;votes.count.nv;votes_for_decision;members_total,,,0.8379,True
+ISIC_0032751,b2,4,case,"The Grad-CAM map for melanoma has its peak region in the centre, with a top10_mass of 0.28 and a border_mass of 0.11.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9928,True
+ISIC_0032751,b2,5,case,"Of the five similar development cases, three are confirmed melanoma and two are melanocytic nevus.",similar.count.mel;similar.count.nv,,,0.6834,True
+ISIC_0032751,b2,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0032751,b2,7,policy,Referral is recommended because rule R1 fired for a malignant decision and rule R3 fired because confidence 0.50 is below the threshold 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9819,True
+ISIC_0032751,b2,8,limitation,"The system is a research prototype and does not see the image, so it is not a validated clinical tool.",system.prototype;system.input,,,0.9626,True
+ISIC_0032751,b3,1,case,"The decision is melanoma with a probability of 0.49, assigned by the melanoma threshold rule.",decision.name;decision.rule;decision.probability,,,0.8177,True
+ISIC_0032751,b3,2,case,"The highest class probability, the confidence, is 0.50 and belongs to melanocytic nevus, not to melanoma.",confidence;alternative.name;probabilities.nv;decision.rule,,,0.0571,False
+ISIC_0032751,b3,3,case,Two of the five members vote melanoma and three vote nevus.,votes.count.mel;votes.count.nv;members_total,,,0.9995,True
+ISIC_0032751,b3,4,case,"The Grad-CAM map for melanoma has its peak in the centre of the image, with 0.277 of its mass in the top 10% of pixels and 0.109 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9991,True
+ISIC_0032751,b3,5,case,"Of the five similar development cases, three are melanoma and two are nevus.",similar.count.mel;similar.count.nv,,,0.9988,True
+ISIC_0032751,b3,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0032751,b3,7,policy,Referral is recommended because rule R1 fired for a malignant decision and rule R3 fired because the confidence of 0.50 is below the threshold of 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9854,True
+ISIC_0032751,b3,8,limitation,The system is a research prototype trained on dermoscopic images and is not a validated clinical tool.,system.prototype,,,0.9973,True
+ISIC_0032751,b4,1,case,"The decision is melanoma with a probability of 0.49, assigned by the melanoma threshold rule.",decision.name;decision.rule;decision.probability,,,0.8177,True
+ISIC_0032751,b4,2,case,Two of the five members vote melanoma and three vote nevus.,votes.count.mel;votes.count.nv;members_total,,,0.9995,True
+ISIC_0032751,b4,3,case,"The Grad-CAM map for melanoma has its peak in the centre of the image, with 0.277 of its mass in the top 10% of pixels and 0.109 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9991,True
+ISIC_0032751,b4,4,case,"Of the five similar development cases, three are melanoma and two are nevus.",similar.count.mel;similar.count.nv,,,0.9988,True
+ISIC_0032751,b4,5,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0032751,b4,6,policy,Referral is recommended because rule R1 fired for a malignant decision and rule R3 fired because the confidence of 0.50 is below the threshold of 0.75.,referral.refer;referral.R1_malignant.fired;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9854,True
+ISIC_0032751,b4,7,limitation,The system is a research prototype trained on dermoscopic images and is not a validated clinical tool.,system.prototype,,,0.9973,True
+ISIC_0033299,b1,1,case,"All five models (DenseNet201, SwinV2, ViT, ViT-hybrid, Xception) vote melanoma, and the ensemble probability for melanoma is 0.989.",,,,,
+ISIC_0033299,b1,2,case,"The next most likely class is melanocytic nevus at only 0.006, so the model sees little ambiguity between melanoma and a benign nevus here.",,,,,
+ISIC_0033299,b1,3,policy,"The referral comes from rule R1, because melanoma is a malignant class that needs biopsy or treatment. The uncertainty, escalation and nevus rules did not fire.",,,,,
+ISIC_0033299,b1,4,case,"The five most similar development cases are all confirmed melanomas, with similarity 0.67 to 0.72, which is consistent with the model's decision.",,,,,
+ISIC_0033299,b1,5,case,"The Grad-CAM map peaks in the upper left, with 16% of its mass in the top 10% of pixels and 23% near the border. This is a fairly diffuse pattern that does not pinpoint one structure.",,,,,
+ISIC_0033299,b1,6,evidence,"Melanoma is the most dangerous skin cancer, and early excision greatly improves outcomes. A suspected melanoma therefore warrants histopathological confirmation.",,,,,
+ISIC_0033299,b1,7,limitation,"The similarity scores are moderate, and the Grad-CAM map shows where the model looked, not why it decided. Neither confirms a specific dermoscopic feature.",,,,,
+ISIC_0033299,b1,8,limitation,"The system works from a single dermoscopic image and does not see patient history, lesion evolution or the clinical exam. Its high confidence is not a diagnosis.",,,,,
+ISIC_0033299,b2,1,case,"The decision is melanoma with a probability of 0.9893 under the argmax rule, so the melanoma threshold did not assign it.",decision.name;decision.probability;decision.rule,,,0.0044,False
+ISIC_0033299,b2,2,case,"All five members (densenet201, swinv2, vit, vit_hybrid and xception) vote melanoma.",votes.count.mel;votes_for_decision;members_total,,,0.0584,False
+ISIC_0033299,b2,3,case,"The most likely alternative is melanocytic nevus, with a probability of 0.0061.",alternative.name;probabilities.nv,,,0.9947,True
+ISIC_0033299,b2,4,case,"The Grad-CAM map for melanoma peaks in the upper left region, with a top10_mass of 0.163 and a border_mass of 0.229.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9973,True
+ISIC_0033299,b2,5,limitation,"The Grad-CAM map shows where the classifiers' evidence is concentrated, not which dermoscopic structures they used.",system.gradcam,,,0.9945,True
+ISIC_0033299,b2,6,case,"All five most similar development cases are confirmed melanoma, with similarity values from 0.672 to 0.721.",similar.count.mel;similar.1.similarity;similar.5.similarity,,,0.9962,True
+ISIC_0033299,b2,7,limitation,"Similar cases are context, not proof of the diagnosis.",system.similar_cases,,,0.9932,True
+ISIC_0033299,b2,8,policy,"Referral is recommended because rule R1_malignant fired, as melanoma is a malignant class that needs biopsy or treatment.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.9868,True
+ISIC_0033299,b3,1,case,"The decision is melanoma with a probability of 0.9893, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9954,True
+ISIC_0033299,b3,2,case,All five of the five ensemble members vote melanoma.,votes.count.mel;votes_for_decision;members_total,,,0.9991,True
+ISIC_0033299,b3,3,case,"The most likely alternative is melanocytic nevus, with a probability of 0.0061.",alternative.name;probabilities.nv,,,0.9947,True
+ISIC_0033299,b3,4,case,"The Grad-CAM map for melanoma has its peak in the upper left region, with a top10_mass of 0.163 and a border_mass of 0.229.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9978,True
+ISIC_0033299,b3,5,case,All five similar development cases have a confirmed diagnosis of melanoma.,similar.count.mel;similar.available,,,0.9809,True
+ISIC_0033299,b3,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0033299,b3,7,policy,"The case is referred because rule R1_malignant fired, as the decision is a malignant or premalignant class that needs biopsy or treatment.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.997,True
+ISIC_0033299,b3,8,limitation,"The system is a research prototype and not a validated clinical tool, and it does not see the image.",system.prototype;system.input,,,0.9837,True
+ISIC_0033299,b4,1,case,"The decision is melanoma with a probability of 0.9893, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9954,True
+ISIC_0033299,b4,2,case,All five of the five ensemble members vote melanoma.,votes.count.mel;votes_for_decision;members_total,,,0.9991,True
+ISIC_0033299,b4,3,case,"The most likely alternative is melanocytic nevus, with a probability of 0.0061.",alternative.name;probabilities.nv,,,0.9947,True
+ISIC_0033299,b4,4,case,"The Grad-CAM map for melanoma has its peak in the upper left region, with a top10_mass of 0.163 and a border_mass of 0.229.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9978,True
+ISIC_0033299,b4,5,case,All five similar development cases have a confirmed diagnosis of melanoma.,similar.count.mel;similar.available,,,0.9809,True
+ISIC_0033299,b4,6,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0033299,b4,7,policy,"The case is referred because rule R1_malignant fired, as the decision is a malignant or premalignant class that needs biopsy or treatment.",referral.refer;referral.R1_malignant.fired;referral.R1_malignant.reason,,,0.997,True
+ISIC_0033299,b4,8,limitation,"The system is a research prototype and not a validated clinical tool, and it does not see the image.",system.prototype;system.input,,,0.9837,True
+ISIC_0033365,b1,1,case,"The ensemble's top class is melanocytic nevus at 0.88, with melanoma the closest alternative at 0.11. All other classes are near zero.",,,,,
+ISIC_0033365,b1,2,case,"Four of five members (DenseNet201, SwinV2, ViT, ViT-hybrid) voted nevus. Xception voted melanoma.",,,,,
+ISIC_0033365,b1,3,policy,"Referral comes from the escalation rule (R2): any single melanoma vote overrides a nevus decision. The malignant-class, low-confidence and unanimous-nevus rules did not fire.",,,,,
+ISIC_0033365,b1,4,case,"The Grad-CAM map for the nevus class peaks at the middle right of the lesion. Its attention is fairly spread out (top 10% of pixels hold 19.8% of the mass, 21.9% at the border), so no single focal feature drives the output.",,,,,
+ISIC_0033365,b1,5,case,"The five most similar development cases are all confirmed nevi (similarity 0.70 to 0.74), which supports the nevus decision but with only moderate similarity.",,,,,
+ISIC_0033365,b1,6,evidence,"Melanoma can resemble a benign nevus on dermoscopy, and a minority dissenting vote can be clinically meaningful. Asymmetry, irregular network, atypical colors or change over time should be assessed directly.",,,,,
+ISIC_0033365,b1,7,limitation,"I cannot see the image. Grad-CAM shows where the model looked, not why, and similar cases do not confirm this lesion's diagnosis. Only histopathology does.",,,,,
+ISIC_0033365,b2,1,case,"The decision is melanocytic nevus with a probability of 0.88, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9776,True
+ISIC_0033365,b2,2,case,"Four of the five ensemble members vote nevus, while the Xception member votes melanoma.",votes.count.nv;votes.xception;members_total,,,0.9995,True
+ISIC_0033365,b2,3,case,"Melanoma is the most likely alternative, with a probability of 0.11.",alternative.name;probabilities.mel,,,0.9873,True
+ISIC_0033365,b2,4,policy,"The case is referred because rule R2_escalation fired: 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.",referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9436,True
+ISIC_0033365,b2,5,case,"The Grad-CAM map for nevus has its peak in the middle right region, with a top10_mass of 0.198 and a border_mass of 0.219.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9983,True
+ISIC_0033365,b2,6,case,"All five most similar development cases are confirmed nevus, with similarities from 0.70 to 0.74.",similar.count.nv;similar.1.similarity;similar.5.similarity,,,0.9891,True
+ISIC_0033365,b2,7,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0033365,b2,8,limitation,The system is a research prototype trained on dermoscopic images and is not a validated clinical tool.,system.prototype,,,0.9973,True
+ISIC_0033365,b3,1,case,"The decision is melanocytic nevus with a probability of 0.88, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9776,True
+ISIC_0033365,b3,2,case,Four of the five ensemble members vote nevus.,votes.count.nv;members_total,,,0.9993,True
+ISIC_0033365,b3,3,case,"One member, xception, votes melanoma.",votes.xception;votes.count.mel,,,0.9993,True
+ISIC_0033365,b3,4,case,"Melanoma is the most likely alternative, with a probability of 0.11.",alternative.name;probabilities.mel,,,0.9873,True
+ISIC_0033365,b3,5,case,"The Grad-CAM map for nevus peaks in the middle right region, with a top10_mass of 0.198 and a border_mass of 0.219.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9981,True
+ISIC_0033365,b3,6,case,All five similar development cases have a confirmed diagnosis of nevus.,similar.count.nv;similar.available,,,0.9664,True
+ISIC_0033365,b3,7,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0033365,b3,8,policy,"Referral is recommended because rule R2_escalation fired: 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.",referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9009,True
+ISIC_0033365,b4,1,case,"The decision is melanocytic nevus with a probability of 0.88, assigned by the argmax rule.",decision.name;decision.probability;decision.rule,,,0.9776,True
+ISIC_0033365,b4,2,case,Four of the five ensemble members vote nevus.,votes.count.nv;members_total,,,0.9993,True
+ISIC_0033365,b4,3,case,"One member, xception, votes melanoma.",votes.xception;votes.count.mel,,,0.9993,True
+ISIC_0033365,b4,4,case,"Melanoma is the most likely alternative, with a probability of 0.11.",alternative.name;probabilities.mel,,,0.9873,True
+ISIC_0033365,b4,5,case,"The Grad-CAM map for nevus peaks in the middle right region, with a top10_mass of 0.198 and a border_mass of 0.219.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9981,True
+ISIC_0033365,b4,6,case,All five similar development cases have a confirmed diagnosis of nevus.,similar.count.nv;similar.available,,,0.9664,True
+ISIC_0033365,b4,7,limitation,"Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.",system.similar_cases,,,0.9732,True
+ISIC_0033365,b4,8,policy,"Referral is recommended because rule R2_escalation fired: 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.",referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9009,True
+ISIC_0033668,b1,1,case,"The ensemble's top class is benign keratosis (probability 0.48), with melanocytic nevus second (0.31) and melanoma third (0.12).",,,,,
+ISIC_0033668,b1,2,case,"The members disagree: only 2 of 5 vote benign keratosis, and the others vote actinic keratosis/intraepithelial carcinoma, melanoma and nevus, one each.",,,,,
+ISIC_0033668,b1,3,policy,"Referral was triggered by two rules: one member votes melanoma despite the benign decision, and confidence 0.48 is below the 0.75 threshold. The malignant-class rule and the unanimous-nevus rule did not fire.",,,,,
+ISIC_0033668,b1,4,case,"Four of the five most similar development cases are nevi and only one is benign keratosis, which leans toward nevus rather than the system's decision. Similarity scores are modest (0.53 to 0.59).",,,,,
+ISIC_0033668,b1,5,evidence,"Benign keratoses, nevi and early melanomas can look alike on dermoscopy, so uncertain cases between these classes warrant specialist review and possibly biopsy.",,,,,
+ISIC_0033668,b1,6,limitation,"The Grad-CAM map peaks at the lesion centre with only a small share of attention on the border (0.19). It shows where the model looked, not why, and does not confirm the diagnosis.",,,,,
+ISIC_0033668,b1,7,limitation,"The system does not see clinical context such as history, change over time or patient risk factors, and similar cases are only loose reference points.",,,,,
+ISIC_0033668,b2,1,case,"The decision is benign keratosis with a probability of 0.48, taken as the class with the highest probability.",decision.name;decision.probability;decision.rule,,,0.0011,False
+ISIC_0033668,b2,2,case,"Only 2 of the 5 ensemble members voted for benign keratosis, and the other three voted for actinic keratosis, melanoma and melanocytic nevus (one each).",votes_for_decision;members_total;votes.count.akiec;votes.count.mel;votes.count.nv,,,0.9986,True
+ISIC_0033668,b2,3,case,"The most likely alternative is melanocytic nevus with a probability of 0.31, and melanoma has a probability of 0.12.",alternative.name;probabilities.nv;probabilities.mel,,,0.9782,True
+ISIC_0033668,b2,4,policy,Referral rule R2 fired because 1 of 5 ensemble members voted melanoma although the decision is benign keratosis.,referral.R2_escalation.fired;referral.R2_escalation.reason,,,0.9904,True
+ISIC_0033668,b2,5,policy,"Referral rule R3 fired because the ensemble confidence of 0.48 is below the referral threshold of 0.75, so the recommendation is referral.",referral.R3_uncertain.fired;referral.R3_uncertain.reason;referral.refer,,,0.9909,True
+ISIC_0033668,b2,6,case,"The Grad-CAM map for benign keratosis peaks in the centre, with 0.227 of its mass in the top 10% of pixels and 0.187 at the image border.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9987,True
+ISIC_0033668,b2,7,limitation,"Of the five similar development cases, four are melanocytic nevus and one is benign keratosis, and they are context, not proof of the diagnosis.",similar.count.nv;similar.count.bkl,,,0.0007,False
+ISIC_0033668,b2,8,limitation,The system is a research prototype and not a validated clinical tool.,system.prototype,,,0.9988,True
+ISIC_0033668,b3,1,case,"The decision is benign keratosis with a probability of 0.48, assigned by the highest-probability rule.",decision.name;decision.probability;decision.rule,,,0.1145,False
+ISIC_0033668,b3,2,case,"Two of the five ensemble members vote benign keratosis, while the other three vote for actinic keratosis, melanoma and melanocytic nevus, one each.",votes_for_decision;members_total;votes.count.bkl;votes.count.akiec;votes.count.mel;votes.count.nv,,,0.998,True
+ISIC_0033668,b3,3,case,"The most likely alternative is melanocytic nevus, with a probability of 0.31.",alternative.name;probabilities.nv,,,0.9896,True
+ISIC_0033668,b3,4,case,"The Grad-CAM map for benign keratosis peaks in the centre, with a top 10% mass of 0.23 and a border mass of 0.19.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9966,True
+ISIC_0033668,b3,5,limitation,"Four of the five similar development cases are melanocytic nevus and one is benign keratosis, which is context and not proof.",similar.count.nv;similar.count.bkl,,,0.004,False
+ISIC_0033668,b3,6,policy,Referral is recommended because the escalation rule fired for one member voting melanoma and the uncertainty rule fired for a confidence of 0.48 below the threshold of 0.75.,referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9973,True
+ISIC_0033668,b3,7,evidence,Lichen planus-like keratosis in late regression shows a diffuse grey-blue granular pattern that resembles regressed melanocytic lesions.,,BKL-04,,0.9161,True
+ISIC_0033668,b3,8,limitation,The system is a research prototype and is not a validated clinical tool.,system.prototype,,,0.9984,True
+ISIC_0033668,b4,1,case,"The decision is benign keratosis with a probability of 0.48, chosen as the class with the highest probability.",decision.name;decision.probability;decision.rule;system.decision_rule,,,0.9723,True
+ISIC_0033668,b4,2,case,"Two of the five ensemble members vote benign keratosis, while the other three vote for actinic keratosis, melanoma and melanocytic nevus, one each.",votes_for_decision;members_total;votes.count.bkl;votes.count.akiec;votes.count.mel;votes.count.nv,,,0.998,True
+ISIC_0033668,b4,3,case,"The most likely alternative is melanocytic nevus, with a probability of 0.31.",alternative.name;probabilities.nv,,,0.9896,True
+ISIC_0033668,b4,4,case,"The Grad-CAM map for benign keratosis peaks in the centre, with a top 10% mass of 0.23 and a border mass of 0.19.",gradcam.explained_class;gradcam.peak_region;gradcam.top10_mass;gradcam.border_mass,,,0.9966,True
+ISIC_0033668,b4,5,case,Four of the five similar development cases are melanocytic nevus and one is benign keratosis.,similar.count.nv;similar.count.bkl,,,0.9991,True
+ISIC_0033668,b4,6,limitation,"Similar cases are development images whose model features are closest to this image, and they are context, not proof of the diagnosis.",system.similar_cases,,,0.9557,True
+ISIC_0033668,b4,7,policy,Referral is recommended because the escalation rule fired for one member voting melanoma and the uncertainty rule fired for a confidence of 0.48 below the threshold of 0.75.,referral.refer;referral.R2_escalation.fired;referral.R2_escalation.reason;referral.R3_uncertain.fired;referral.R3_uncertain.reason,,,0.9973,True
+ISIC_0033668,b4,8,limitation,The system is a research prototype and is not a validated clinical tool.,system.prototype,,,0.9984,True

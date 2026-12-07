@@ -6,7 +6,7 @@ same cases, so each step isolates one component:
                  citations
   B2 fixed       the agent prompt and case facts, with the whole evidence base
                  instead of the evidence selected for the case
-  B3 agent       the agent without verification (prompt generator_v3, evidence
+  B3 agent       the agent without verification (prompt generator_v4, evidence
                  selected for the case, claim-level citations)
   B4 full agent  B3, then deterministic checks and the NLI verifier; rejected
                  claims go back to the generator once with the reasons; claims
@@ -20,10 +20,10 @@ as its first draft, so the two differ only in what happens after generation.
 VARIANTS = {
     "b1": {"prompt": "baseline_b1", "evidence": "none", "schema": "free",
            "variant": "b1"},
-    "b2": {"prompt": "generator_v3", "evidence": "all", "schema": "cited",
+    "b2": {"prompt": "generator_v4", "evidence": "all", "schema": "cited",
            "variant": "b2"},
-    "b3": {"prompt": "generator_v3", "evidence": "selected", "schema": "cited",
+    "b3": {"prompt": "generator_v4", "evidence": "selected", "schema": "cited",
            "variant": "b3"},
-    "b4": {"prompt": "generator_v3", "evidence": "selected", "schema": "cited",
+    "b4": {"prompt": "generator_v4", "evidence": "selected", "schema": "cited",
            "variant": "b4"},
 }

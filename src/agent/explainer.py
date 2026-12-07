@@ -31,26 +31,68 @@ PROMPT_DIR = Path(__file__).resolve().parent / "prompts"
 EVIDENCE = config.ROOT / "evidence" / "evidence_base.yaml"
 LOG = config.ROOT / "experiments" / "agent" / "generator_log.jsonl"
 
+# Stage 5 generator: Claude Sonnet 5.5 (decision D-P4-05). The Gemini pilot
+# (D-P4-04) used gemini-3.6-flash; that provider stays available for reference.
+PROVIDERS = {
+    # Sonnet 5.5 rejects sampling parameters (temperature, top_p, top_k), so
+    # none is sent; thinking is adaptive by default and its tokens are billed
+    # as output. Effort is pinned so that the run is comparable throughout.
+    "anthropic": {"model": "claude-sonnet-5-5", "key": "ANTHROPIC_API_KEY",
+                  # USD per million tokens, Claude pricing page (2026-12-01)
+                  "price_input": 2.0, "price_output": 10.0, "temperature": None,
+                  "effort": "medium"},
+    "google": {"model": "gemini-3.6-flash", "key": "GEMINI_API_KEY",
+               # Gemini pricing page (2026-12-01); output includes thinking
+               "price_input": 1.5, "price_output": 7.5, "temperature": None},
+}
+
 GENERATOR = {
-    "provider": "google",
-    # Requests for gemini-3.5-flash were served by gemini-3.6-flash (pilot log),
-    # so the model that actually runs is pinned by name.
-    "model": "gemini-3.6-flash",
-    "prompt": "generator_v3",
+    "provider": "anthropic",
+    "model": PROVIDERS["anthropic"]["model"],
+    "prompt": "generator_v4",
     # Stage 5 comparisons (src/agent/variants.py) change these two:
     "evidence": "selected",  # selected for the case | all | none
     "schema": "cited",  # cited claims | free claims (no citations)
     "variant": "agent",
-    # None keeps the provider's default temperature (Google advises against
-    # lowering it for Gemini 3 models). Outputs are logged, not re-generated.
-    "temperature": None,
+    # Claude: temperature 0. Gemini: provider default (Google advises against
+    # lowering it for Gemini 3). Outputs are logged, never re-generated.
+    "temperature": PROVIDERS["anthropic"]["temperature"],
     "seed": 0,
-    "max_output_tokens": 4096,
-    # USD per million tokens, for the cost column. Fill in from the pricing page
-    # of the pinned paid model before the final run; None = not computed.
-    "price_input": None,
-    "price_output": None,
+    "max_output_tokens": 8000,
+    "effort": PROVIDERS["anthropic"]["effort"],
+    "price_input": PROVIDERS["anthropic"]["price_input"],
+    "price_output": PROVIDERS["anthropic"]["price_output"],
 }
+
+
+def settings_for(provider: str, **overrides) -> dict:
+    """Generator settings for a provider, with its model, prices, temperature."""
+    p = PROVIDERS[provider]
+    base = {**GENERATOR, "provider": provider, "model": p["model"],
+            "temperature": p["temperature"], "price_input": p["price_input"],
+            "price_output": p["price_output"]}
+    return {**base, **overrides}
+
+
+def inline_schema(model) -> dict:
+    """Pydantic JSON schema with $defs inlined and every object closed
+    (additionalProperties false), as strict JSON outputs require."""
+    schema = model.model_json_schema()
+    defs = schema.pop("$defs", {})
+
+    def resolve(node):
+        if isinstance(node, dict):
+            if "$ref" in node:
+                return resolve(defs[node["$ref"].split("/")[-1]])
+            out = {k: resolve(v) for k, v in node.items() if k != "title"}
+            if out.get("type") == "object":
+                out["additionalProperties"] = False
+            return out
+        if isinstance(node, list):
+            return [resolve(v) for v in node]
+        return node
+
+    return resolve(schema)
 
 REFERRAL_POLICY = (
     "A case is referred if any rule fires. "
@@ -201,11 +243,62 @@ class Generator:
     def client(self):
         if self._client is None:
             from dotenv import load_dotenv
-            from google import genai
 
             load_dotenv(config.ROOT / ".env")
-            self._client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+            key = os.environ[PROVIDERS[self.settings["provider"]]["key"]]
+            if self.settings["provider"] == "anthropic":
+                import anthropic
+
+                self._client = anthropic.Anthropic(api_key=key, max_retries=4)
+            else:
+                from google import genai
+
+                self._client = genai.Client(api_key=key)
         return self._client
+
+    def _call(self, content: str, system: str) -> dict:
+        """Provider call, normalised to {text, model_returned, tokens}."""
+        if self.settings["provider"] == "anthropic":
+            return self._call_anthropic(content, system)
+        r = self._call_gemini(content, system)
+        u = r.usage_metadata
+        return {
+            "text": r.text,
+            "model_returned": getattr(r, "model_version", None),
+            "tokens": {"input": getattr(u, "prompt_token_count", None),
+                       "output": getattr(u, "candidates_token_count", None),
+                       "thinking": getattr(u, "thoughts_token_count", None),
+                       "total": getattr(u, "total_token_count", None)},
+        }
+
+    def _call_anthropic(self, content: str, system: str) -> dict:
+        """Structured JSON output: the reply is constrained to the explanation
+        schema (output_config format json_schema) and read from the text block.
+        Enum values are lower-cased, since their case is not guaranteed."""
+        s = self.settings
+        r = self.client().messages.create(
+            model=s["model"],
+            max_tokens=s["max_output_tokens"],
+            system=system,
+            messages=[{"role": "user", "content": content}],
+            output_config={
+                "effort": s.get("effort") or "medium",
+                "format": {"type": "json_schema", "schema": inline_schema(self.schema)},
+            },
+        )
+        text = next(b.text for b in r.content if b.type == "text")
+        data = json.loads(text)
+        data["recommendation"] = str(data.get("recommendation", "")).lower()
+        for c in data.get("claims", []):
+            c["kind"] = str(c.get("kind", "")).lower()
+        return {
+            "text": json.dumps(data),
+            "model_returned": r.model,
+            "stop_reason": r.stop_reason,
+            "tokens": {"input": r.usage.input_tokens, "output": r.usage.output_tokens,
+                       "thinking": None,
+                       "total": r.usage.input_tokens + r.usage.output_tokens},
+        }
 
     def _call_gemini(self, content: str, system: str):
         from google.genai import errors, types
@@ -251,35 +344,30 @@ class Generator:
             "package_sha": sha(json.dumps(package, sort_keys=True)),
             "request_sha": sha(content),
             "settings": {
-                k: self.settings[k] for k in ("temperature", "seed", "max_output_tokens")
+                k: self.settings.get(k)
+                for k in ("temperature", "effort", "seed", "max_output_tokens")
             },
         }
         start = time.perf_counter()
         try:
-            response = self._call_gemini(content, system)
+            response = self._call(content, system)
         except Exception as e:  # logged, never silently dropped
             record.update(error=f"{type(e).__name__}: {e}", output=None)
             self._log(record)
             return record
         record["latency_s"] = round(time.perf_counter() - start, 2)
-        record["model_returned"] = getattr(response, "model_version", None)
+        record["model_returned"] = response["model_returned"]
         # True if the provider served a different model than requested.
         record["model_mismatch"] = bool(
             record["model_returned"]
             and not record["model_returned"].startswith(self.settings["model"])
         )
-        usage = response.usage_metadata
-        tokens = {
-            "input": getattr(usage, "prompt_token_count", None),
-            "output": getattr(usage, "candidates_token_count", None),
-            "thinking": getattr(usage, "thoughts_token_count", None),
-            "total": getattr(usage, "total_token_count", None),
-        }
+        tokens = response["tokens"]
         record["tokens"] = tokens
         record["cost_usd"] = self._cost(tokens)
-        record["raw"] = response.text
+        record["raw"] = response["text"]
         try:
-            record["output"] = self.schema.model_validate_json(response.text).model_dump()
+            record["output"] = self.schema.model_validate_json(response["text"]).model_dump()
             record["error"] = None
         except (ValidationError, TypeError) as e:
             record["output"] = None

@@ -290,3 +290,75 @@ only to develop the prompt and the checks.
   prompt generator_v3 (repair_v1 for the full agent), verifier nli_v2 with
   the threshold fixed on the pilot labels, and the evidence base version then
   in force.
+
+## D-P4-05 Stage 5 generator, evidence freeze and run configuration
+
+**Decision.** Stage 5 uses one LLM, Claude Sonnet 5.5 (`claude-sonnet-5-5`,
+effort medium; the model accepts no temperature setting), for all four systems B1–B4. The research question compares
+explanation methods with the same model, not LLM providers. Structured output
+is obtained through one forced tool call whose input schema is the explanation
+schema. The Gemini adapter remains in the code; the prompt and verifier were
+developed with gemini-3.6-flash (D-P4-04).
+
+**Rationale.**
+- One model isolates the effect of evidence, evidence selection and
+  verification (B1→B2→B3→B4).
+- The free Gemini tier (20 requests per day) cannot support Stage 5; with a
+  paid tier required either way, the author chose Claude. Estimated Stage 5
+  cost at listed prices ($2 / $10 per million input / output tokens): about
+  $10–15.
+- The verifier (DeBERTa NLI, nli_v2, threshold 0.5) is independent of the
+  generator and unchanged.
+
+**Evidence base.** Version 1.0 is frozen after a statement-by-statement check
+against the cited sources by the author (evidence/evidence_review.csv,
+evidence/evidence_freeze.json with the SHA-256). No clinical expert review is
+claimed.
+
+**Run configuration.** Each comparison run writes run_config.json (provider,
+model, temperature, prompt names and hashes, repair prompt hash, evidence
+version and hash, verifier model, version and threshold, case-list hash) and
+refuses to continue if any of these changes. Stage 5 runs refuse an unfrozen
+evidence base.
+
+**Order.** A short development trial with Claude on pilot cases (debugging
+only), then the 200 test packages (final models, development-only gallery,
+leakage audit passed), then the B1–B4 run. Nothing is changed after test
+outputs are seen. The 0.5 verifier threshold is a prespecified value retained
+after development, not an optimised one.
+
+## D-P4-05 Stage 5 generator, evidence freeze and run configuration
+
+**Decision.** Stage 5 uses one LLM, Claude Sonnet 5.5 (`claude-sonnet-5-5`,
+effort medium; the model accepts no temperature setting), for all four systems B1–B4. The research question compares
+explanation methods with the same model, not LLM providers. Structured output
+is obtained through one forced tool call whose input schema is the explanation
+schema. The Gemini adapter remains in the code; the prompt and verifier were
+developed with gemini-3.6-flash (D-P4-04).
+
+**Rationale.**
+- One model isolates the effect of evidence, evidence selection and
+  verification (B1→B2→B3→B4).
+- The free Gemini tier (20 requests per day) cannot support Stage 5; with a
+  paid tier required either way, the author chose Claude. Estimated Stage 5
+  cost at listed prices ($2 / $10 per million input / output tokens): about
+  $10–15.
+- The verifier (DeBERTa NLI, nli_v2, threshold 0.5) is independent of the
+  generator and unchanged.
+
+**Evidence base.** Version 1.0 is frozen after a statement-by-statement check
+against the cited sources by the author (evidence/evidence_review.csv,
+evidence/evidence_freeze.json with the SHA-256). No clinical expert review is
+claimed.
+
+**Run configuration.** Each comparison run writes run_config.json (provider,
+model, temperature, prompt names and hashes, repair prompt hash, evidence
+version and hash, verifier model, version and threshold, case-list hash) and
+refuses to continue if any of these changes. Stage 5 runs refuse an unfrozen
+evidence base.
+
+**Order.** A short development trial with Claude on pilot cases (debugging
+only), then the 200 test packages (final models, development-only gallery,
+leakage audit passed), then the B1–B4 run. Nothing is changed after test
+outputs are seen. The 0.5 verifier threshold is a prespecified value retained
+after development, not an optimised one.

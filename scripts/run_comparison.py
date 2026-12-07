@@ -21,6 +21,7 @@ Run:
 """
 
 import argparse
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -30,9 +31,9 @@ import pandas as pd
 from src import config
 from src.agent.agent import run_full_agent
 from src.agent.checks import check
-from src.agent.explainer import Generator
+from src.agent.explainer import Generator, sha
 from src.agent.variants import VARIANTS
-from src.agent.verifier import Verifier
+from src.agent.verifier import THRESHOLD, VERIFIER_VERSION, Verifier
 
 OUT = config.ROOT / "experiments" / "agent" / "comparison"
 
@@ -62,6 +63,38 @@ def main() -> None:
     verifier = Verifier(device=args.device)
     statements = b4_gen.statements
 
+    # The run configuration is written on the first run and must be identical
+    # on every rerun, so a run cannot change model, prompts, evidence or
+    # verifier half-way. Stage 5 runs also require the frozen evidence base.
+    evidence_text = (config.ROOT / "evidence" / "evidence_base.yaml").read_text()
+    run_config = {
+        "provider": b4_gen.settings["provider"],
+        "model": b4_gen.settings["model"],
+        "temperature": b4_gen.settings["temperature"],
+        "effort": b4_gen.settings.get("effort"),
+        "max_output_tokens": b4_gen.settings["max_output_tokens"],
+        "prompts": {v: g.settings["prompt"] for v, g in {**generators, "b4": b4_gen}.items()},
+        "prompt_sha": {v: sha(g.prompt) for v, g in {**generators, "b4": b4_gen}.items()},
+        "repair_prompt_sha": sha(b4_gen.repair_prompt),
+        "evidence_version": b4_gen.evidence["version"],
+        "evidence_frozen": bool(b4_gen.evidence.get("frozen")),
+        "evidence_sha256": hashlib.sha256(evidence_text.encode()).hexdigest(),
+        "verifier": {"model": verifier.model_id, "version": VERIFIER_VERSION,
+                     "threshold": THRESHOLD},
+        "variants": args.variants,
+        "cases_sha256": hashlib.sha256("\n".join(ids).encode()).hexdigest(),
+    }
+    if args.name.startswith("stage5") and not run_config["evidence_frozen"]:
+        raise SystemExit("Stage 5 needs the frozen evidence base (scripts.freeze_evidence).")
+    cfg_path = out / "run_config.json"
+    if cfg_path.exists():
+        saved = json.loads(cfg_path.read_text())
+        if saved != run_config:
+            diff = [k for k in run_config if saved.get(k) != run_config[k]]
+            raise SystemExit(f"Run configuration changed ({diff}); start a new --name.")
+    else:
+        cfg_path.write_text(json.dumps(run_config, indent=2))
+
     done = {(r["image_id"], r["variant"]): r for r in load(results_path)}
     print(f"Cases: {len(ids)} | already done: {len(done)} case-system pairs")
 
@@ -70,7 +103,7 @@ def main() -> None:
         with results_path.open("a") as fh:
             fh.write(json.dumps(record) + "\n")
 
-    stop = False
+    stop, consecutive_errors = False, 0
     for image_id in ids:
         package = packages[image_id]
         for v in args.variants:
@@ -93,8 +126,10 @@ def main() -> None:
                           "output": record["output"], "record": record})
             status = "ok" if not error else "ERROR " + error[:120]
             print(f"{image_id} {v} {status}")
-            if error and "PerDay" in error:
-                print("\nDaily quota reached: stopping. Rerun later; done pairs are skipped.")
+            consecutive_errors = consecutive_errors + 1 if error else 0
+            if error and ("PerDay" in error or consecutive_errors >= 3):
+                print("\nStopping (quota, spend limit or repeated errors). "
+                      "Rerun later; done pairs are skipped.")
                 stop = True
 
     rows = []
