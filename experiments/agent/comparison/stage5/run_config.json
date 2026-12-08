@@ -1,0 +1,35 @@
+{
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "temperature": null,
+  "effort": "medium",
+  "max_output_tokens": 8000,
+  "prompts": {
+    "b1": "baseline_b1",
+    "b2": "generator_v4",
+    "b3": "generator_v4",
+    "b4": "generator_v4"
+  },
+  "prompt_sha": {
+    "b1": "305986b766ce",
+    "b2": "3da6a7892fde",
+    "b3": "3da6a7892fde",
+    "b4": "3da6a7892fde"
+  },
+  "repair_prompt_sha": "ab2a1771e4ba",
+  "evidence_version": "1.0",
+  "evidence_frozen": true,
+  "evidence_sha256": "9672299b707735cf3d4b11210fae36b7f5d2cd12df275ad4b664d449f7d163ed",
+  "verifier": {
+    "model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "version": "nli_v3",
+    "threshold": 0.5
+  },
+  "variants": [
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+  ],
+  "cases_sha256": "4ff20b2f31310100ea8283aa5934f9f6098c7751626979911f48ec955d47ce94"
+}
