@@ -27,9 +27,11 @@ import pandas as pd
 import streamlit as st
 from PIL import Image
 
+from src.agent.agent import rejected_claims, run_full_agent
 from src.agent.case_package import NAMES, CaseBuilder
 from src.agent.checks import check
 from src.agent.explainer import Generator, sha
+from src.agent.verifier import VERIFIER_VERSION, Verifier
 from src.data.datasets import build_image_index
 from src.data.training_utils import CLASSES
 from src.explainability.gradcam import FROZEN_ENSEMBLE
@@ -46,6 +48,11 @@ def get_builder(fold, device):
 @st.cache_resource
 def get_generator():
     return Generator()
+
+
+@st.cache_resource(show_spinner="Loading the NLI verifier (DeBERTa-v3-large) ...")
+def get_verifier():
+    return Verifier(device="cpu")
 
 
 @st.cache_resource
@@ -169,10 +176,23 @@ def explanation_panel(package):
         return
     out = record["output"]
     result = check(out, package, generator.statements)
+    agent = st.session_state.get(key + "_b4")
+    verdict = {}
+    if agent:
+        verdict = {r["claim"]: r for r in agent["rows_round0"]}
+        rejected0 = {r["claim"]: r["reasons"] for r in agent["rejected_round0"]}
+    st.markdown("##### Draft explanation" if agent else "")
     st.write(f"**{out['summary']}**")
     for i, c in enumerate(out["claims"], start=1):
         cites = ", ".join([f"`{k}`" for k in c["case_fields"]] + c["evidence_ids"])
-        st.markdown(f"{i}. {c['text']}  \n<small>{c['kind']} · {cites}</small>",
+        badge = ""
+        if agent:
+            if i in rejected0:
+                badge = "❌ rejected: " + "; ".join(rejected0[i]) + " · "
+            else:
+                e = verdict.get(i, {}).get("entailment")
+                badge = "✅ supported" + (f" (entailment {e:.2f})" if e is not None else "") + " · "
+        st.markdown(f"{i}. {c['text']}  \n<small>{badge}{c['kind']} · {cites}</small>",
                     unsafe_allow_html=True)
     st.write(f"*Uncertainty:* {out['uncertainty']}")
     st.write(f"*Recommendation:* {out['recommendation']}")
@@ -188,12 +208,65 @@ def explanation_panel(package):
         f"out {t['output']}, thinking {t['thinking']} · {record['latency_s']} s · "
         "logged to experiments/agent/generator_log.jsonl"
     )
+    full_agent_panel(record, package, generator, key)
+
+
+def full_agent_panel(record, package, generator, key):
+    """Full agent (B4): verify the draft, repair once, remove what still fails."""
+    st.markdown("#### Full agent (B4): verify, repair, remove")
+    st.caption(
+        f"Each claim is checked against its cited sources by a local NLI model "
+        f"({VERIFIER_VERSION}, threshold 0.5). Rejected claims go back to the LLM once "
+        "for repair; claims still rejected are removed. In the thesis evaluation this "
+        "verifier missed most added interpretations, so a ✅ is not a guarantee."
+    )
+    if st.button("Verify and repair (full agent)"):
+        verifier = get_verifier()
+        with st.spinner("Verifying the draft and repairing if needed ..."):
+            rejected, rows, _ = rejected_claims(
+                record["output"], package, generator.statements, verifier)
+            agent = run_full_agent(record, package, generator, verifier, source="app")
+            agent["rows_round0"] = rows
+            agent["rejected_round0"] = rejected
+            st.session_state[key + "_b4"] = agent
+            st.rerun()
+    agent = st.session_state.get(key + "_b4")
+    if agent is None:
+        return
+    if agent.get("error"):
+        st.error("Repair call failed: " + str(agent["error"]))
+        return
+    n_rej = len(agent["rejected_round0"])
+    if agent["rounds"] == 0:
+        st.success("All draft claims passed the checks and the verifier; no repair needed.")
+    else:
+        st.warning(f"{n_rej} draft claim(s) rejected (marked ❌ above); one repair round run.")
+    final = agent["final"]
+    st.markdown("##### Final explanation")
+    st.write(f"**{final['summary']}**")
+    for i, c in enumerate(final["claims"], start=1):
+        cites = ", ".join([f"`{k}`" for k in c["case_fields"]] + c["evidence_ids"])
+        st.markdown(f"{i}. {c['text']}  \n<small>{c['kind']} · {cites}</small>",
+                    unsafe_allow_html=True)
+    st.write(f"*Uncertainty:* {final['uncertainty']}")
+    st.write(f"*Recommendation (set by the referral policy):* {final['recommendation']}")
+    if agent["removed"]:
+        with st.expander(f"Removed after repair ({len(agent['removed'])})"):
+            for r in agent["removed"]:
+                st.markdown(f"- ~~{r['text']}~~  \n<small>{'; '.join(r['reasons'])}</small>",
+                            unsafe_allow_html=True)
+    rep_rec = agent.get("repair_record")
+    if rep_rec and rep_rec.get("tokens"):
+        t = rep_rec["tokens"]
+        st.caption(f"Repair call: tokens in {t['input']}, out {t['output']} · "
+                   f"{rep_rec.get('latency_s')} s")
 
 
 st.title("Skin lesion agent: case inspector")
 st.caption(
     "Research prototype, not for clinical use. The explanation is checked "
-    "deterministically; the independent verifier is not built yet."
+    "deterministically and by an independent NLI verifier; the full agent repairs "
+    "or removes claims the verifier rejects."
 )
 
 with st.sidebar:
@@ -223,7 +296,8 @@ if mode.startswith("Development"):
         show(image, package, maps, builder, true_label=table.loc[image_id, "true"])
 else:
     st.warning(
-        "The models were trained on dermoscopic images only: predictions on ordinary clinical or phone photos are not reliable. The models were trained on dermoscopic images only: predictions on ordinary clinical or phone photos are not reliable. Uploaded images use the final models. Do not upload HAM10000 or ISIC 2018 "
+        "The models were trained on dermoscopic images only: predictions on ordinary "
+        "clinical or phone photos are not reliable. Uploaded images use the final models. Do not upload HAM10000 or ISIC 2018 "
         "test images; development images belong in the other mode."
     )
     upload = st.file_uploader("Dermoscopic image", type=["jpg", "jpeg", "png"])

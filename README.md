@@ -45,3 +45,19 @@ pytest -q                            # checks there is no lesion leakage
 7. Evaluation: classification and explanation quality
 
 AI-assisted analysis for research only. Not a medical device and not a diagnosis.
+
+## Research showcase app
+
+An interactive presentation of the whole project: overview, live case explorer,
+Agentic AI Lab (B1–B4 from the saved Stage 5 run), research results, architecture,
+limitations and a guided Jury Demo.
+
+```bash
+streamlit run app/showcase.py
+```
+
+- Requires Streamlit 1.36 or newer (`st.navigation`).
+- Overview, Agentic AI Lab, Research Results, Architecture, Limitations and Jury Demo read saved artifacts only: no model loading and no API call.
+- The Case Explorer runs the live pipeline (five models, Grad-CAM, retrieval). Its "Generate explanation" and "Verify and repair" buttons call the Anthropic API (`ANTHROPIC_API_KEY` in `.env`).
+- Before a presentation, export the Grad-CAM pictures for the demo cases once: `python -m scripts.export_demo_assets`.
+- Defence walkthrough: `docs/demo_guide.md`. The original inspector remains available: `streamlit run app/streamlit_app.py`.

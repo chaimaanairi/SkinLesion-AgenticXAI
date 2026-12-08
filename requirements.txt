@@ -26,3 +26,8 @@ pydantic
 # Development tools
 pytest
 ruff
+
+# Showcase app
+streamlit
+altair
+pyyaml

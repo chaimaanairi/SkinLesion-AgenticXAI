@@ -1,0 +1,30 @@
+{
+  "note": "Curated Stage 5 test cases for the jury demonstration. Chosen from saved outputs by explicit criteria (app/demo_cases.json is the only place they are listed). Stories describe the saved data; they claim nothing beyond it.",
+  "cases": [
+    {
+      "id": "ISIC_0031972",
+      "role": "Melanoma, referred",
+      "why": "Dataset label melanoma; the ensemble predicts melanoma with 4 of 5 votes and confidence 0.70, so two rules fire (malignant class, low confidence)."
+    },
+    {
+      "id": "ISIC_0027637",
+      "role": "Straightforward case",
+      "why": "Dataset label nevus; all five members agree with confidence above 0.999, no rule fires, and every B4 draft claim passed verification."
+    },
+    {
+      "id": "ISIC_0028085",
+      "role": "Ensemble disagreement",
+      "why": "Three members vote nevus, two vote basal cell carcinoma, yet the averaged probability favours basal cell carcinoma (0.59 vs 0.40). Dataset label basal cell carcinoma; referred."
+    },
+    {
+      "id": "ISIC_0026296",
+      "role": "Safety net (R4)",
+      "why": "Dataset label melanoma, but all five members vote nevus. Confidence 0.91 falls below the frozen nevus threshold (0.92), so rule R4 refers the case."
+    },
+    {
+      "id": "ISIC_0031439",
+      "role": "Verification and repair",
+      "why": "In the B4 run, two draft claims were rejected by the verifier; after one repair round, one claim still failed and was removed."
+    }
+  ]
+}
