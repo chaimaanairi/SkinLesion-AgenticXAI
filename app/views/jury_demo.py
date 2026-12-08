@@ -218,8 +218,7 @@ elif step == 10:
         st.markdown("- Research prototype, not a medical device\n- Claim labels come from an LLM judge\n"
                     "- 30–40 judged claims per system\n"
                     "- HAM10000 and ISIC 2018 dermoscopy only")
-    callout("Future work: multimodal data (MILK10k: paired clinical and dermoscopic images with metadata), the "
-            "PanDerm dermatology foundation model, Mamba-based vision models, a stronger claim verifier, and "
-            "evaluation across skin tones.", "teal")
+    callout("Future work: multimodal data (MILK10k, 2025: paired clinical and dermoscopic images with metadata), the "
+            "PanDerm dermatology foundation model, and Mamba-based vision models.", "teal")
 
 nav()
