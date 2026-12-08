@@ -13,9 +13,70 @@ hero("Research results", "What the experiments <span>measured</span>",
      "Every number on this page is read from the saved evaluation files in the repository. Each result is shown "
      "with its dataset, its sampling and its uncertainty.")
 
+# ---------------- model selection ----------------
+section("Model selection: 7 → 5 → 1", "Seven architectures were trained under one identical protocol. The ensemble "
+        "members were chosen on development data only (5-fold cross-validation), before the test set was used.", "1")
+members_cfg = A.json_file(str(A.FROZEN_MEMBERS))
+ens_cfg = A.json_file(str(A.FROZEN_ENSEMBLE))
+if members_cfg and ens_cfg:
+    chosen = ens_cfg["ensemble"]["members"]
+    sel = ens_cfg["selection"]
+    cards([
+        {"label": "Evaluated models", "value": str(len(members_cfg["models"])),
+         "note": "CNNs and transformers, same folds, epochs rule, seed and class weights."},
+        {"label": "Selected models", "value": str(len(chosen)),
+         "note": "Best subset by cross-validated macro-F1; when scores are within 0.005, fewer models win."},
+        {"label": "Final ensemble", "value": "1",
+         "note": f"Equal-weight average, calibrated. Development macro-F1 {sel['crossfit_oof_macro_f1']:.3f}, "
+                 f"+{sel['vs_best_single_oof']['difference']:.3f} over the best single model.", "tone": "accent"},
+    ], columns=3)
+    rows = []
+    for m, v in members_cfg["models"].items():
+        mean, sd = [float(x) for x in v["cv_macro_f1"].replace("±", " ").split()]
+        rows.append({"model": MEMBER_NAMES.get(m, m), "cv": mean, "sd": sd,
+                     "status": "In the ensemble" if m in chosen else "Not selected"})
+    df = pd.DataFrame(rows).sort_values("cv", ascending=False)
+    order = list(df["model"])
+    df["label"] = [f"{c:.3f} ± {s:.3f}" for c, s in zip(df["cv"], df["sd"])]
+    ch = alt.Chart(df).mark_bar(cornerRadiusEnd=4).encode(
+        y=alt.Y("model:N", sort=order, title=None, axis=alt.Axis(labelOverlap=False, labelLimit=220)),
+        x=alt.X("cv:Q", title="Macro-F1, 5-fold cross-validation (development data)", scale=alt.Scale(domain=[0, 1])),
+        color=alt.Color("status:N", scale=alt.Scale(domain=["In the ensemble", "Not selected"], range=[TEAL, "#D9D0BE"]),
+                        legend=alt.Legend(orient="bottom", title=None)),
+        tooltip=["model", "status", alt.Tooltip("label:N", title="CV macro-F1")])
+    txt = ch.mark_text(align="left", dx=6).encode(text="label:N", color=alt.value("#1F2430"))
+    left, right = st.columns([1.7, 1])
+    with left:
+        st.altair_chart(_chart_theme((ch + txt).properties(height=alt.Step(38), title="Seven candidates")),
+                        use_container_width=True)
+    with right:
+        gain = sel["vs_best_single_oof"]
+        ens_f1 = sel["crossfit_oof_macro_f1"]
+        best_name = df.iloc[0]["model"]
+        cmp = pd.DataFrame([
+            {"model": f"Best single ({best_name})", "f1": ens_f1 - gain["difference"], "kind": "Single"},
+            {"model": "Ensemble of 5", "f1": ens_f1, "kind": "Ensemble"},
+        ])
+        bars = alt.Chart(cmp).mark_bar(cornerRadiusEnd=4).encode(
+            x=alt.X("model:N", sort=list(cmp["model"]), title=None, axis=alt.Axis(labelAngle=0, labelLimit=200)),
+            y=alt.Y("f1:Q", title="Macro-F1, development data", scale=alt.Scale(domain=[0, 1])),
+            color=alt.Color("kind:N", scale=alt.Scale(domain=["Ensemble", "Single"], range=[TEAL, "#B9AE99"]),
+                            legend=None),
+            tooltip=["model", alt.Tooltip("f1:Q", format=".3f")])
+        lab = bars.mark_text(dy=-8).encode(text=alt.Text("f1:Q", format=".3f"), color=alt.value("#1F2430"))
+        st.altair_chart(_chart_theme((bars + lab).properties(height=330, title="Why one ensemble")),
+                        use_container_width=True)
+        raw(f'<div class="sx-note">Gain +{gain["difference"]:.3f}, 95% CI {gain["ci95"][0]:+.3f} to '
+            f'{gain["ci95"][1]:+.3f}: the interval excludes zero, so the ensemble is reliably better than its best '
+            'member.</div>')
+    out = [MEMBER_NAMES.get(m, m) for m in members_cfg["models"] if m not in chosen]
+    raw(f'<div class="sx-note">Not selected: {", ".join(out)}. They had the lowest cross-validated macro-F1 and '
+        'were not part of the best-scoring subset in the fusion study (src/evaluation/fusion_study.py, decision '
+        'D-P2-07). The selection rule was fixed before the search was run.</div>')
+
 # ---------------- classifier ----------------
 section("Classification: internal held-out test", "Frozen five-model ensemble on the HAM10000 test partition, "
-        "split at lesion level so no lesion appears in both training and test data.", "1")
+        "split at lesion level so no lesion appears in both training and test data.", "2")
 test = A.json_file(str(A.TEST_METRICS))
 if test:
     thr, am, ci = test["mel_threshold_decision"], test["argmax"], test.get("bootstrap_95ci", {})
@@ -49,7 +110,7 @@ if test:
 
 ext = A.json_file(str(A.EXTERNAL))
 section("Classification: external test (ISIC 2018)", "Same frozen ensemble, no parameter fitted on ISIC 2018; "
-        "a check of ISIC Archive lesion IDs found no ISIC 2018 test lesion in HAM10000.", "2")
+        "a check of ISIC Archive lesion IDs found no ISIC 2018 test lesion in HAM10000.", "3")
 if ext:
     p = ext["primary"]
     e = p["ensemble"]
@@ -63,7 +124,7 @@ if ext:
 
 # ---------------- stage 5 automatic ----------------
 section("Explanation study: automatic measures", "200 test lesions (one image each; malignant and rare classes "
-        "over-represented), four systems, 800 explanations, all generated by Claude Sonnet 5.5.", "3")
+        "over-represented), four systems, 800 explanations, all generated by Claude Sonnet 5.5.", "4")
 t1 = A.analysis_table("t1_systems.csv")
 if t1 is not None:
     t = t1.copy()
@@ -85,7 +146,7 @@ callout("B4 reaches 1.000 on the NLI-supported rate because it removes what the 
 # ---------------- stage 5 judge ----------------
 section("Explanation study: LLM-judge evaluation", "A stratified sample of 150 claims, labelled S / P / U by an LLM "
         "judge (Claude Opus 5.5) using the same sources a human annotator would see. Rates are weighted to all "
-        "claims; intervals are 95% bootstrap intervals within strata.", "4")
+        "claims; intervals are 95% bootstrap intervals within strata.", "5")
 t7 = A.analysis_table("t7_judge.csv")
 t10 = A.analysis_table("t10_judge_differences.csv")
 c1, c2 = st.columns(2)
@@ -107,7 +168,7 @@ t8 = A.analysis_table("t8_judge.csv")
 if t8 is not None:
     r = t8.iloc[0]
     section("The NLI verifier against the judge", f"{int(r['labelled'])} sampled claims from B2–B4. Positive class: "
-            "claim not supported (P or U).", "5")
+            "claim not supported (P or U).", "6")
     cards([
         {"label": "Precision of rejections", "value": pct(r["precision_rejects"]),
          "note": "Of the claims the verifier rejects, the share the judge also finds not supported.", "tone": "warn"},
@@ -120,7 +181,7 @@ if t8 is not None:
 
 t5 = A.analysis_table("t5_cost.csv")
 if t5 is not None:
-    section("Cost of the run", "Claude Sonnet 5.5 at $2 / $10 per million input / output tokens.", "6")
+    section("Cost of the run", "Claude Sonnet 5.5 at $2 / $10 per million input / output tokens.", "7")
     tot = t5[t5["system"] == "total"].iloc[0]
     cards([{"label": "API calls", "value": f"{int(tot['calls'])}"},
            {"label": "Total cost", "value": f"${tot['cost_usd']:.2f}"},

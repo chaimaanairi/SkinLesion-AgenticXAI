@@ -38,6 +38,8 @@ MEMBER_NAMES = {
     "vit": "ViT",
     "vit_hybrid": "ViT-hybrid",
     "xception": "Xception",
+    "inceptionv3": "InceptionV3",
+    "dinov2": "DINOv2",
 }
 SYSTEM_NAMES = {
     "b1": "B1 · Case facts only",
