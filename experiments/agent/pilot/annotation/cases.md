@@ -1,0 +1,1431 @@
+# Pilot cases: material for annotation
+
+Model outputs and evidence offered for each case. The true diagnosis is not shown.
+
+## System facts
+
+- `system.input`: The explanation generator receives only the model outputs; it does not see the image.
+- `system.similar_cases`: Similar cases are development images whose model features are closest to this image; they are context, not proof of the diagnosis.
+- `system.gradcam`: The Grad-CAM map shows where the classifiers' evidence for the decision is concentrated in the image, not which dermoscopic structures they used.
+- `system.decision_rule`: The decision is the class with the highest probability, except that melanoma is assigned when its probability reaches the frozen melanoma threshold.
+- `system.prototype`: The system is a research prototype trained on dermoscopic images; it is not a validated clinical tool.
+
+## Referral policy
+
+A case is referred if any rule fires. R1_malignant: the decision is melanoma, basal cell carcinoma or actinic keratosis / intraepithelial carcinoma. R2_escalation: at least one of the five members votes melanoma, but the decision is not melanoma. R3_uncertain: the ensemble confidence is below the frozen threshold. R4_nevus: all five members vote nevus and the decision is nevus, but the confidence is below the frozen nevus threshold. The thresholds were fixed on development data before any test image was used.
+
+## ISIC_0024372
+
+- `decision.class` = akiec
+- `decision.name` = actinic keratosis / intraepithelial carcinoma
+- `decision.rule` = argmax
+- `decision.probability` = 0.8443
+- `probabilities.akiec` = 0.8443
+- `probabilities.bcc` = 0.0149
+- `probabilities.bkl` = 0.0248
+- `probabilities.df` = 0.0127
+- `probabilities.mel` = 0.09
+- `probabilities.nv` = 0.0118
+- `probabilities.vasc` = 0.0015
+- `confidence` = 0.8443
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = akiec
+- `votes.swinv2` = akiec
+- `votes.vit` = akiec
+- `votes.vit_hybrid` = akiec
+- `votes.xception` = mel
+- `votes.count.akiec` = 4
+- `votes.count.mel` = 1
+- `votes_for_decision` = 4
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = True
+- `referral.R1_malignant.reason` = The decision (actinic keratosis / intraepithelial carcinoma) is a malignant or premalignant class that needs biopsy or treatment.
+- `referral.R2_escalation.fired` = True
+- `referral.R2_escalation.reason` = 1 of 5 ensemble members vote melanoma, although the decision is actinic keratosis / intraepithelial carcinoma.
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = akiec
+- `gradcam.peak_region` = middle left
+- `gradcam.top10_mass` = 0.175
+- `gradcam.border_mass` = 0.227
+- `similar.available` = True
+- `similar.1.diagnosis` = akiec
+- `similar.1.similarity` = 0.784
+- `similar.2.diagnosis` = akiec
+- `similar.2.similarity` = 0.76
+- `similar.3.diagnosis` = akiec
+- `similar.3.similarity` = 0.751
+- `similar.4.diagnosis` = akiec
+- `similar.4.similarity` = 0.75
+- `similar.5.diagnosis` = akiec
+- `similar.5.similarity` = 0.741
+- `similar.count.akiec` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **AKIEC-01**: In HAM10000, this class contains actinic (solar) keratoses and intraepithelial carcinoma (Bowen's disease), common non-invasive lesions that commonly show surface scaling and are commonly devoid of pigment.
+- **AKIEC-02**: Non-pigmented actinic keratosis can show a "strawberry pattern": a red-pink pseudo-network of erythema around keratin-filled follicular openings, reported in over 90% of non-pigmented actinic keratoses.
+- **AKIEC-03**: In Bowen's disease, glomerular vessels occur together with dotted vessels in small, dense clusters; glomerular vessels were reported in 100% of non-pigmented and 80% of pigmented cases.
+
+## ISIC_0024594
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.9949
+- `probabilities.akiec` = 0.0
+- `probabilities.bcc` = 0.0001
+- `probabilities.bkl` = 0.0003
+- `probabilities.df` = 0.0
+- `probabilities.mel` = 0.0046
+- `probabilities.nv` = 0.9949
+- `probabilities.vasc` = 0.0001
+- `confidence` = 0.9949
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = nv
+- `votes.swinv2` = nv
+- `votes.vit` = nv
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.nv` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = False
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.185
+- `gradcam.border_mass` = 0.261
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.738
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.729
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.729
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.725
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.725
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0024624
+
+- `decision.class` = bkl
+- `decision.name` = benign keratosis
+- `decision.rule` = argmax
+- `decision.probability` = 0.9851
+- `probabilities.akiec` = 0.0006
+- `probabilities.bcc` = 0.0002
+- `probabilities.bkl` = 0.9851
+- `probabilities.df` = 0.0009
+- `probabilities.mel` = 0.0126
+- `probabilities.nv` = 0.0005
+- `probabilities.vasc` = 0.0001
+- `confidence` = 0.9851
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = bkl
+- `votes.swinv2` = bkl
+- `votes.vit` = bkl
+- `votes.vit_hybrid` = bkl
+- `votes.xception` = bkl
+- `votes.count.bkl` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = False
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = bkl
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.306
+- `gradcam.border_mass` = 0.169
+- `similar.available` = True
+- `similar.1.diagnosis` = bkl
+- `similar.1.similarity` = 0.711
+- `similar.2.diagnosis` = bkl
+- `similar.2.similarity` = 0.704
+- `similar.3.diagnosis` = bkl
+- `similar.3.similarity` = 0.701
+- `similar.4.diagnosis` = bkl
+- `similar.4.similarity` = 0.692
+- `similar.5.diagnosis` = bkl
+- `similar.5.similarity` = 0.681
+- `similar.count.bkl` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **BKL-01**: In HAM10000, "benign keratosis" is a generic class that includes seborrheic keratoses, solar lentigines and lichen planus-like keratoses; the latter correspond to a seborrheic keratosis or solar lentigo with inflammation and regression.
+- **BKL-02**: Dermoscopic structures of seborrheic keratosis include milia-like cysts, comedo-like openings, fingerprint-like structures, and gyri and sulci.
+- **BKL-03**: Hairpin vessels surrounded by a white halo are common in keratinocytic tumours such as seborrheic keratosis.
+- **BKL-04**: Lichen planus-like keratosis in late regression shows a diffuse grey-blue granular pattern that resembles regressed melanocytic lesions; with extensive regression and no other clues, dermoscopic interpretation can be problematic.
+- **BKL-05**: Features typical of seborrheic keratosis, such as hyperkeratosis and fissures and ridges, can also occur in melanoma and have led to melanoma being misclassified as seborrheic keratosis.
+
+## ISIC_0025221
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.9957
+- `probabilities.akiec` = 0.0002
+- `probabilities.bcc` = 0.0002
+- `probabilities.bkl` = 0.001
+- `probabilities.df` = 0.0005
+- `probabilities.mel` = 0.0021
+- `probabilities.nv` = 0.9957
+- `probabilities.vasc` = 0.0004
+- `confidence` = 0.9957
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = nv
+- `votes.swinv2` = nv
+- `votes.vit` = nv
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.nv` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = False
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = middle left
+- `gradcam.top10_mass` = 0.183
+- `gradcam.border_mass` = 0.248
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.878
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.872
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.865
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.859
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.855
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0025334
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.9926
+- `probabilities.akiec` = 0.0004
+- `probabilities.bcc` = 0.0002
+- `probabilities.bkl` = 0.0019
+- `probabilities.df` = 0.0005
+- `probabilities.mel` = 0.0039
+- `probabilities.nv` = 0.9926
+- `probabilities.vasc` = 0.0005
+- `confidence` = 0.9926
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = nv
+- `votes.swinv2` = nv
+- `votes.vit` = nv
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.nv` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = False
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = upper centre
+- `gradcam.top10_mass` = 0.207
+- `gradcam.border_mass` = 0.228
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.869
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.864
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.864
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.864
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.861
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0026084
+
+- `decision.class` = mel
+- `decision.name` = melanoma
+- `decision.rule` = melanoma threshold
+- `decision.probability` = 0.3693
+- `probabilities.akiec` = 0.0543
+- `probabilities.bcc` = 0.0596
+- `probabilities.bkl` = 0.0145
+- `probabilities.df` = 0.0067
+- `probabilities.mel` = 0.3693
+- `probabilities.nv` = 0.494
+- `probabilities.vasc` = 0.0015
+- `confidence` = 0.494
+- `alternative.class` = nv
+- `alternative.name` = melanocytic nevus
+- `votes.densenet201` = nv
+- `votes.swinv2` = mel
+- `votes.vit` = mel
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.mel` = 2
+- `votes.count.nv` = 3
+- `votes_for_decision` = 2
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = True
+- `referral.R1_malignant.reason` = The decision (melanoma) is a malignant or premalignant class that needs biopsy or treatment.
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = True
+- `referral.R3_uncertain.reason` = Ensemble confidence 0.49 is below the referral threshold 0.75.
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = mel
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.413
+- `gradcam.border_mass` = 0.095
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.588
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.581
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.575
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.569
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.567
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0026281
+
+- `decision.class` = mel
+- `decision.name` = melanoma
+- `decision.rule` = melanoma threshold
+- `decision.probability` = 0.364
+- `probabilities.akiec` = 0.0032
+- `probabilities.bcc` = 0.0125
+- `probabilities.bkl` = 0.4876
+- `probabilities.df` = 0.0015
+- `probabilities.mel` = 0.364
+- `probabilities.nv` = 0.1303
+- `probabilities.vasc` = 0.0009
+- `confidence` = 0.4876
+- `alternative.class` = bkl
+- `alternative.name` = benign keratosis
+- `votes.densenet201` = nv
+- `votes.swinv2` = mel
+- `votes.vit` = mel
+- `votes.vit_hybrid` = bkl
+- `votes.xception` = bkl
+- `votes.count.bkl` = 2
+- `votes.count.mel` = 2
+- `votes.count.nv` = 1
+- `votes_for_decision` = 2
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = True
+- `referral.R1_malignant.reason` = The decision (melanoma) is a malignant or premalignant class that needs biopsy or treatment.
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = True
+- `referral.R3_uncertain.reason` = Ensemble confidence 0.49 is below the referral threshold 0.75.
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = mel
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.328
+- `gradcam.border_mass` = 0.179
+- `similar.available` = True
+- `similar.1.diagnosis` = bkl
+- `similar.1.similarity` = 0.64
+- `similar.2.diagnosis` = bkl
+- `similar.2.similarity` = 0.627
+- `similar.3.diagnosis` = mel
+- `similar.3.similarity` = 0.626
+- `similar.4.diagnosis` = bkl
+- `similar.4.similarity` = 0.624
+- `similar.5.diagnosis` = mel
+- `similar.5.similarity` = 0.624
+- `similar.count.bkl` = 3
+- `similar.count.mel` = 2
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **BKL-01**: In HAM10000, "benign keratosis" is a generic class that includes seborrheic keratoses, solar lentigines and lichen planus-like keratoses; the latter correspond to a seborrheic keratosis or solar lentigo with inflammation and regression.
+- **BKL-02**: Dermoscopic structures of seborrheic keratosis include milia-like cysts, comedo-like openings, fingerprint-like structures, and gyri and sulci.
+- **BKL-03**: Hairpin vessels surrounded by a white halo are common in keratinocytic tumours such as seborrheic keratosis.
+- **BKL-04**: Lichen planus-like keratosis in late regression shows a diffuse grey-blue granular pattern that resembles regressed melanocytic lesions; with extensive regression and no other clues, dermoscopic interpretation can be problematic.
+- **BKL-05**: Features typical of seborrheic keratosis, such as hyperkeratosis and fissures and ridges, can also occur in melanoma and have led to melanoma being misclassified as seborrheic keratosis.
+
+## ISIC_0026519
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.8744
+- `probabilities.akiec` = 0.0259
+- `probabilities.bcc` = 0.0067
+- `probabilities.bkl` = 0.0171
+- `probabilities.df` = 0.0042
+- `probabilities.mel` = 0.0707
+- `probabilities.nv` = 0.8744
+- `probabilities.vasc` = 0.001
+- `confidence` = 0.8744
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = nv
+- `votes.swinv2` = nv
+- `votes.vit` = mel
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.mel` = 1
+- `votes.count.nv` = 4
+- `votes_for_decision` = 4
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = True
+- `referral.R2_escalation.reason` = 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.291
+- `gradcam.border_mass` = 0.169
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.721
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.715
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.7
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.683
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.68
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0026756
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.9961
+- `probabilities.akiec` = 0.0001
+- `probabilities.bcc` = 0.0001
+- `probabilities.bkl` = 0.0003
+- `probabilities.df` = 0.0001
+- `probabilities.mel` = 0.0028
+- `probabilities.nv` = 0.9961
+- `probabilities.vasc` = 0.0005
+- `confidence` = 0.9961
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = nv
+- `votes.swinv2` = nv
+- `votes.vit` = nv
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.nv` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = False
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.233
+- `gradcam.border_mass` = 0.209
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.815
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.815
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.813
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.804
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.804
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0027033
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.631
+- `probabilities.akiec` = 0.003
+- `probabilities.bcc` = 0.0011
+- `probabilities.bkl` = 0.2792
+- `probabilities.df` = 0.0005
+- `probabilities.mel` = 0.0849
+- `probabilities.nv` = 0.631
+- `probabilities.vasc` = 0.0003
+- `confidence` = 0.631
+- `alternative.class` = bkl
+- `alternative.name` = benign keratosis
+- `votes.densenet201` = nv
+- `votes.swinv2` = bkl
+- `votes.vit` = nv
+- `votes.vit_hybrid` = nv
+- `votes.xception` = bkl
+- `votes.count.bkl` = 2
+- `votes.count.nv` = 3
+- `votes_for_decision` = 3
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = True
+- `referral.R3_uncertain.reason` = Ensemble confidence 0.63 is below the referral threshold 0.75.
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.237
+- `gradcam.border_mass` = 0.213
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.636
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.585
+- `similar.3.diagnosis` = bkl
+- `similar.3.similarity` = 0.579
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.575
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.564
+- `similar.count.bkl` = 1
+- `similar.count.nv` = 4
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+- **BKL-01**: In HAM10000, "benign keratosis" is a generic class that includes seborrheic keratoses, solar lentigines and lichen planus-like keratoses; the latter correspond to a seborrheic keratosis or solar lentigo with inflammation and regression.
+- **BKL-02**: Dermoscopic structures of seborrheic keratosis include milia-like cysts, comedo-like openings, fingerprint-like structures, and gyri and sulci.
+- **BKL-03**: Hairpin vessels surrounded by a white halo are common in keratinocytic tumours such as seborrheic keratosis.
+- **BKL-04**: Lichen planus-like keratosis in late regression shows a diffuse grey-blue granular pattern that resembles regressed melanocytic lesions; with extensive regression and no other clues, dermoscopic interpretation can be problematic.
+- **BKL-05**: Features typical of seborrheic keratosis, such as hyperkeratosis and fissures and ridges, can also occur in melanoma and have led to melanoma being misclassified as seborrheic keratosis.
+
+## ISIC_0027889
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.5305
+- `probabilities.akiec` = 0.0018
+- `probabilities.bcc` = 0.2662
+- `probabilities.bkl` = 0.017
+- `probabilities.df` = 0.0008
+- `probabilities.mel` = 0.1765
+- `probabilities.nv` = 0.5305
+- `probabilities.vasc` = 0.0071
+- `confidence` = 0.5305
+- `alternative.class` = bcc
+- `alternative.name` = basal cell carcinoma
+- `votes.densenet201` = bcc
+- `votes.swinv2` = bcc
+- `votes.vit` = mel
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.bcc` = 2
+- `votes.count.mel` = 1
+- `votes.count.nv` = 2
+- `votes_for_decision` = 2
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = True
+- `referral.R2_escalation.reason` = 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.
+- `referral.R3_uncertain.fired` = True
+- `referral.R3_uncertain.reason` = Ensemble confidence 0.53 is below the referral threshold 0.75.
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.252
+- `gradcam.border_mass` = 0.178
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.647
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.642
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.626
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.626
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.619
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+- **BCC-01**: Basal cell carcinoma is a common epithelial skin cancer that rarely metastasises but grows destructively if untreated.
+- **BCC-02**: In the Menzies model, a pigmented lesion is diagnosed as basal cell carcinoma if it has no pigment network and at least one of six features: large blue-grey ovoid nests, multiple blue-grey globules, leaf-like areas, spoke-wheel areas, ulceration or arborising telangiectasia.
+- **BCC-03**: On an independent test set, the Menzies model detected pigmented basal cell carcinoma with 97% sensitivity, and 93% specificity against invasive melanoma and 92% against benign pigmented lesions.
+- **BCC-04**: Arborising vessels are large-diameter vessels that branch into fine capillaries; they are a characteristic structure of basal cell carcinoma.
+
+## ISIC_0029541
+
+- `decision.class` = akiec
+- `decision.name` = actinic keratosis / intraepithelial carcinoma
+- `decision.rule` = argmax
+- `decision.probability` = 0.9176
+- `probabilities.akiec` = 0.9176
+- `probabilities.bcc` = 0.0057
+- `probabilities.bkl` = 0.0407
+- `probabilities.df` = 0.001
+- `probabilities.mel` = 0.0206
+- `probabilities.nv` = 0.0136
+- `probabilities.vasc` = 0.0009
+- `confidence` = 0.9176
+- `alternative.class` = bkl
+- `alternative.name` = benign keratosis
+- `votes.densenet201` = akiec
+- `votes.swinv2` = akiec
+- `votes.vit` = akiec
+- `votes.vit_hybrid` = akiec
+- `votes.xception` = akiec
+- `votes.count.akiec` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = True
+- `referral.R1_malignant.reason` = The decision (actinic keratosis / intraepithelial carcinoma) is a malignant or premalignant class that needs biopsy or treatment.
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = akiec
+- `gradcam.peak_region` = middle right
+- `gradcam.top10_mass` = 0.212
+- `gradcam.border_mass` = 0.226
+- `similar.available` = True
+- `similar.1.diagnosis` = akiec
+- `similar.1.similarity` = 0.77
+- `similar.2.diagnosis` = akiec
+- `similar.2.similarity` = 0.764
+- `similar.3.diagnosis` = akiec
+- `similar.3.similarity` = 0.746
+- `similar.4.diagnosis` = akiec
+- `similar.4.similarity` = 0.741
+- `similar.5.diagnosis` = akiec
+- `similar.5.similarity` = 0.739
+- `similar.count.akiec` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **BKL-01**: In HAM10000, "benign keratosis" is a generic class that includes seborrheic keratoses, solar lentigines and lichen planus-like keratoses; the latter correspond to a seborrheic keratosis or solar lentigo with inflammation and regression.
+- **BKL-02**: Dermoscopic structures of seborrheic keratosis include milia-like cysts, comedo-like openings, fingerprint-like structures, and gyri and sulci.
+- **BKL-03**: Hairpin vessels surrounded by a white halo are common in keratinocytic tumours such as seborrheic keratosis.
+- **BKL-04**: Lichen planus-like keratosis in late regression shows a diffuse grey-blue granular pattern that resembles regressed melanocytic lesions; with extensive regression and no other clues, dermoscopic interpretation can be problematic.
+- **BKL-05**: Features typical of seborrheic keratosis, such as hyperkeratosis and fissures and ridges, can also occur in melanoma and have led to melanoma being misclassified as seborrheic keratosis.
+- **AKIEC-01**: In HAM10000, this class contains actinic (solar) keratoses and intraepithelial carcinoma (Bowen's disease), common non-invasive lesions that commonly show surface scaling and are commonly devoid of pigment.
+- **AKIEC-02**: Non-pigmented actinic keratosis can show a "strawberry pattern": a red-pink pseudo-network of erythema around keratin-filled follicular openings, reported in over 90% of non-pigmented actinic keratoses.
+- **AKIEC-03**: In Bowen's disease, glomerular vessels occur together with dotted vessels in small, dense clusters; glomerular vessels were reported in 100% of non-pigmented and 80% of pigmented cases.
+
+## ISIC_0029839
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.9449
+- `probabilities.akiec` = 0.0016
+- `probabilities.bcc` = 0.0016
+- `probabilities.bkl` = 0.0042
+- `probabilities.df` = 0.0011
+- `probabilities.mel` = 0.0458
+- `probabilities.nv` = 0.9449
+- `probabilities.vasc` = 0.0008
+- `confidence` = 0.9449
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = nv
+- `votes.swinv2` = nv
+- `votes.vit` = nv
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.nv` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = False
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = lower centre
+- `gradcam.top10_mass` = 0.223
+- `gradcam.border_mass` = 0.124
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.802
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.798
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.796
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.785
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.783
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0031352
+
+- `decision.class` = bkl
+- `decision.name` = benign keratosis
+- `decision.rule` = argmax
+- `decision.probability` = 0.572
+- `probabilities.akiec` = 0.3672
+- `probabilities.bcc` = 0.0082
+- `probabilities.bkl` = 0.572
+- `probabilities.df` = 0.0031
+- `probabilities.mel` = 0.0304
+- `probabilities.nv` = 0.0188
+- `probabilities.vasc` = 0.0003
+- `confidence` = 0.572
+- `alternative.class` = akiec
+- `alternative.name` = actinic keratosis / intraepithelial carcinoma
+- `votes.densenet201` = akiec
+- `votes.swinv2` = bkl
+- `votes.vit` = bkl
+- `votes.vit_hybrid` = bkl
+- `votes.xception` = akiec
+- `votes.count.akiec` = 2
+- `votes.count.bkl` = 3
+- `votes_for_decision` = 3
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = True
+- `referral.R3_uncertain.reason` = Ensemble confidence 0.57 is below the referral threshold 0.75.
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = bkl
+- `gradcam.peak_region` = upper right
+- `gradcam.top10_mass` = 0.183
+- `gradcam.border_mass` = 0.389
+- `similar.available` = True
+- `similar.1.diagnosis` = bkl
+- `similar.1.similarity` = 0.593
+- `similar.2.diagnosis` = bkl
+- `similar.2.similarity` = 0.575
+- `similar.3.diagnosis` = bkl
+- `similar.3.similarity` = 0.573
+- `similar.4.diagnosis` = bkl
+- `similar.4.similarity` = 0.564
+- `similar.5.diagnosis` = bkl
+- `similar.5.similarity` = 0.562
+- `similar.count.bkl` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **BKL-01**: In HAM10000, "benign keratosis" is a generic class that includes seborrheic keratoses, solar lentigines and lichen planus-like keratoses; the latter correspond to a seborrheic keratosis or solar lentigo with inflammation and regression.
+- **BKL-02**: Dermoscopic structures of seborrheic keratosis include milia-like cysts, comedo-like openings, fingerprint-like structures, and gyri and sulci.
+- **BKL-03**: Hairpin vessels surrounded by a white halo are common in keratinocytic tumours such as seborrheic keratosis.
+- **BKL-04**: Lichen planus-like keratosis in late regression shows a diffuse grey-blue granular pattern that resembles regressed melanocytic lesions; with extensive regression and no other clues, dermoscopic interpretation can be problematic.
+- **BKL-05**: Features typical of seborrheic keratosis, such as hyperkeratosis and fissures and ridges, can also occur in melanoma and have led to melanoma being misclassified as seborrheic keratosis.
+- **AKIEC-01**: In HAM10000, this class contains actinic (solar) keratoses and intraepithelial carcinoma (Bowen's disease), common non-invasive lesions that commonly show surface scaling and are commonly devoid of pigment.
+- **AKIEC-02**: Non-pigmented actinic keratosis can show a "strawberry pattern": a red-pink pseudo-network of erythema around keratin-filled follicular openings, reported in over 90% of non-pigmented actinic keratoses.
+- **AKIEC-03**: In Bowen's disease, glomerular vessels occur together with dotted vessels in small, dense clusters; glomerular vessels were reported in 100% of non-pigmented and 80% of pigmented cases.
+
+## ISIC_0031643
+
+- `decision.class` = bcc
+- `decision.name` = basal cell carcinoma
+- `decision.rule` = argmax
+- `decision.probability` = 0.9945
+- `probabilities.akiec` = 0.0014
+- `probabilities.bcc` = 0.9945
+- `probabilities.bkl` = 0.0007
+- `probabilities.df` = 0.0003
+- `probabilities.mel` = 0.0002
+- `probabilities.nv` = 0.0027
+- `probabilities.vasc` = 0.0002
+- `confidence` = 0.9945
+- `alternative.class` = nv
+- `alternative.name` = melanocytic nevus
+- `votes.densenet201` = bcc
+- `votes.swinv2` = bcc
+- `votes.vit` = bcc
+- `votes.vit_hybrid` = bcc
+- `votes.xception` = bcc
+- `votes.count.bcc` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = True
+- `referral.R1_malignant.reason` = The decision (basal cell carcinoma) is a malignant or premalignant class that needs biopsy or treatment.
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = bcc
+- `gradcam.peak_region` = middle right
+- `gradcam.top10_mass` = 0.168
+- `gradcam.border_mass` = 0.251
+- `similar.available` = True
+- `similar.1.diagnosis` = bcc
+- `similar.1.similarity` = 0.833
+- `similar.2.diagnosis` = bcc
+- `similar.2.similarity` = 0.816
+- `similar.3.diagnosis` = bcc
+- `similar.3.similarity` = 0.809
+- `similar.4.diagnosis` = bcc
+- `similar.4.similarity` = 0.805
+- `similar.5.diagnosis` = bcc
+- `similar.5.similarity` = 0.805
+- `similar.count.bcc` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+- **BCC-01**: Basal cell carcinoma is a common epithelial skin cancer that rarely metastasises but grows destructively if untreated.
+- **BCC-02**: In the Menzies model, a pigmented lesion is diagnosed as basal cell carcinoma if it has no pigment network and at least one of six features: large blue-grey ovoid nests, multiple blue-grey globules, leaf-like areas, spoke-wheel areas, ulceration or arborising telangiectasia.
+- **BCC-03**: On an independent test set, the Menzies model detected pigmented basal cell carcinoma with 97% sensitivity, and 93% specificity against invasive melanoma and 92% against benign pigmented lesions.
+- **BCC-04**: Arborising vessels are large-diameter vessels that branch into fine capillaries; they are a characteristic structure of basal cell carcinoma.
+
+## ISIC_0031678
+
+- `decision.class` = mel
+- `decision.name` = melanoma
+- `decision.rule` = melanoma threshold
+- `decision.probability` = 0.4667
+- `probabilities.akiec` = 0.0004
+- `probabilities.bcc` = 0.0002
+- `probabilities.bkl` = 0.042
+- `probabilities.df` = 0.0004
+- `probabilities.mel` = 0.4667
+- `probabilities.nv` = 0.4892
+- `probabilities.vasc` = 0.0011
+- `confidence` = 0.4892
+- `alternative.class` = nv
+- `alternative.name` = melanocytic nevus
+- `votes.densenet201` = mel
+- `votes.swinv2` = nv
+- `votes.vit` = mel
+- `votes.vit_hybrid` = nv
+- `votes.xception` = mel
+- `votes.count.mel` = 3
+- `votes.count.nv` = 2
+- `votes_for_decision` = 3
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = True
+- `referral.R1_malignant.reason` = The decision (melanoma) is a malignant or premalignant class that needs biopsy or treatment.
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = True
+- `referral.R3_uncertain.reason` = Ensemble confidence 0.49 is below the referral threshold 0.75.
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = mel
+- `gradcam.peak_region` = middle left
+- `gradcam.top10_mass` = 0.27
+- `gradcam.border_mass` = 0.202
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.676
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.659
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.628
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.615
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.594
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0032751
+
+- `decision.class` = mel
+- `decision.name` = melanoma
+- `decision.rule` = melanoma threshold
+- `decision.probability` = 0.4871
+- `probabilities.akiec` = 0.0012
+- `probabilities.bcc` = 0.0008
+- `probabilities.bkl` = 0.0075
+- `probabilities.df` = 0.0008
+- `probabilities.mel` = 0.4871
+- `probabilities.nv` = 0.502
+- `probabilities.vasc` = 0.0006
+- `confidence` = 0.502
+- `alternative.class` = nv
+- `alternative.name` = melanocytic nevus
+- `votes.densenet201` = mel
+- `votes.swinv2` = nv
+- `votes.vit` = mel
+- `votes.vit_hybrid` = nv
+- `votes.xception` = nv
+- `votes.count.mel` = 2
+- `votes.count.nv` = 3
+- `votes_for_decision` = 2
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = True
+- `referral.R1_malignant.reason` = The decision (melanoma) is a malignant or premalignant class that needs biopsy or treatment.
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = True
+- `referral.R3_uncertain.reason` = Ensemble confidence 0.50 is below the referral threshold 0.75.
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = mel
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.277
+- `gradcam.border_mass` = 0.109
+- `similar.available` = True
+- `similar.1.diagnosis` = mel
+- `similar.1.similarity` = 0.787
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.783
+- `similar.3.diagnosis` = mel
+- `similar.3.similarity` = 0.767
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.766
+- `similar.5.diagnosis` = mel
+- `similar.5.similarity` = 0.761
+- `similar.count.mel` = 3
+- `similar.count.nv` = 2
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0033299
+
+- `decision.class` = mel
+- `decision.name` = melanoma
+- `decision.rule` = argmax
+- `decision.probability` = 0.9893
+- `probabilities.akiec` = 0.0006
+- `probabilities.bcc` = 0.0003
+- `probabilities.bkl` = 0.0021
+- `probabilities.df` = 0.001
+- `probabilities.mel` = 0.9893
+- `probabilities.nv` = 0.0061
+- `probabilities.vasc` = 0.0007
+- `confidence` = 0.9893
+- `alternative.class` = nv
+- `alternative.name` = melanocytic nevus
+- `votes.densenet201` = mel
+- `votes.swinv2` = mel
+- `votes.vit` = mel
+- `votes.vit_hybrid` = mel
+- `votes.xception` = mel
+- `votes.count.mel` = 5
+- `votes_for_decision` = 5
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = True
+- `referral.R1_malignant.reason` = The decision (melanoma) is a malignant or premalignant class that needs biopsy or treatment.
+- `referral.R2_escalation.fired` = False
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = mel
+- `gradcam.peak_region` = upper left
+- `gradcam.top10_mass` = 0.163
+- `gradcam.border_mass` = 0.229
+- `similar.available` = True
+- `similar.1.diagnosis` = mel
+- `similar.1.similarity` = 0.721
+- `similar.2.diagnosis` = mel
+- `similar.2.similarity` = 0.718
+- `similar.3.diagnosis` = mel
+- `similar.3.similarity` = 0.682
+- `similar.4.diagnosis` = mel
+- `similar.4.similarity` = 0.675
+- `similar.5.diagnosis` = mel
+- `similar.5.similarity` = 0.672
+- `similar.count.mel` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0033365
+
+- `decision.class` = nv
+- `decision.name` = melanocytic nevus
+- `decision.rule` = argmax
+- `decision.probability` = 0.8848
+- `probabilities.akiec` = 0.0
+- `probabilities.bcc` = 0.0
+- `probabilities.bkl` = 0.0008
+- `probabilities.df` = 0.0001
+- `probabilities.mel` = 0.1142
+- `probabilities.nv` = 0.8848
+- `probabilities.vasc` = 0.0001
+- `confidence` = 0.8848
+- `alternative.class` = mel
+- `alternative.name` = melanoma
+- `votes.densenet201` = nv
+- `votes.swinv2` = nv
+- `votes.vit` = nv
+- `votes.vit_hybrid` = nv
+- `votes.xception` = mel
+- `votes.count.mel` = 1
+- `votes.count.nv` = 4
+- `votes_for_decision` = 4
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = True
+- `referral.R2_escalation.reason` = 1 of 5 ensemble members vote melanoma, although the decision is melanocytic nevus.
+- `referral.R3_uncertain.fired` = False
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = nv
+- `gradcam.peak_region` = middle right
+- `gradcam.top10_mass` = 0.198
+- `gradcam.border_mass` = 0.219
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.742
+- `similar.2.diagnosis` = nv
+- `similar.2.similarity` = 0.738
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.721
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.702
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.702
+- `similar.count.nv` = 5
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **MEL-01**: Melanoma is a malignant neoplasm derived from melanocytes; its dermatoscopic appearance is usually, but not always, chaotic.
+- **MEL-02**: The 7-point checklist has three major criteria worth 2 points each: atypical pigment network, blue-white veil and atypical vascular pattern.
+- **MEL-03**: The 7-point checklist has four minor criteria worth 1 point each: irregular streaks, irregular dots and globules, irregular blotches and regression structures.
+- **MEL-04**: In the original 7-point checklist study, a total score of 3 or more identified melanoma with about 95% sensitivity and 75% specificity.
+- **MEL-05**: The blue-white veil is confluent blue pigmentation with an overlying white, ground-glass haze.
+- **MEL-06**: Polymorphous vessels, most commonly dotted together with serpentine vessels, are associated with melanoma.
+- **MEL-07**: In melanocytic lesions, more colours and more different structures increase the suspicion of melanoma.
+- **MEL-08**: Melanomas can clinically resemble seborrheic keratosis. In a study of 134 such melanomas, dermoscopy recognised 82% as melanoma, while 18% still looked like seborrheic keratosis.
+- **MEL-09**: Among melanomas resembling seborrheic keratosis, the blue-black sign, pigment network, blue-white veil and pseudopods or streaks were the main dermoscopic clues to the correct diagnosis.
+- **MEL-10**: Hyperkeratosis and fissures and ridges were associated with misclassifying a melanoma as seborrheic keratosis.
+- **MEL-11**: Spontaneous regression occurs in an estimated 10-35% of primary cutaneous melanomas and appears as white scar-like areas and grey-blue granules; similar features also occur in regressing nevi and in lichen planus-like keratosis.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+
+## ISIC_0033668
+
+- `decision.class` = bkl
+- `decision.name` = benign keratosis
+- `decision.rule` = argmax
+- `decision.probability` = 0.4759
+- `probabilities.akiec` = 0.092
+- `probabilities.bcc` = 0.002
+- `probabilities.bkl` = 0.4759
+- `probabilities.df` = 0.001
+- `probabilities.mel` = 0.1195
+- `probabilities.nv` = 0.3091
+- `probabilities.vasc` = 0.0005
+- `confidence` = 0.4759
+- `alternative.class` = nv
+- `alternative.name` = melanocytic nevus
+- `votes.densenet201` = akiec
+- `votes.swinv2` = bkl
+- `votes.vit` = mel
+- `votes.vit_hybrid` = nv
+- `votes.xception` = bkl
+- `votes.count.akiec` = 1
+- `votes.count.bkl` = 2
+- `votes.count.mel` = 1
+- `votes.count.nv` = 1
+- `votes_for_decision` = 2
+- `members_total` = 5
+- `referral.refer` = True
+- `referral.R1_malignant.fired` = False
+- `referral.R2_escalation.fired` = True
+- `referral.R2_escalation.reason` = 1 of 5 ensemble members vote melanoma, although the decision is benign keratosis.
+- `referral.R3_uncertain.fired` = True
+- `referral.R3_uncertain.reason` = Ensemble confidence 0.48 is below the referral threshold 0.75.
+- `referral.R4_nevus.fired` = False
+- `gradcam.explained_class` = bkl
+- `gradcam.peak_region` = centre
+- `gradcam.top10_mass` = 0.227
+- `gradcam.border_mass` = 0.187
+- `similar.available` = True
+- `similar.1.diagnosis` = nv
+- `similar.1.similarity` = 0.585
+- `similar.2.diagnosis` = bkl
+- `similar.2.similarity` = 0.536
+- `similar.3.diagnosis` = nv
+- `similar.3.similarity` = 0.534
+- `similar.4.diagnosis` = nv
+- `similar.4.similarity` = 0.53
+- `similar.5.diagnosis` = nv
+- `similar.5.similarity` = 0.528
+- `similar.count.bkl` = 1
+- `similar.count.nv` = 4
+
+Evidence offered:
+
+- **GEN-01**: In HAM10000, more than half of the lesions (53.3%) were confirmed by histopathology; the others were confirmed by follow-up (nevi only), expert consensus or reflectance confocal microscopy.
+- **GEN-02**: Dermoscopic diagnosis is often described as a two-step approach: first melanocytic versus non-melanocytic lesion, then melanoma versus benign melanocytic lesion, using methods such as pattern analysis, the ABCD rule, the Menzies method or the 7-point checklist.
+- **GEN-03**: Even among experienced dermoscopists, agreement on most individual dermoscopic criteria was poor, although agreement on the overall diagnostic methods was fair to good.
+- **NV-01**: Melanocytic nevi are benign neoplasms of melanocytes with many variants; unlike melanomas, they are usually symmetric in the distribution of colour and structure.
+- **NV-02**: Common dermoscopic patterns of melanocytic nevi are globular, reticular, starburst and homogeneous blue; a uniform, regularly distributed pattern supports a nevus.
+- **NV-03**: Pigmented nevi generally show only one or two of the colours black, brown, grey and blue.
+- **NV-04**: The pigment network is a grid of pigmented lines and hypopigmented holes; the lines correspond to the rete ridges.
+- **NV-05**: Comma-shaped vessels are associated with dermal and congenital nevi.
+- **NV-06**: A nevus that differs from the patient's predominant nevus pattern (the "ugly duckling" sign) deserves attention even without clear melanoma criteria.
+- **NV-07**: An evolving nevus with a peripheral rim of globules is unusual after the age of 60 and should raise suspicion.
+- **NV-08**: On acral skin, a parallel furrow pattern suggests a nevus, while a parallel ridge pattern suggests melanoma.
+- **NV-09**: In HAM10000, follow-up was accepted as ground truth only for nevi that showed no change over three follow-up visits or 1.5 years.
+- **BKL-01**: In HAM10000, "benign keratosis" is a generic class that includes seborrheic keratoses, solar lentigines and lichen planus-like keratoses; the latter correspond to a seborrheic keratosis or solar lentigo with inflammation and regression.
+- **BKL-02**: Dermoscopic structures of seborrheic keratosis include milia-like cysts, comedo-like openings, fingerprint-like structures, and gyri and sulci.
+- **BKL-03**: Hairpin vessels surrounded by a white halo are common in keratinocytic tumours such as seborrheic keratosis.
+- **BKL-04**: Lichen planus-like keratosis in late regression shows a diffuse grey-blue granular pattern that resembles regressed melanocytic lesions; with extensive regression and no other clues, dermoscopic interpretation can be problematic.
+- **BKL-05**: Features typical of seborrheic keratosis, such as hyperkeratosis and fissures and ridges, can also occur in melanoma and have led to melanoma being misclassified as seborrheic keratosis.
