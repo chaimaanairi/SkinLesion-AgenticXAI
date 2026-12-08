@@ -5,13 +5,14 @@ and saves pass_a.csv after every answer. Stop any time with q; rerunning
 continues at the first unlabelled claim. Rules: docs/annotation_guidelines.md.
 
 Run:
-    python -m scripts.label_claims            # all claims
-    python -m scripts.label_claims --stop 100 # stop after the first 100 rows
+    python -m scripts.label_claims            # pilot sheet
+    python -m scripts.label_claims --stage5   # Stage 5 sample (make_stage5_annotation)
 """
 
 import argparse
 import json
 import textwrap
+import time
 
 import pandas as pd
 import yaml
@@ -31,6 +32,9 @@ U  unsupported: something is wrong, or the main content is not in the sources
 """
 
 
+MIN_SECONDS = 3  # answers faster than this are ignored
+
+
 def wrap(text, indent="  "):
     return textwrap.fill(str(text), 96, initial_indent=indent, subsequent_indent=indent)
 
@@ -45,7 +49,7 @@ def ask(prompt, allowed, default=None):
         print(f"  Type one of: {', '.join(allowed)}")
 
 
-def show_case(image_id, packages, statements):
+def show_case(image_id, packages, statements, extra=""):
     package = packages[image_id]
     facts = case_facts(package)
     print("\nCASE DATA")
@@ -56,8 +60,10 @@ def show_case(image_id, packages, statements):
     for v in SYSTEM_FACTS.values():
         print(wrap(v))
     print(wrap(REFERRAL_POLICY))
-    print("\nEVIDENCE OFFERED")
-    for e in package["evidence_ids"]:
+    print("\nEVIDENCE")
+    ids = list(package["evidence_ids"])
+    ids += [e for e in str(extra).split(";") if e and e not in ids]
+    for e in ids:
         if e in statements:
             print(wrap(f"{e}: {statements[e]['text'].strip()}"))
 
@@ -65,11 +71,18 @@ def show_case(image_id, packages, statements):
 def main() -> None:
     parser = argparse.ArgumentParser(description="Label pilot claims (Pass A).")
     parser.add_argument("--stop", type=int, help="stop after this many rows")
+    parser.add_argument("--stage5", action="store_true", help="label the Stage 5 sample")
     args = parser.parse_args()
 
+    global SHEET
+    package_dir = PILOT / "packages"
+    if args.stage5:
+        stage5 = config.ROOT / "experiments" / "agent" / "stage5"
+        SHEET = stage5 / "annotation" / "pass_a.csv"
+        package_dir = stage5 / "packages"
     sheet = pd.read_csv(SHEET, dtype=str, keep_default_na=False)
     statements = {s["id"]: s for s in yaml.safe_load(EVIDENCE.read_text())["statements"]}
-    packages = {i: json.loads((PILOT / "packages" / f"{i}.json").read_text())
+    packages = {i: json.loads((package_dir / f"{i}.json").read_text())
                 for i in sheet["image_id"].unique()}
     rows = sheet.index[: args.stop] if args.stop else sheet.index
     todo = [i for i in rows if not sheet.at[i, "support"]]
@@ -87,13 +100,17 @@ def main() -> None:
         r = sheet.loc[i]
         print("\n" + "=" * 100)
         print(f"{r['uid']}  ({len(rows) - len(todo) + pos + 1} of {len(rows)})   case {r['image_id']}")
-        show_case(r["image_id"], packages, statements)
+        show_case(r["image_id"], packages, statements, r.get("evidence", ""))
         print("\nSENTENCE TO CHECK")
         print(wrap(r["text"]))
+        shown = time.time()
         a = ask("\nIs EVERYTHING in this sentence found in the data above? "
                 "y / n  (b back, q quit): ", ["Y", "N", "B", "Q"])
         if a == "Q":
             break
+        if a in ("Y", "N") and time.time() - shown < MIN_SECONDS:
+            print(f"  Too fast - read the sentence first (at least {MIN_SECONDS} s).")
+            continue
         if a == "B":
             if pos > 0:
                 pos -= 1

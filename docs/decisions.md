@@ -362,3 +362,32 @@ only), then the 200 test packages (final models, development-only gallery,
 leakage audit passed), then the B1–B4 run. Nothing is changed after test
 outputs are seen. The 0.5 verifier threshold is a prespecified value retained
 after development, not an optimised one.
+
+## D-P5-01 Stage 5 claim evaluation: LLM judge instead of human annotation (2026-12-08)
+
+Decision: the 150-claim Stage 5 sample (seed 2027, strata system x verifier outcome)
+is labelled S/P/U by an LLM judge (claude-opus-5-5, a different model from the
+generator claude-sonnet-5-5), using the annotation guidelines and exactly the sources
+shown to a human annotator (scripts/llm_judge.py, judge.csv). Results are weighted to
+all claims by stratum (T7) with 95% bootstrap CIs within strata (T7, T10).
+
+Why: manual annotation was started (40 claims) but could not be completed reliably;
+the author discarded all manual labels. Six exact-copy claims were pre-labelled S by
+text match (scripts/prefill_exact.py); the judge labelled all 150 independently and
+called all six S.
+
+Results (judge-supported rate, weighted): B1 0.300 [0.133, 0.467]; B2 0.879
+[0.735, 0.991]; B3 0.948 [0.860, 0.995]; B4 0.950 [0.875, 1.000]. Unsupported (U):
+B1 0.367, B2-B4 0.000. Differences: B2-B1 +0.579 [0.343, 0.782]; B3-B2 +0.069
+[-0.066, 0.223]; B4-B3 +0.002 [-0.090, 0.108]. Verifier vs judge (T8): precision of
+rejections 0.168, recall of not-supported claims 0.106.
+
+Interpretation: grounding with structured case data, evidence and claim-level
+citations is the effective component. Evidence selection and verify-and-repair show
+no measurable gain at this sample size; the B4 100% verifier-supported rate is by
+construction. The NLI verifier misses added interpretations (P) and rejects many
+supported sentences.
+
+Limitations: the judge is not validated against human labels; judge and generator
+are from the same model family; 30-40 claims per system; no expert review of the
+evidence base.

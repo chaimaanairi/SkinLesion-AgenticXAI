@@ -1,0 +1,5 @@
+system,explanations,claims,claims_per_explanation,claims_with_check_error,verifier_supported_rate,explanations_all_supported,recommendation_correct
+b1,200,1465,7.33,,,,1.0
+b2,200,1602,8.01,0.0,0.931,0.56,1.0
+b3,200,1604,8.02,1.0,0.928,0.53,1.0
+b4,200,1594,7.97,0.0,1.0,1.0,1.0
