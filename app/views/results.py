@@ -38,12 +38,14 @@ if test:
         df = pd.DataFrame([{"model": MEMBER_NAMES.get(m, m), "macro_f1": v["macro_f1"]} for m, v in members.items()]
                           + [{"model": "Ensemble (threshold)", "macro_f1": thr["macro_f1"]}])
         df["kind"] = ["Ensemble" if "Ensemble" in m else "Member" for m in df["model"]]
-        ch = alt.Chart(df).mark_bar(cornerRadiusEnd=4, height=20).encode(
-            y=alt.Y("model:N", sort="-x", title=None), x=alt.X("macro_f1:Q", title="Macro-F1 (test)", scale=alt.Scale(domain=[0, 1])),
+        df = df.sort_values("macro_f1", ascending=False)
+        order = list(df["model"])
+        ch = alt.Chart(df).mark_bar(cornerRadiusEnd=4).encode(
+            y=alt.Y("model:N", sort=order, title=None, axis=alt.Axis(labelOverlap=False, labelLimit=220)), x=alt.X("macro_f1:Q", title="Macro-F1 (test)", scale=alt.Scale(domain=[0, 1])),
             color=alt.Color("kind:N", scale=alt.Scale(domain=["Ensemble", "Member"], range=[TEAL, "#B9AE99"]), legend=None),
             tooltip=["model", alt.Tooltip("macro_f1:Q", format=".3f")])
         txt = ch.mark_text(align="left", dx=6, color="#1F2430").encode(text=alt.Text("macro_f1:Q", format=".3f"))
-        st.altair_chart(_chart_theme((ch + txt).properties(height=220, title="Ensemble vs members")), use_container_width=True)
+        st.altair_chart(_chart_theme((ch + txt).properties(height=alt.Step(40), title="Ensemble vs members")), use_container_width=True)
 
 ext = A.json_file(str(A.EXTERNAL))
 section("Classification: external test (ISIC 2018)", "Same frozen ensemble, no parameter fitted on ISIC 2018; "

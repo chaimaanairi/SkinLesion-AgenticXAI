@@ -40,7 +40,7 @@ def probability_chart(probabilities: dict, decision: str, mel_threshold: float =
     df["role"] = ["Decision" if c == decision else ("Malignant class" if c in MALIGNANT else "Other")
                   for c in df["class"]]
     color = alt.Scale(domain=["Decision", "Malignant class", "Other"], range=[TEAL, "#C79A92", "#B9AE99"])
-    bars = alt.Chart(df).mark_bar(cornerRadiusEnd=4, height=18).encode(
+    bars = alt.Chart(df).mark_bar(cornerRadiusEnd=4).encode(
         y=alt.Y("class:N", sort=CLASSES, title=None),
         x=alt.X("p:Q", scale=alt.Scale(domain=[0, 1]), title="Ensemble probability"),
         color=alt.Color("role:N", scale=color, legend=alt.Legend(orient="bottom", title=None)),
@@ -51,8 +51,8 @@ def probability_chart(probabilities: dict, decision: str, mel_threshold: float =
     mel = alt.Chart(pd.DataFrame({"class": ["mel"], "t": [mel_threshold]})).mark_tick(
         color=AMBER, thickness=2, size=26).encode(y=alt.Y("class:N", sort=CLASSES), x="t:Q",
                                                    tooltip=[alt.Tooltip("t:Q", title="Melanoma threshold")])
-    st.altair_chart(_chart_theme((bars + labels + mel).properties(height=260)), use_container_width=True)
-    raw('<div class="sx-note">Amber tick: melanoma is assigned whenever its probability reaches 0.24, even if '
+    st.altair_chart(_chart_theme((bars + labels + mel).properties(height=alt.Step(36))), use_container_width=True)
+    raw('<div class="sx-note">Ochre tick: melanoma is assigned whenever its probability reaches 0.24, even if '
         'another class is higher. A probability is the ensemble\'s calibrated score, not a clinically '
         'validated certainty.</div>')
 
