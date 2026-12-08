@@ -29,7 +29,7 @@ difference   mean  ci_low  ci_high  cases
    b4 - b3  0.072   0.060    0.085    200
    b4 - b2  0.069   0.057    0.081    200
 
-B4 removes the claims the verifier still rejects after one repair, so its verifier-supported rate is high by construction; the human labels (T7) measure whether its claims are actually supported.
+B4 removes the claims the verifier still rejects after one repair, so its verifier-supported rate is high by construction; the LLM-judge labels (judge_report.md) measure whether its claims are actually supported.
 
 ## T5 Cost and latency
 

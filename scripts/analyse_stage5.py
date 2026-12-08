@@ -120,7 +120,7 @@ def main() -> None:
     report += ["## T4 Paired differences in supported rate (per case, 95% bootstrap CI)\n",
                t4.to_string(index=False),
                "\nB4 removes the claims the verifier still rejects after one repair, so its "
-               "verifier-supported rate is high by construction; the human labels (T7) "
+               "verifier-supported rate is high by construction; the LLM-judge labels (judge_report.md) "
                "measure whether its claims are actually supported.\n"]
 
     # T5
@@ -158,8 +158,8 @@ def main() -> None:
     if sheet.exists():
         lab = pd.read_csv(sheet, dtype=str, keep_default_na=False)
         key = pd.read_csv(STAGE5 / "annotation" / "key.csv")
-        h = key.merge(lab[["uid", "support"]], on="uid")
-        h = h[h["support"] != ""]
+        h = key.merge(lab[["uid", "support", "note"]], on="uid")
+        h = h[(h["support"] != "") & ~h["note"].str.startswith("auto")]  # exact-copy auto labels are not human labels
         if len(h):
             h["human_ok"] = (h["support"] == "S").astype(float)
             t7 = h.groupby("system").apply(lambda g: pd.Series({
